@@ -50,11 +50,11 @@ acm_q = np.imag(acm)
 max_iter = 1
 
 # Save inputs (one test case)
-with open('matrix_eig_10__acm_i.txt', 'w') as f:
+with open('eig_10__acm_i.txt', 'w') as f:
     write_line(f, acm_i)
-with open('matrix_eig_10__acm_q.txt', 'w') as f:
+with open('eig_10__acm_q.txt', 'w') as f:
     write_line(f, acm_q)
-with open('matrix_eig_10__max_iter.txt', 'w') as f:
+with open('eig_10__max_iter.txt', 'w') as f:
     f.write(format(max_iter & 0xFFFF, '04X') + '\n')
 
 # Python reference
@@ -71,10 +71,10 @@ with open('py_eigenvectors_i.txt', 'w') as f:
 with open('py_eigenvectors_q.txt', 'w') as f:
     write_line(f, vec_q)
 
-# Run VHDL (expect matrix_eig_10_fxp.vhd + global_types_pkg.vhd + run_tb.vhd in this dir)
-if os.path.isfile('matrix_eig_10_fxp.vhd') and os.path.isfile('global_types_pkg.vhd') and os.path.isfile('run_tb.vhd'):
+# Run VHDL (expect eig_10_fxp.vhd + global_types_pkg.vhd + run_tb.vhd in this dir)
+if os.path.isfile('eig_10_fxp.vhd') and os.path.isfile('global_types_pkg.vhd') and os.path.isfile('run_tb.vhd'):
     d = os.path.dirname(os.path.abspath(__file__)) or '.'
-    subprocess.run(['ghdl', '-a', '--std=08', 'global_types_pkg.vhd', 'matrix_eig_10_fxp.vhd', 'run_tb.vhd'], check=True)
+    subprocess.run(['ghdl', '-a', '--std=08', 'global_types_pkg.vhd', 'eig_10_fxp.vhd', 'run_tb.vhd'], check=True)
     subprocess.run(['ghdl', '-e', '--std=08', 'run_tb'], check=True)
     subprocess.run(['ghdl', '-r', '--std=08', 'run_tb', '--ieee-asserts=disable'], check=True)
     # Compare
@@ -84,4 +84,4 @@ if os.path.isfile('matrix_eig_10_fxp.vhd') and os.path.isfile('global_types_pkg.
         py_ev_i = f.read()
     print('Match eigenvalues_i:', vhdl_ev_i.strip() == py_ev_i.strip())
 else:
-    print('Input/output saved. Copy matrix_eig_10_fxp.vhd and global_types_pkg.vhd here, then re-run to compare with VHDL.')
+    print('Input/output saved. Copy eig_10_fxp.vhd and global_types_pkg.vhd here, then re-run to compare with VHDL.')
