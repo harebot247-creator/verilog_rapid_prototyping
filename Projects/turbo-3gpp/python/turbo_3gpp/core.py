@@ -24,7 +24,20 @@ def get_3gpp_crc_polynomial(CRC):
     return p
 
 
+_crc_matrices = {}
+
+
 def get_crc_generator_matrix(A, crc_polynomial_pattern):
+    # Rows are built from the bottom up, so the matrix for A is the last A rows
+    # of any longer one. Keep the longest per polynomial and slice it.
+    key = np.asarray(crc_polynomial_pattern, dtype=float).tobytes()
+    cached = _crc_matrices.get(key)
+    if cached is None or cached.shape[0] < A:
+        cached = _crc_matrices[key] = _crc_generator_matrix(max(A, 6144), crc_polynomial_pattern)
+    return cached[cached.shape[0]-A:].copy()
+
+
+def _crc_generator_matrix(A, crc_polynomial_pattern):
     p = np.asarray(crc_polynomial_pattern, dtype=float).reshape(-1)[1:]
     if not p.size:
         raise ValueError('crc_polynomial_pattern is invalid')
@@ -227,6 +240,15 @@ def constituent_decoder(x_a, z_a):
     x_a, z_a = np.asarray(x_a).reshape(-1), np.asarray(z_a).reshape(-1)
     if len(x_a) != len(z_a):
         raise ValueError('LLR sequences must have the same length')
+    # Exact log-MAP stays in NumPy: libm exp/log differ from NumPy's in the last ulp.
+    if approx_star and _jit_constituent_decoder is not None:
+        return _jit_constituent_decoder(np.ascontiguousarray(x_a, dtype=float),
+                                        np.ascontiguousarray(z_a, dtype=float), True)
+    return numpy_constituent_decoder(x_a, z_a)
+
+
+def numpy_constituent_decoder(x_a, z_a):
+    """The reference NumPy BCJR; the numba version must match it bit for bit."""
     n = len(x_a)
     gx, gz = np.zeros((16,n)), np.zeros((16,n))
     gx[8:] = -x_a
@@ -284,3 +306,73 @@ def turbo_decoder(d_a, pi, max_iterations, G_max=None):
             done = max_iterations
     c[filler] = np.nan
     return c, done
+
+
+# Optional numba compilation of the same BCJR recursion: identical IEEE
+# operations in the same order, element by element. fmax keeps NumPy's NaN
+# rule (the non-NaN operand wins). Max-log output is bit-identical to NumPy;
+# only max-log uses it. Disable with TURBO_3GPP_NO_JIT=1.
+_jit_constituent_decoder = None
+try:
+    import os
+    if not os.environ.get('TURBO_3GPP_NO_JIT'):
+        import numba
+
+        @numba.njit(cache=True, inline='always')
+        def _fmax(a, b):
+            if a != a:
+                return b
+            if b != b:
+                return a
+            return a if a >= b else b
+
+        @numba.njit(cache=True, inline='always')
+        def _star(a, b, approx):
+            if approx:
+                return _fmax(a, b)
+            sub = a - b
+            if sub != sub:
+                sub = 0.0
+            return _fmax(a, b) + np.log(1 + np.exp(-abs(sub)))
+
+        @numba.njit(cache=True)
+        def _jit_bcjr(x_a, z_a, approx, FROM, TO, Z, IN, OUT):
+            n = len(x_a)
+            g = np.zeros((16, n))
+            gz = np.zeros((16, n))
+            for t in range(16):
+                for k in range(n):
+                    gx = -x_a[k] if t >= 8 else 0.0
+                    gz[t, k] = -z_a[k] if Z[t] else 0.0
+                    g[t, k] = gx + gz[t, k]
+            alpha = np.zeros((8, n))
+            beta = np.zeros((8, n))
+            for s in range(1, 8):
+                alpha[s, 0] = -np.inf
+                beta[s, n - 1] = -np.inf
+            t = np.empty(16)
+            for k in range(1, n):
+                for e in range(16):
+                    t[e] = alpha[FROM[e], k - 1] + g[e, k - 1]
+                for s in range(8):
+                    alpha[s, k] = _star(t[IN[s, 0]], t[IN[s, 1]], approx)
+            for k in range(n - 2, -1, -1):
+                for e in range(16):
+                    t[e] = beta[TO[e], k + 1] + g[e, k + 1]
+                for s in range(8):
+                    beta[s, k] = _star(t[OUT[s, 0]], t[OUT[s, 1]], approx)
+            out = np.empty(n)
+            for k in range(n):
+                for e in range(16):
+                    t[e] = alpha[FROM[e], k] + beta[TO[e], k] + gz[e, k]
+                lo, hi = t[0], t[8]
+                for e in range(1, 8):
+                    lo = _star(lo, t[e], approx)
+                    hi = _star(hi, t[8 + e], approx)
+                out[k] = lo - hi
+            return out
+
+        def _jit_constituent_decoder(x_a, z_a, approx):
+            return _jit_bcjr(x_a, z_a, approx, _FROM, _TO, _Z, _IN, _OUT)
+except ImportError:
+    _jit_constituent_decoder = None
