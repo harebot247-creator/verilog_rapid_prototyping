@@ -1,0 +1,14 @@
+{
+ "name": "cmpy_16x16_trunc16",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 39.1,
+ "when": "2026-11-05 14:10:39",
+ "evaluation time": "39.0s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 4, 'OUT_LANES': 2}",
+ "LUT": "71 17600 0.4%",
+ "DSP": "3 80 3.8%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "272.0 MHz"
+}

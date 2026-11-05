@@ -1,0 +1,23 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 0
+  signed: false
+output:
+  bits: 16
+  frac: 0
+  signed: false
+mode: encoder
+code: hamming
+data_bits: 16
+check_bits: 6
+check_masks:
+- 23735
+- 44379
+- 13933
+- 51086
+- 2032
+- 63488
+target:
+  frequency: 100000000
+sim_samples: 4096

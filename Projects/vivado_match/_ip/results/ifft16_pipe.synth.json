@@ -1,0 +1,14 @@
+{
+ "name": "ifft16_pipe",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 45.4,
+ "when": "2026-11-05 14:10:03",
+ "evaluation time": "45.2s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "801 17600 4.6%",
+ "DSP": "3 80 3.8%",
+ "RAM": "1 60 1.7%",
+ "Fmax": "205.3 MHz"
+}

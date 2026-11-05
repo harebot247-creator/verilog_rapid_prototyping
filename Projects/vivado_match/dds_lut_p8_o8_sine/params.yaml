@@ -1,0 +1,19 @@
+part: xc7z010clg400-1
+input:
+  bits: 9
+  frac: 8
+  signed: true
+output:
+  bits: 8
+  frac: 7
+  signed: true
+phase_bits: 8
+out_bits: 8
+outputs:
+- sin
+noise_shaping: none
+accumulate: false
+amplitude: full_range
+target:
+  frequency: 100000000
+sim_samples: 4096

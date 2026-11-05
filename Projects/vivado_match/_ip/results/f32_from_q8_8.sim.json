@@ -1,0 +1,31 @@
+{
+ "name": "f32_from_q8_8",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 7.1,
+ "when": "2026-11-05 14:13:12",
+ "evaluation time": "6.9s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 4096 output values; IN_LANES=1, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (16, 0, False), output (32, 0, False)",
+ "throughput": "1 cycles/sample",
+ "latency": "7 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f32_from_q8_8/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f32_from_q8_8/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f32_from_q8_8/IO/outputs.npz (seed 2380779511917914039)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 3271427584.0,
+   "exact": true
+  }
+ },
+ "seed": 2380779511917914039
+}

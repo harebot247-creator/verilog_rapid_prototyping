@@ -1,0 +1,18 @@
+part: xc7z010clg400-1
+input:
+  bits: 9
+  frac: 0
+  signed: true
+output:
+  bits: 8
+  frac: 0
+  signed: false
+dividend_bits: 8
+divisor_bits: 8
+signed: false
+algorithm: lutmult
+remainder: true
+fractional_bits: 8
+target:
+  frequency: 100000000
+sim_samples: 4096

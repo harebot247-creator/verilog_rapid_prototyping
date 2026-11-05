@@ -1,0 +1,18 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 15
+  signed: true
+output:
+  bits: 28
+  frac: 15
+  signed: true
+kind: decimation
+rate: 5
+data_bits: 16
+stages: 5
+delay: 1
+out_bits: 28
+target:
+  frequency: 100000000
+sim_samples: 4096

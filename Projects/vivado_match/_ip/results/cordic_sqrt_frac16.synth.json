@@ -1,0 +1,14 @@
+{
+ "name": "cordic_sqrt_frac16",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 38.6,
+ "when": "2026-11-05 14:05:53",
+ "evaluation time": "38.5s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "290 17600 1.6%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "223.6 MHz"
+}

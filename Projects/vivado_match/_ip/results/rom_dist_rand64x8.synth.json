@@ -1,0 +1,14 @@
+{
+ "name": "rom_dist_rand64x8",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 35.3,
+ "when": "2026-11-05 14:12:34",
+ "evaluation time": "35.2s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "10 17600 0.1%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "533.6 MHz"
+}

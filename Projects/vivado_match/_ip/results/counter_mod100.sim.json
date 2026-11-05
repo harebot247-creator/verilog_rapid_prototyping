@@ -1,0 +1,31 @@
+{
+ "name": "counter_mod100",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 5.9,
+ "when": "2026-11-05 14:12:48",
+ "evaluation time": "5.8s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 4096 output values; IN_LANES=1, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (1, 0, False), output (7, 0, False)",
+ "throughput": "1 cycles/sample",
+ "latency": "1 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/counter_mod100/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/counter_mod100/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/counter_mod100/IO/outputs.npz (seed 2752335704764800693)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 99.0,
+   "exact": true
+  }
+ },
+ "seed": 2752335704764800693
+}

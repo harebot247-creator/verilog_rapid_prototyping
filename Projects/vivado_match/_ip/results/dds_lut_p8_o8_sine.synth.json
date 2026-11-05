@@ -1,0 +1,14 @@
+{
+ "name": "dds_lut_p8_o8_sine",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 37.1,
+ "when": "2026-11-05 14:09:10",
+ "evaluation time": "37.0s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "33 17600 0.2%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0.5 60",
+ "Fmax": "321.0 MHz"
+}

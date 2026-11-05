@@ -1,0 +1,31 @@
+{
+ "name": "remap_byteswap32",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 7.8,
+ "when": "2026-11-05 14:14:17",
+ "evaluation time": "7.6s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 4096 output values; IN_LANES=1, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (32, 0, False), output (32, 0, False)",
+ "throughput": "1 cycles/sample",
+ "latency": "0 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/remap_byteswap32/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/remap_byteswap32/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/remap_byteswap32/IO/outputs.npz (seed 4805478946788141383)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 4293894464.0,
+   "exact": true
+  }
+ },
+ "seed": 4805478946788141383
+}

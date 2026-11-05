@@ -1,0 +1,14 @@
+{
+ "name": "addsub_add_const_s12",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 36.4,
+ "when": "2026-11-05 13:59:09",
+ "evaluation time": "36.3s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "7 17600 0.0%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "529.9 MHz"
+}

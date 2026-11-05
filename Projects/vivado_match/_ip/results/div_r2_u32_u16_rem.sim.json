@@ -1,0 +1,31 @@
+{
+ "name": "div_r2_u32_u16_rem",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 17.4,
+ "when": "2026-11-05 14:15:25",
+ "evaluation time": "17.3s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 8192 output values; IN_LANES=2, OUT_LANES=2",
+ "formats (bits, frac, signed)": "input (33, 0, True), output (32, 0, False)",
+ "throughput": "1 cycles/sample",
+ "latency": "37 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 8192 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/div_r2_u32_u16_rem/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/div_r2_u32_u16_rem/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/div_r2_u32_u16_rem/IO/outputs.npz (seed 7423541998323751900)",
+ "measurements": {
+  "all": {
+   "samples": 8192,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 3462727332.0,
+   "exact": true
+  }
+ },
+ "seed": 7423541998323751900
+}

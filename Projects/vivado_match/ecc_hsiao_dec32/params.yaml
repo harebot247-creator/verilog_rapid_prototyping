@@ -1,0 +1,24 @@
+part: xc7z010clg400-1
+input:
+  bits: 32
+  frac: 0
+  signed: false
+output:
+  bits: 32
+  frac: 0
+  signed: false
+mode: decoder
+code: hsiao
+data_bits: 32
+check_bits: 7
+check_masks:
+- 1772382480
+- 3578942600
+- 2999530052
+- 2386071074
+- 2114421217
+- 33521695
+- 32767
+target:
+  frequency: 100000000
+sim_samples: 4096

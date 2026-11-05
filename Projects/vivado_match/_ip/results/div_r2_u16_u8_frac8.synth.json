@@ -1,0 +1,14 @@
+{
+ "name": "div_r2_u16_u8_frac8",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 44.2,
+ "when": "2026-11-05 14:01:13",
+ "evaluation time": "44.1s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "311 17600 1.8%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "279.6 MHz"
+}

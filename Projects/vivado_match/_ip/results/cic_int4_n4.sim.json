@@ -1,0 +1,31 @@
+{
+ "name": "cic_int4_n4",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 11.7,
+ "when": "2026-11-05 14:13:52",
+ "evaluation time": "11.6s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 16384 output values; IN_LANES=1, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (16, 15, True), output (22, 15, True)",
+ "throughput": "3.999 cycles/sample",
+ "latency": "31 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 16384 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/cic_int4_n4/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/cic_int4_n4/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/cic_int4_n4/IO/outputs.npz (seed 708712793174230019)",
+ "measurements": {
+  "all": {
+   "samples": 16384,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 64.0,
+   "exact": true
+  }
+ },
+ "seed": 708712793174230019
+}

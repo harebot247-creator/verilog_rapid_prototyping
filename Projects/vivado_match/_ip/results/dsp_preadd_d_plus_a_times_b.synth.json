@@ -1,0 +1,14 @@
+{
+ "name": "dsp_preadd_d_plus_a_times_b",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 41.5,
+ "when": "2026-11-05 14:00:28",
+ "evaluation time": "41.4s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 3, 'OUT_LANES': 1}",
+ "LUT": "2 17600 0.0%",
+ "DSP": "1 80 1.2%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "455.0 MHz"
+}

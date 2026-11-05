@@ -1,0 +1,14 @@
+{
+ "name": "ecc_hamming_dec32",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 37.3,
+ "when": "2026-11-05 14:11:21",
+ "evaluation time": "37.2s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 3}",
+ "LUT": "70 17600 0.4%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "158.2 MHz"
+}

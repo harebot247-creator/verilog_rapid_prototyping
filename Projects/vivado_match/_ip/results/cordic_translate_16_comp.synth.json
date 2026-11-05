@@ -1,0 +1,14 @@
+{
+ "name": "cordic_translate_16_comp",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 43.1,
+ "when": "2026-11-05 14:05:14",
+ "evaluation time": "43.0s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "1122 17600 6.4%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "153.7 MHz"
+}

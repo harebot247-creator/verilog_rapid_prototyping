@@ -1,0 +1,14 @@
+{
+ "name": "div_r2_s24_s24_rem",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 47.7,
+ "when": "2026-11-05 14:01:18",
+ "evaluation time": "47.5s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "839 17600 4.8%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "211.9 MHz"
+}

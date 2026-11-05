@@ -1,0 +1,31 @@
+{
+ "name": "dsp_a_times_b_plus_c",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 7.0,
+ "when": "2026-11-05 14:12:49",
+ "evaluation time": "6.9s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 4096 output values; IN_LANES=3, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (32, 0, True), output (48, 0, True)",
+ "throughput": "1 cycles/sample",
+ "latency": "4 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/dsp_a_times_b_plus_c/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/dsp_a_times_b_plus_c/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/dsp_a_times_b_plus_c/IO/outputs.npz (seed 574454702981098272)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 19327090688.0,
+   "exact": true
+  }
+ },
+ "seed": 574454702981098272
+}

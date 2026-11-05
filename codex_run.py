@@ -36,6 +36,9 @@ def api_cost_estimate(model: str, usage: dict) -> dict | None:
 class Usage:
     def __init__(self, budget: float, weights: list[float]):
         self.budget, self.weights = budget, weights
+        # time.monotonic() at which the agent is stopped (convert.py --time-limit);
+        # None: no wall-clock limit.
+        self.deadline = None
         self.lock = threading.Lock()
         self.value = {"input_tokens": 0, "cached_input_tokens": 0,
                       "output_tokens": 0, "weighted_tokens": 0.0}
@@ -52,6 +55,9 @@ class Usage:
                           "weighted_tokens": round(wi * (incoming - cached)
                                                    + wo * outgoing + wc * cached, 3)}
             return dict(self.value)
+
+    def out_of_time(self) -> bool:
+        return self.deadline is not None and time.monotonic() >= self.deadline
 
     def snapshot(self) -> dict:
         with self.lock:
@@ -102,6 +108,14 @@ def run(command: list[str], conversion: Path, prompt: str, model: str,
                 if interrupted_at is not None and time.monotonic() - interrupted_at > 10:
                     code = 124
                     break
+                if interrupted_at is None and usage.out_of_time():
+                    result["status"] = "time_limit"
+                    if thread_id is None or turn_id is None:
+                        code = 124  # no turn to interrupt yet; the process is stopped below
+                        break
+                    interrupted_at = time.monotonic()
+                    send({"id": 3, "method": "turn/interrupt", "params": {
+                        "threadId": thread_id, "turnId": turn_id}})
                 try:
                     line = inbox.get(timeout=0.2)
                 except queue.Empty:

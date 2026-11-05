@@ -1,0 +1,14 @@
+{
+ "name": "fir_lp21_full",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 40.6,
+ "when": "2026-11-05 14:06:04",
+ "evaluation time": "40.4s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "136 17600 0.8%",
+ "DSP": "11 80 13.8%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "136.9 MHz"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "conv_k5_r12",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 42.2,
+ "when": "2026-11-05 14:11:59",
+ "evaluation time": "42.0s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 2}",
+ "LUT": "20 17600 0.1%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "298.8 MHz"
+}

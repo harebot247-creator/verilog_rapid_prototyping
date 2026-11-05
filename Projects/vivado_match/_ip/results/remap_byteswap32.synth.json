@@ -1,0 +1,14 @@
+{
+ "name": "remap_byteswap32",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 38.5,
+ "when": "2026-11-05 14:12:00",
+ "evaluation time": "38.4s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "2 17600 0.0%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "864.3 MHz"
+}

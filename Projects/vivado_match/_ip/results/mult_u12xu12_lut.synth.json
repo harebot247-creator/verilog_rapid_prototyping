@@ -1,0 +1,14 @@
+{
+ "name": "mult_u12xu12_lut",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 36.6,
+ "when": "2026-11-05 13:57:55",
+ "evaluation time": "36.5s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 1}",
+ "LUT": "141 17600 0.8%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "210.7 MHz"
+}

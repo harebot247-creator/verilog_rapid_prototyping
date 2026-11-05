@@ -1,0 +1,44 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 15
+  signed: true
+output:
+  bits: 16
+  frac: 13
+  signed: true
+coefficients:
+- 0
+- -282
+- -322
+- 590
+- 1644
+- 0
+- -4229
+- -4140
+- 6990
+- 24241
+- 32767
+- 24241
+- 6990
+- -4140
+- -4229
+- 0
+- 1644
+- 590
+- -322
+- -282
+- 0
+coef_bits: 16
+data_bits: 16
+decimation: 1
+interpolation: 1
+rounding: symmetric_rounding_to_infinity
+full_bits: 33
+out_bits: 16
+channels: 1
+decimation_phase: 0
+hilbert: false
+target:
+  frequency: 100000000
+sim_samples: 4096

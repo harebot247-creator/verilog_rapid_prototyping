@@ -15,7 +15,9 @@ MAX_JOBS = 2
 # Persistent Tcl sessions an agent may keep open; idle ones hold memory only.
 MAX_TCL_SESSIONS = 4
 
+import contextlib
 import ctypes
+import fcntl
 import hashlib
 import json
 import os
@@ -50,6 +52,39 @@ TIMEOUT = {"sim": None, "synth": None}  # None: wait as long as it takes
 # Their results are exploratory: only sim and synth produce recorded measurements.
 PROGRAMS = ("vivado", "xvlog", "xvhdl", "xelab", "xsim")
 PR_SET_CHILD_SUBREAPER = 36
+# MAX_JOBS limits one conversion. A parallel batch (convert.py --parallel) also
+# shares a machine-wide pool across all of its conversions: "<directory>:<count>",
+# one lock file per slot, so concurrent Vivado processes stay bounded however
+# many agents run at once. Unset, there is no machine-wide limit.
+SLOTS_ENV = "VRP_TOOLCHAIN_SLOTS"
+
+
+@contextlib.contextmanager
+def machine_slot(cancel: threading.Event | None = None):
+    """Hold one machine-wide toolchain slot, waiting for one to free up.
+
+    A caller that hangs up while waiting gets in without a slot; it must check
+    ``cancel`` and not start anything."""
+    spec = os.environ.get(SLOTS_ENV)
+    if not spec:
+        yield
+        return
+    directory, _, count = spec.rpartition(":")
+    while not (cancel is not None and cancel.is_set()):
+        for index in range(int(count)):
+            handle = open(Path(directory) / f"slot{index}", "a")
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                handle.close()
+                continue
+            try:
+                yield
+            finally:
+                handle.close()  # releases the lock
+            return
+        time.sleep(0.5)
+    yield
 
 # Pulled out of the evaluators' own printed metrics so a run leaves behind a
 # machine-readable trail: one JSON object per evaluation, in call order.
@@ -255,6 +290,14 @@ def evaluate(tool: str, extra: list[str], output: Path,
 
     Nothing limits how long it runs; ``cancel`` (the caller hung up) or an
     interrupt here stops it and everything it started."""
+    with machine_slot(cancel):
+        if cancel is not None and cancel.is_set():
+            return 1, f"{tool} was stopped: the caller disconnected\n"
+        return _evaluate(tool, extra, output, cancel)
+
+
+def _evaluate(tool: str, extra: list[str], output: Path,
+              cancel: threading.Event | None) -> tuple[int, str]:
     command = [sys.executable, str(ROOT / f"{tool}.py"), str(output.parent)]
     command.extend(extra)
     try:
@@ -384,7 +427,7 @@ class Toolbox:
         if program == "vivado" and "-mode" not in args:
             args = ["-mode", "batch", *args]  # there is no display for the GUI
         started = time.monotonic()
-        with self.jobs:
+        with self.jobs, machine_slot(out.closed):
             if out.closed.is_set():
                 return
             process = subprocess.Popen(
@@ -496,7 +539,7 @@ class TclSession:
             script.write_text(code)
             done = f"@@VRP_DONE_{token}"
             # Hold a job slot only while Vivado is working on this command.
-            with self.toolbox.jobs:
+            with self.toolbox.jobs, machine_slot():
                 # Errors print their stack; a non-empty result prints like the
                 # interactive shell would. The marker carries the catch code.
                 try:

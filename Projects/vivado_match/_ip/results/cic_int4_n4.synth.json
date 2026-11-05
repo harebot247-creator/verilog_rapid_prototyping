@@ -1,0 +1,14 @@
+{
+ "name": "cic_int4_n4",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 38.9,
+ "when": "2026-11-05 14:08:34",
+ "evaluation time": "38.8s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "102 17600 0.6%",
+ "DSP": "5 80 6.2%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "191.6 MHz"
+}

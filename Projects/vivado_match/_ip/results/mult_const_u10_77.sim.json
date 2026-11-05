@@ -1,0 +1,31 @@
+{
+ "name": "mult_const_u10_77",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 7.1,
+ "when": "2026-11-05 14:12:42",
+ "evaluation time": "6.9s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 4096 output values; IN_LANES=1, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (10, 0, False), output (17, 0, False)",
+ "throughput": "1 cycles/sample",
+ "latency": "2 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/mult_const_u10_77/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/mult_const_u10_77/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/mult_const_u10_77/IO/outputs.npz (seed 4033721940125671821)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 78771.0,
+   "exact": true
+  }
+ },
+ "seed": 4033721940125671821
+}

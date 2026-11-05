@@ -1,0 +1,14 @@
+{
+ "name": "cordic_sincos_16_scaled",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 42.3,
+ "when": "2026-11-05 14:05:06",
+ "evaluation time": "42.1s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 2}",
+ "LUT": "1000 17600 5.7%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "222.1 MHz"
+}

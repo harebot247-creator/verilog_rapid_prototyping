@@ -1,0 +1,14 @@
+{
+ "name": "fir_lp21_trunc16",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 41.0,
+ "when": "2026-11-05 14:06:32",
+ "evaluation time": "40.9s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "128 17600 0.7%",
+ "DSP": "11 80 13.8%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "152.4 MHz"
+}

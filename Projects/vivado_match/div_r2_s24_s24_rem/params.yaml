@@ -1,0 +1,18 @@
+part: xc7z010clg400-1
+input:
+  bits: 24
+  frac: 0
+  signed: true
+output:
+  bits: 24
+  frac: 0
+  signed: true
+dividend_bits: 24
+divisor_bits: 24
+signed: true
+algorithm: radix2
+remainder: true
+fractional_bits: 24
+target:
+  frequency: 100000000
+sim_samples: 4096

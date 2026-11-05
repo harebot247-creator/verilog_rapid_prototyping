@@ -1,0 +1,31 @@
+{
+ "name": "f16_add",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 8.0,
+ "when": "2026-11-05 14:13:11",
+ "evaluation time": "7.8s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 4096 output values; IN_LANES=2, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (16, 0, False), output (16, 0, False)",
+ "throughput": "1 cycles/sample",
+ "latency": "12 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f16_add/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f16_add/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f16_add/IO/outputs.npz (seed 4438570518269891733)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 64512.0,
+   "exact": true
+  }
+ },
+ "seed": 4438570518269891733
+}

@@ -1,0 +1,14 @@
+{
+ "name": "dds_lut_p10_o12",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 36.7,
+ "when": "2026-11-05 14:08:46",
+ "evaluation time": "36.6s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 2}",
+ "LUT": "44 17600 0.2%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0.5 60",
+ "Fmax": "314.6 MHz"
+}

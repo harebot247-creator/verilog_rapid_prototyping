@@ -6,14 +6,21 @@ python code to benchmark and check if verilog code matches python code, as well 
 python Projects/my_project/main.py  
 
 ```sh
-python convert.py -m claude:sonnet -i Projects/turbo-3gpp
--o conversion_004/
+python convert.py 
+-m claude:sonnet 
+-i Projects/turbo-3gpp
+... or ... 
 -t test4small
+-o conversion_004/
 --token-budget 3e6  
 --resume conversion_024 
 --extra-prompt 
 --include conversion_021  # can't be used with --resume 
 --reasoning-effort high
+--time-limit SECONDS
+--parallel [N]
+
+python convert.py -m qwen -t test_match_vivado_IP_small --parallel 32 --time-limit 3600
 ```
 1.5e7 sonnet tokens/ 5 hours 
 claude:{sonnet,opus},codex:{gpt-6-luna,gpt-6-astra},whale,qwen
@@ -29,6 +36,16 @@ python convert.py -m claude:sonnet -i Projects/lte-sib1
 
 
 
+
+```sh
+python vivado_ip_compare.py conversion_test_010
+```
+creates conversion_test_010/vivado_ip_compare.md
+
+
+
+
+lower level tools used by other tools (good to get in the nitty gritty analyzing performance):
 ```sh
 python sim.py conversion_001/
 python sim.py conversion_001/ Projects/fft/

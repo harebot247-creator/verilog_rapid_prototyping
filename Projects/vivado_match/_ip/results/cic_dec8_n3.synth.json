@@ -1,0 +1,14 @@
+{
+ "name": "cic_dec8_n3",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 39.0,
+ "when": "2026-11-05 14:07:58",
+ "evaluation time": "38.9s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "93 17600 0.5%",
+ "DSP": "4 80 5.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "194.0 MHz"
+}

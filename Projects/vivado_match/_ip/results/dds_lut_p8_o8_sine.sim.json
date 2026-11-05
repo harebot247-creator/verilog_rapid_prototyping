@@ -1,0 +1,31 @@
+{
+ "name": "dds_lut_p8_o8_sine",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 7.9,
+ "when": "2026-11-05 14:13:54",
+ "evaluation time": "7.7s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4112 sent), 4096 output values; IN_LANES=1, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (9, 8, True), output (8, 7, True)",
+ "throughput": "1 cycles/sample",
+ "latency": "8 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/dds_lut_p8_o8_sine/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/dds_lut_p8_o8_sine/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/dds_lut_p8_o8_sine/IO/outputs.npz (seed 5747881720514248317)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 0.984375,
+   "exact": true
+  }
+ },
+ "seed": 5747881720514248317
+}

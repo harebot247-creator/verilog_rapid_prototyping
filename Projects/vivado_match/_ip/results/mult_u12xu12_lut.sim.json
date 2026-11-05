@@ -1,0 +1,31 @@
+{
+ "name": "mult_u12xu12_lut",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 7.7,
+ "when": "2026-11-05 14:12:43",
+ "evaluation time": "7.6s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 4096 output values; IN_LANES=2, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (12, 0, False), output (24, 0, False)",
+ "throughput": "1 cycles/sample",
+ "latency": "2 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/mult_u12xu12_lut/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/mult_u12xu12_lut/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/mult_u12xu12_lut/IO/outputs.npz (seed 8888793100165290716)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 16486730.0,
+   "exact": true
+  }
+ },
+ "seed": 8888793100165290716
+}

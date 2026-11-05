@@ -1,0 +1,14 @@
+{
+ "name": "cmpy_12x12_luts",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 40.4,
+ "when": "2026-11-05 14:10:43",
+ "evaluation time": "40.2s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 4, 'OUT_LANES': 2}",
+ "LUT": "670 17600 3.8%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "152.4 MHz"
+}

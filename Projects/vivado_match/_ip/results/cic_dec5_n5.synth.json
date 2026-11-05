@@ -1,0 +1,14 @@
+{
+ "name": "cic_dec5_n5",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 38.8,
+ "when": "2026-11-05 14:08:28",
+ "evaluation time": "38.7s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "120 17600 0.7%",
+ "DSP": "6 80 7.5%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "226.4 MHz"
+}

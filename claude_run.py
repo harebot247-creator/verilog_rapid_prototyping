@@ -74,6 +74,11 @@ def run(command: list[str], conversion: Path, prompt: str, usage, stop_process, 
         code = 1
         try:
             while True:
+                if usage.out_of_time():
+                    # Print mode has no turn/interrupt; stop the whole group.
+                    result["status"] = "time_limit"
+                    code = 124
+                    break
                 try:
                     line = inbox.get(timeout=0.2)
                 except queue.Empty:

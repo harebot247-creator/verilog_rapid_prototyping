@@ -1,0 +1,14 @@
+{
+ "name": "fir_interp4_48",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 42.4,
+ "when": "2026-11-05 14:07:31",
+ "evaluation time": "42.2s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 4}",
+ "LUT": "111 17600 0.6%",
+ "DSP": "48 80 60.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "115.7 MHz"
+}

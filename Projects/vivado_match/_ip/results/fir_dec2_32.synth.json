@@ -1,0 +1,14 @@
+{
+ "name": "fir_dec2_32",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 41.1,
+ "when": "2026-11-05 14:07:13",
+ "evaluation time": "41.0s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "215 17600 1.2%",
+ "DSP": "9 80 11.2%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "133.9 MHz"
+}

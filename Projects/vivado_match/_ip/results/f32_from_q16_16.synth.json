@@ -1,0 +1,14 @@
+{
+ "name": "f32_from_q16_16",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 37.7,
+ "when": "2026-11-05 14:02:36",
+ "evaluation time": "37.6s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "182 17600 1.0%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "232.8 MHz"
+}

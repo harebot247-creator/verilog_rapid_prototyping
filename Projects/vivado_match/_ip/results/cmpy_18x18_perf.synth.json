@@ -1,0 +1,14 @@
+{
+ "name": "cmpy_18x18_perf",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 39.3,
+ "when": "2026-11-05 14:10:14",
+ "evaluation time": "39.2s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 4, 'OUT_LANES': 2}",
+ "LUT": "98 17600 0.6%",
+ "DSP": "4 80 5.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "212.9 MHz"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "cordic_atan_12_round",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 40.6,
+ "when": "2026-11-05 14:05:46",
+ "evaluation time": "40.4s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 1}",
+ "LUT": "565 17600 3.2%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "172.4 MHz"
+}

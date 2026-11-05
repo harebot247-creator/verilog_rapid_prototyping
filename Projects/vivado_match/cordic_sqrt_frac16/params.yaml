@@ -1,0 +1,23 @@
+part: xc7z010clg400-1
+input:
+  bits: 17
+  frac: 0
+  signed: true
+output:
+  bits: 17
+  frac: 0
+  signed: true
+function: square_root
+in_bits: 16
+out_bits: 16
+round: truncate
+compensate: false
+phase_units: radians
+data_format: unsignedfraction
+inputs:
+- x
+outputs:
+- x
+target:
+  frequency: 100000000
+sim_samples: 4096

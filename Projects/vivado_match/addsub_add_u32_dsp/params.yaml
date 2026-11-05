@@ -1,0 +1,16 @@
+part: xc7z010clg400-1
+input:
+  bits: 33
+  frac: 0
+  signed: true
+output:
+  bits: 33
+  frac: 0
+  signed: false
+bits: 32
+signed: false
+mode: add
+b_const: null
+target:
+  frequency: 100000000
+sim_samples: 4096

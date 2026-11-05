@@ -1,0 +1,21 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 15
+  signed: true
+output:
+  bits: 25
+  frac: 15
+  signed: true
+N: 256
+architecture: pipelined_streaming_io
+inverse: false
+scaled: false
+schedule: 0
+in_bits: 16
+twiddle_bits: 16
+out_bits: 25
+rounding: truncation
+sim_samples: 4096
+target:
+  frequency: 100000000

@@ -1,0 +1,14 @@
+{
+ "name": "counter_inc5_w12",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 37.2,
+ "when": "2026-11-05 13:59:46",
+ "evaluation time": "37.1s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "4 17600 0.0%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "352.2 MHz"
+}

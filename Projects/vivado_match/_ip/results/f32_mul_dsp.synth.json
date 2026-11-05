@@ -1,0 +1,14 @@
+{
+ "name": "f32_mul_dsp",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 39.4,
+ "when": "2026-11-05 14:01:53",
+ "evaluation time": "39.3s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 1}",
+ "LUT": "145 17600 0.8%",
+ "DSP": "2 80 2.5%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "219.0 MHz"
+}

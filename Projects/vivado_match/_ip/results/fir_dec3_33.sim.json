@@ -1,0 +1,31 @@
+{
+ "name": "fir_dec3_33",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 12.3,
+ "when": "2026-11-05 14:13:49",
+ "evaluation time": "12.2s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4095 input samples measured (4095 sent), 1365 output values; IN_LANES=1, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (16, 15, True), output (34, 30, True)",
+ "throughput": "1 cycles/sample",
+ "latency": "17 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 1365 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fir_dec3_33/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fir_dec3_33/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fir_dec3_33/IO/outputs.npz (seed 65374949358177399)",
+ "measurements": {
+  "all": {
+   "samples": 1365,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 3.6600432796403766,
+   "exact": true
+  }
+ },
+ "seed": 65374949358177399
+}

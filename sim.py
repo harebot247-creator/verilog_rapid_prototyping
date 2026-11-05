@@ -404,7 +404,10 @@ def main() -> int:
         sources = [str(tb), *map(str, files)]
         readable = sorted({Path(f).resolve().parent for f in files} - {work})
         built = subprocess.run(xilinx.command(
-            f"xvlog -sv {shlex.join(sources)} && xelab -debug off -s vrp_tb tb",
+            # unisims_ver resolves Xilinx primitives (LUT6, DSP48E1, ...) that the RTL
+            # instantiates, e.g. a Vivado IP's simulation netlist; it is only searched
+            # for modules the RTL does not define itself.
+            f"xvlog -sv {shlex.join(sources)} && xelab -debug off -L unisims_ver -s vrp_tb tb",
             work, [work], readable), cwd=work, text=True, capture_output=True)
         if built.returncode:
             print(built.stdout + built.stderr, end="", file=sys.stderr)

@@ -1,0 +1,14 @@
+{
+ "name": "multadd_s18x18_plus_s40",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 42.2,
+ "when": "2026-11-05 14:00:29",
+ "evaluation time": "42.0s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 3, 'OUT_LANES': 1}",
+ "LUT": "2 17600 0.0%",
+ "DSP": "1 80 1.2%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "394.5 MHz"
+}

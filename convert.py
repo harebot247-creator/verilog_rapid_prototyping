@@ -18,7 +18,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -80,6 +82,17 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
                         help="additional conversion requirements")
     parser.add_argument("--token-budget", type=float, default=math.inf,
                         help="per-project weighted Codex/Claude token limit (default: none; 0 also means none)")
+    parser.add_argument("--time-limit", type=float, default=math.inf, metavar="SECONDS",
+                        help="per-project wall-clock limit on the agent (default: none). When it "
+                             "runs out the agent is stopped and the closing reference check still "
+                             "runs, as for --token-budget. Time spent waiting for a toolchain slot "
+                             "counts.")
+    parser.add_argument("--parallel", type=int, nargs="?", const=0, default=1, metavar="N",
+                        help="with -t: run N conversions at once; --parallel alone runs every "
+                             "project at once (default: one at a time)")
+    parser.add_argument("--toolchain-jobs", type=int, default=6, metavar="N",
+                        help="with --parallel: Vivado/xsim jobs allowed at once across the whole "
+                             "batch (default: 6; each takes a few GB)")
     parser.add_argument("--token-weights", type=float, nargs=3, default=[1, 5, 0.1],
                         metavar=("INPUT", "OUTPUT", "CACHED"),
                         help="weights for uncached input, output and cached input (default: 1 5 0.1)")
@@ -286,6 +299,9 @@ def batch_info(args: argparse.Namespace, projects: list[Path]) -> dict:
     info = model.settings(args)
     info["test_file"] = str(args.test)
     info["token_budget"] = args.token_budget if math.isfinite(args.token_budget) else None
+    info["time_limit_seconds"] = args.time_limit if math.isfinite(args.time_limit) else None
+    info["parallel"] = args.parallel
+    info["toolchain_jobs"] = args.toolchain_jobs if args.parallel != 1 else None
     info["token_weights"] = dict(zip(("uncached_input", "output", "cached_input"), args.token_weights))
     info["projects"] = [str(project) for project in projects]
     info["captured_at_utc"] = datetime.now(timezone.utc).isoformat()
@@ -503,6 +519,8 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
             raise RuntimeError("evaluation service did not start")
         print(f"running {harness} in {conversion}")
         print(f"log: {log}")
+        if math.isfinite(args.time_limit):
+            usage.deadline = time.monotonic() + args.time_limit
         if harness == "codex":
             def on_thread(thread_id):
                 session["session_id"] = thread_id
@@ -530,7 +548,12 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
                 except OSError as error:
                     raise RuntimeError(f"cannot start {harness}: {error}") from error
                 try:
-                    returncode = process.wait()
+                    remaining = usage.deadline - time.monotonic() if usage.deadline else None
+                    returncode = process.wait(timeout=max(remaining, 0) if remaining is not None else None)
+                except subprocess.TimeoutExpired:
+                    terminate(process)
+                    returncode = 124
+                    print(f"agent stopped: time_limit ({args.time_limit:g}s)")
                 except KeyboardInterrupt:
                     terminate(process)
                     raise RuntimeError(f"{harness} was interrupted; see {log}")
@@ -576,16 +599,15 @@ def run_batch(args: argparse.Namespace) -> int:
             (source_archive / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, source_archive / name)
         print(f"model settings: {batch / 'model_info.yaml'}", flush=True)
-    failures = []
-    for index, (project, output) in enumerate(items, 1):
-        print(f"[{index}/{len(items)}] {project} -> {output}", flush=True)
+    commands = []
+    for project, output in items:
         runner = ROOT / "convert.py" if args.dry_run else source_archive / "convert.py"
         command = [sys.executable, str(runner), "-m", args.model,
                    "-i", str(project), "-o", str(output),
                    "--qwen", args.qwen, "--codex", args.codex,
                    "--claude", args.claude, "--whale", args.whale]
         command.extend(("--token-budget", str(args.token_budget), "--token-weights",
-                        *map(str, args.token_weights)))
+                        *map(str, args.token_weights), "--time-limit", str(args.time_limit)))
         if args.qwen_model:
             command.extend(("--qwen-model", args.qwen_model))
         if args.reasoning_effort is not None:
@@ -596,13 +618,58 @@ def run_batch(args: argparse.Namespace) -> int:
             command.extend(("--allow-write", str(path)))
         if args.dry_run:
             command.append("--dry-run")
-        if subprocess.run(command, check=False).returncode:
-            failures.append(project.name)
+        commands.append(command)
+    failures = []
+    if args.parallel == 1 or args.dry_run:
+        for index, ((project, output), command) in enumerate(zip(items, commands), 1):
+            print(f"[{index}/{len(items)}] {project} -> {output}", flush=True)
+            if subprocess.run(command, check=False).returncode:
+                failures.append(project.name)
+    else:
+        failures = run_parallel(args, batch, items, commands)
     state = "batch dry run" if args.dry_run else "batch complete"
     print(f"{state}: {len(items) - len(failures)}/{len(items)} succeeded; {batch}")
     if failures:
         print(f"failed: {', '.join(failures)}", file=sys.stderr)
     return 1 if failures else 0
+
+
+def run_parallel(args: argparse.Namespace, batch: Path, items, commands) -> list[str]:
+    """Run the batch's conversions concurrently; each one's console goes to logs/.
+
+    The conversions share a machine-wide pool of toolchain slots (see
+    evald.SLOTS_ENV), so the number of agents doesn't multiply Vivado runs."""
+    workers = args.parallel or len(items)
+    logs = batch / "logs"
+    logs.mkdir(exist_ok=True)
+    slots = batch / "logs" / ".toolchain_slots"
+    slots.mkdir(exist_ok=True)
+    environment = {**os.environ, evald.SLOTS_ENV: f"{slots}:{args.toolchain_jobs}"}
+    started = time.monotonic()
+    lock = threading.Lock()
+    failures, done = [], [0]
+    print(f"running {len(items)} conversions, {workers} at a time, "
+          f"{args.toolchain_jobs} toolchain jobs at once; consoles in {logs}", flush=True)
+
+    def one(item, command):
+        project, output = item
+        console = logs / f"{output.name}.log"
+        with console.open("w") as stream:
+            code = subprocess.run(command, check=False, stdin=subprocess.DEVNULL, stdout=stream,
+                                  stderr=subprocess.STDOUT, env=environment).returncode
+        with lock:
+            done[0] += 1
+            if code:
+                failures.append(project.name)
+            minutes, seconds = divmod(int(time.monotonic() - started), 60)
+            state = "ok" if not code else f"exit {code}"
+            print(f"[{done[0]}/{len(items)} {minutes}:{seconds:02d}] {project.name} -> {output.name}: "
+                  f"{state}", flush=True)
+
+    with ThreadPoolExecutor(workers) as pool:
+        for future in [pool.submit(one, item, command) for item, command in zip(items, commands)]:
+            future.result()
+    return failures
 
 
 def run(argv: list[str] | None = None) -> int:
@@ -621,6 +688,12 @@ def run(argv: list[str] | None = None) -> int:
             or any(not math.isfinite(v) or v < 0 for v in args.token_weights) or not any(args.token_weights)):
         raise ValueError("the token budget must be nonnegative (inf for none), and the weights "
                          "finite and nonnegative with a positive weight")
+    if args.time_limit <= 0 or math.isnan(args.time_limit):
+        raise ValueError("the time limit must be positive seconds (inf for none)")
+    if args.parallel < 0 or args.toolchain_jobs < 1:
+        raise ValueError("--parallel takes N >= 0 (0 or no value: all at once); --toolchain-jobs N >= 1")
+    if args.parallel != 1 and not args.test:
+        raise ValueError("--parallel runs a -t batch")
     harness = model.check(args)
     if args.test and args.include:
         raise ValueError("--include seeds one conversion; it cannot be combined with -t")

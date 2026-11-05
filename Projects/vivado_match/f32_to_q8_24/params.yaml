@@ -1,0 +1,16 @@
+part: xc7z010clg400-1
+input:
+  bits: 32
+  frac: 0
+  signed: false
+output:
+  bits: 32
+  frac: 0
+  signed: false
+operation: to_q8_24
+width: 32
+int_bits: 8
+frac_bits: 24
+target:
+  frequency: 100000000
+sim_samples: 4096

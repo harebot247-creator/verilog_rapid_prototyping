@@ -1,0 +1,14 @@
+{
+ "name": "div_lut_u8_u8_rem",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 43.9,
+ "when": "2026-11-05 14:01:18",
+ "evaluation time": "43.8s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "55 17600 0.3%",
+ "DSP": "2 80 2.5%",
+ "RAM": "0.5 60",
+ "Fmax": "283.2 MHz"
+}

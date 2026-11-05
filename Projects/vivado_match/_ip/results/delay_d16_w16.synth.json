@@ -1,0 +1,14 @@
+{
+ "name": "delay_d16_w16",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 37.4,
+ "when": "2026-11-05 13:59:47",
+ "evaluation time": "37.3s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 1}",
+ "LUT": "10 17600 0.1%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "293.3 MHz"
+}

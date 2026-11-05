@@ -1,0 +1,14 @@
+{
+ "name": "f32_fma",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 42.6,
+ "when": "2026-11-05 14:02:36",
+ "evaluation time": "42.5s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 3, 'OUT_LANES': 1}",
+ "LUT": "771 17600 4.4%",
+ "DSP": "4 80 5.0%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "178.8 MHz"
+}

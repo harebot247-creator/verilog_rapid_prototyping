@@ -1,0 +1,14 @@
+{
+ "name": "f16_mul",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 37.9,
+ "when": "2026-11-05 14:03:54",
+ "evaluation time": "37.8s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 1}",
+ "LUT": "83 17600 0.5%",
+ "DSP": "1 80 1.2%",
+ "RAM": "0 60 0.0%",
+ "Fmax": "226.6 MHz"
+}

@@ -1,0 +1,24 @@
+part: xc7z010clg400-1
+input:
+  bits: 12
+  frac: 0
+  signed: true
+output:
+  bits: 12
+  frac: 0
+  signed: true
+function: sin_and_cos
+in_bits: 12
+out_bits: 12
+round: round_pos_neg_inf
+compensate: false
+phase_units: radians
+data_format: null
+inputs:
+- phase
+outputs:
+- cos
+- sin
+target:
+  frequency: 100000000
+sim_samples: 4096

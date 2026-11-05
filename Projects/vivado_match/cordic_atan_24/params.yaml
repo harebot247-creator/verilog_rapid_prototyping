@@ -1,0 +1,23 @@
+part: xc7z010clg400-1
+input:
+  bits: 24
+  frac: 0
+  signed: true
+output:
+  bits: 24
+  frac: 0
+  signed: true
+function: arc_tan
+in_bits: 24
+out_bits: 24
+round: truncate
+compensate: false
+phase_units: radians
+data_format: null
+inputs:
+- xy
+outputs:
+- phase
+target:
+  frequency: 100000000
+sim_samples: 4096

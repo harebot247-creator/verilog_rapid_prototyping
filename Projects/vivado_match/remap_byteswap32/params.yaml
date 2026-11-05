@@ -1,0 +1,46 @@
+part: xc7z010clg400-1
+input:
+  bits: 32
+  frac: 0
+  signed: false
+output:
+  bits: 32
+  frac: 0
+  signed: false
+bits: 32
+permutation:
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+target:
+  frequency: 100000000
+sim_samples: 4096

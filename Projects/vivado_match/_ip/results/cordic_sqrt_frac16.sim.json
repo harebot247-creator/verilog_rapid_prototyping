@@ -1,0 +1,31 @@
+{
+ "name": "cordic_sqrt_frac16",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 9.7,
+ "when": "2026-11-05 14:13:24",
+ "evaluation time": "9.5s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 4096 output values; IN_LANES=1, OUT_LANES=1",
+ "formats (bits, frac, signed)": "input (17, 0, True), output (17, 0, True)",
+ "throughput": "1 cycles/sample",
+ "latency": "18 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 4096 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/cordic_sqrt_frac16/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/cordic_sqrt_frac16/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/cordic_sqrt_frac16/IO/outputs.npz (seed 6043261975261352917)",
+ "measurements": {
+  "all": {
+   "samples": 4096,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 46120.0,
+   "exact": true
+  }
+ },
+ "seed": 6043261975261352917
+}
