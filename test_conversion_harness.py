@@ -125,7 +125,7 @@ time.sleep(30)
             (conversion / 'IO' / 'tb.sv').write_text('agent edited')
             (conversion / 'rtl' / 'top.sv').write_text('module top; endmodule')
 
-            def fake(tool, extra, output):
+            def fake(tool, extra, output, cancel=None):
                 if tool == 'sim':
                     (output.parent / 'IO' / 'tb.sv').write_text('from original sim')
                     return 0, 'bits of precision: inf\n'
@@ -145,6 +145,115 @@ time.sleep(30)
     def test_agent_cannot_override_reference(self):
         reply = evald.handle({'tool': 'sim', 'args': ['/some/oracle']}, Path('/source'), Path('/rtl'))
         self.assertEqual(reply['exit'], 2)
+
+    def test_resume_refuses_older_harness_sessions(self):
+        import convert
+        with tempfile.TemporaryDirectory() as name:
+            old = Path(name)
+            (old / 'session.json').write_text(json.dumps(
+                {'harness': 'claude', 'model': 'claude', 'input': '/p', 'session_id': 's'}))
+            with self.assertRaisesRegex(ValueError, 'harness version 1'):
+                convert.load_session(convert.arguments(['--resume', str(old)]))
+
+    def test_include_copies_the_work_and_sets_the_old_reference_aside(self):
+        import convert
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            earlier = root / 'conversion_021'
+            for folder in ('rtl', 'firmware', 'turbo', 'IO', 'synthesis', 'previous_runs/01'):
+                (earlier / folder).mkdir(parents=True)
+            (earlier / 'rtl' / 'top.sv').write_text('module top; endmodule')
+            (earlier / 'firmware' / 'main.s').write_text('HALT')
+            (earlier / 'turbo' / 'main.py').write_text('old reference')
+            (earlier / 'python').symlink_to('turbo', target_is_directory=True)
+            (earlier / 'IO' / 'vectors.hex').write_text('0')
+            for record in ('run.json', 'session.json', 'evald.jsonl', 'TOOL_GUIDE.md', 'vtcl_main.log'):
+                (earlier / record).write_text('{"input": "/projects/turbo"}')
+            (earlier / 'PLAN.md').write_text('plan')
+            project = root / 'sib1'
+            project.mkdir()
+            (project / 'main.py').write_text('new reference')
+            (project / 'params.yaml').write_text('{}')
+            included = convert.describe_include(earlier, project)
+            self.assertEqual(included['entries'], ['PLAN.md', 'firmware', 'rtl', 'previous_reference'])
+            new = root / 'conversion_024'
+            convert.include_conversion(included, new)
+            convert.prepare_layout(project, new)
+            self.assertEqual((new / 'firmware' / 'main.s').read_text(), 'HALT')
+            self.assertEqual((new / 'previous_reference' / 'main.py').read_text(), 'old reference')
+            self.assertEqual((new / 'python' / 'main.py').read_text(), 'new reference')
+            for gone in ('IO', 'synthesis', 'previous_runs', 'run.json', 'session.json',
+                         'evald.jsonl', 'vtcl_main.log', 'turbo'):
+                self.assertFalse((new / gone).exists(), gone)
+            prompt = convert.make_prompt(project, new, '', included)
+            self.assertIn('previous_reference/', prompt)
+            self.assertIn('/projects/turbo', prompt)
+            self.assertNotIn('does not start empty', convert.make_prompt(project, new))
+            # Including the included conversion keeps both old references apart.
+            (new / 'session.json').write_text('{"input": "%s"}' % project)
+            again = convert.describe_include(new, root / 'other')
+            self.assertEqual(again['renamed'], 'previous_reference_2')
+            with self.assertRaisesRegex(ValueError, 'python link'):
+                convert.describe_include(new / 'rtl')
+
+    def test_xilinx_jail_writes_only_the_conversion(self):
+        import xilinx
+        with tempfile.TemporaryDirectory() as name, patch.object(xilinx, '_launcher', '/fhs'):
+            conversion = Path(name)
+            argv = xilinx.command('xsim snap -R', conversion / 'IO', [conversion])
+            self.assertIn('--unshare-net', argv)
+            self.assertIn('--clearenv', argv)
+            self.assertEqual(argv[argv.index('--remount-ro') + 1], '/')
+            writable = [argv[i + 1] for i, part in enumerate(argv) if part == '--bind']
+            self.assertEqual(writable, [str(conversion)])
+            readable = [argv[i + 1] for i, part in enumerate(argv) if part == '--ro-bind']
+            self.assertNotIn(str(Path.home()), readable)
+            self.assertEqual(argv[argv.index('--') + 1], '/fhs')
+
+    def test_direct_commands_stay_inside_the_conversion(self):
+        class Out:
+            def __init__(self):
+                self.messages, self.closed = [], __import__('threading').Event()
+            def send(self, **message):
+                self.messages.append(message)
+        with tempfile.TemporaryDirectory() as name:
+            toolbox = evald.Toolbox(Path(name))
+            try:
+                for payload in ({'program': 'bash', 'args': ['-c', 'id'], 'cwd': name},
+                                {'program': 'vivado', 'cwd': '/tmp'}):
+                    out = Out()
+                    toolbox.run_program(payload, out)
+                    self.assertEqual(out.messages[-1]['exit'], 2)
+                out = Out()
+                toolbox.tcl({'code': 'puts hi', 'cwd': '/'}, out)
+                self.assertEqual(out.messages[-1]['exit'], 2)
+                out = Out()
+                toolbox.tcl({'action': 'stop', 'session': '../x'}, out)
+                self.assertEqual(out.messages[-1]['exit'], 2)
+            finally:
+                toolbox.shutdown()
+
+    def test_trail_does_not_follow_planted_links(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / 'victim').write_text('keep')
+            (root / 'evald.jsonl').symlink_to(root / 'victim')
+            evald.record(root / 'evald.jsonl', {'tool': 'sim'})
+            self.assertEqual((root / 'victim').read_text(), 'keep')
+
+    def test_stubs_cover_the_xilinx_tools(self):
+        with tempfile.TemporaryDirectory() as name:
+            stubs = Path(name)
+            evald.install_clients(stubs, stubs / 'evald.sock')
+            for tool in ('sim', 'synth', *evald.PROGRAMS, 'vtcl'):
+                self.assertTrue((stubs / tool).stat().st_mode & 0o111, tool)
+            shown = subprocess.run([sys.executable, str(stubs / 'vtcl'), '--help'],
+                                   capture_output=True, text=True)
+            self.assertEqual(shown.returncode, 0)
+            self.assertIn('persistent', shown.stdout)
+            missing = subprocess.run([sys.executable, str(stubs / 'xsim'), '--version'],
+                                     capture_output=True, text=True)
+            self.assertEqual(missing.returncode, 70)
 
 
 if __name__ == '__main__':

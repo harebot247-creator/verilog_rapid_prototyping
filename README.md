@@ -10,21 +10,24 @@ python convert.py -m claude:sonnet -i Projects/turbo-3gpp
 -o conversion_004/
 -t test4small
 --token-budget 3e6  
---resume conversion_015/rtl
+--resume conversion_024 
 --extra-prompt 
+--include conversion_021  # can't be used with --resume 
 --reasoning-effort high
 ```
-124 is token budget 
-claude:opus,claude:sonnet,codex:gpt-6-luna, gpt-6-luna,whale,qwen
+1.5e7 sonnet tokens/ 5 hours 
+claude:{sonnet,opus},codex:{gpt-6-luna,gpt-6-astra},whale,qwen
 
+python convert.py -m codex:gpt-6-luna -i Projects/lte-sib1 --include conversion_021
 
 python convert.py -m claude:sonnet -i Projects/lte-sib1 --resume conversion_021 --token-budget 1.5e7 
 
 
 python convert.py -m claude:sonnet -i Projects/lte-sib1 --resume conversion_023 --token-budget 1.5e7 --extra-prompt "copy code from conversion_021 that successfully passed simulation matching turbo-3gpp python"
 
+python convert.py -m claude:sonnet -i Projects/lte-sib1 
 
-1.5e7 sonnet tokens/ 5 hours 
+
 
 ```sh
 python sim.py conversion_001/
@@ -192,17 +195,17 @@ tool call or file edit (with failed tool results), and one summary line per
 summaries print to the terminal.
 
 Codex uses its app-server protocol to retain all emitted events and receive live
-token usage updates. Per-project defaults are a 150,000 weighted-token budget:
+token usage updates. By default nothing stops a run; with a budget, usage is weighted:
 
 ```text
 weighted = (input - cached_input) + 5 * output + 0.1 * cached_input
 ```
 
 Set `--token-budget NUMBER` and `--token-weights INPUT OUTPUT CACHED` to change
-this; `--token-budget 0` disables stopping. The default weights match GPT-6 Luna's
+this; the default (and `--token-budget 0`) never stops. The default weights match GPT-6 Luna's
 standard short-context API price ratios: $0.10/$0.50/$0.01 per million uncached
 input/output/cached-input tokens (verified 2026-09-28). One million weighted
-tokens therefore represents $0.10; the default 150,000 budget represents $0.015.
+tokens therefore represents $0.10.
 `run.json` includes a separate `api_cost_estimate` for Luna, independent of custom
 weights. This excludes unreported cache-write premiums, long-context premiums,
 service-tier/regional adjustments and tool fees; it is not Codex subscription
@@ -242,15 +245,20 @@ python convert.py -m codex:gpt-6-luna -t test4small --reasoning-effort low
 effective settings. Batch `harness_sources/` freezes the scripts
 used by that batch; `model_info.yaml` records their hashes and the budget settings.
 Codex and Claude runs write `session.json` (harness, model, input, effort,
-session/thread id) before the agent starts. `--resume DIR` on such a conversion
-directory continues that agent session in place, e.g.
-`python convert.py --resume conversion_021 --token-budget 2e6`: the stopped
+session/thread id, harness version) before the agent starts. `--resume DIR` on
+such a conversion directory continues that agent session in place, e.g.
+`python convert.py --resume conversion_024 --token-budget 2e6`: the stopped
 run's records move to `previous_runs/NN/`, and the budget applies to the
-resumed run alone.
+resumed run alone. Only sessions stamped with the current `HARNESS_VERSION`
+(convert.py) resume; bump it when the agent-facing tools change.
+`--include DIR` starts a new conversion from a copy of an earlier one instead:
+everything except its run records, `session.json`, `IO/` and `synthesis/`, with
+its reference copy (its `python` link's target) renamed `previous_reference/`;
+the prompt tells the agent where the files came from.
 `--extra-prompt TEXT` appends user requirements.
 
 The agent prompt is the Jinja template `prompts/convert.md.j2` (variables:
-`project`, `conversion`, `extra`); `prompts/tool_guide.md` becomes the
+`project`, `conversion`, `extra`, `included`); `prompts/tool_guide.md` becomes the
 conversion's `TOOL_GUIDE.md` and the `sim`/`synth` help text. The prompt
 requires a PLAN.md (architecture, widths, resource and pipelining budget,
 milestones) before RTL, and treats routed timing at the target clock as a hard
@@ -307,14 +315,25 @@ by `evald.py`. A run aborts if `bwrap` is missing.
   request to `evald.py` and print what it returns. Vivado stays on the host;
   simulation writes its generated testbench and vectors to `IO/`, where the
   agent can inspect them. Flags are allowlisted.
+- **Direct Xilinx tools:** `vivado`, `xvlog`, `xvhdl`, `xelab`, `xsim` and
+  `vtcl` (a persistent `vivado -mode tcl` session) take any arguments, so
+  argument checks cannot contain them: Vivado's Tcl can `exec` and write files.
+  `xilinx.py` instead runs each one in its own bubblewrap jail on the host:
+  the conversion directory is the only writable path, the toolchain and system
+  paths are read-only, the rest of the home directory is absent, and there is
+  no network. `sim`'s xsim runs use the same jail. Their output streams back
+  over the socket; closing the client kills the job. They are logged to
+  `vivado_commands.jsonl`, not `evald.jsonl`.
 - **Environment:** `--clearenv` prevents unrelated shell secrets from being
   inherited. Whale alone receives `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL`, and
   `WHALE_API` if set, in addition to its mounted home directory.
 - **Network is shared** with the host so the CLI can reach its model service.
 
-`evald.py` also supervises the toolchain: one evaluation at a time, a hard
-timeout, and `PR_SET_CHILD_SUBREAPER` plus a `/proc` ancestry walk so a
-timed-out Vivado cannot orphan itself and burn CPU for the rest of the session.
+`evald.py` also supervises the toolchain: at most `MAX_JOBS` (2) toolchain
+jobs at once across sim, synth and direct commands, one sim and one synth at a
+time, and `PR_SET_CHILD_SUBREAPER` plus a `/proc` ancestry walk so a stopped
+Vivado cannot orphan itself and burn CPU for the rest of the session. Tcl
+sessions close when the agent finishes, before the final reference check.
 
 `--dry-run` prints the `bwrap` line with any forwarded API key redacted;
 `--allow-write` widens the filesystem boundary.

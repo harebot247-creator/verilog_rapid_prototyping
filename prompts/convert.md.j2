@@ -8,6 +8,18 @@ You own this entire conversion folder, including the Python copy for debugging.
 Everything outside it is read-only (a sandbox enforces this). The original
 Python and parameters at {{ project }} are checked independently after you
 finish; changing the copy cannot change that final measurement.
+{% if included %}
+This folder does not start empty: it is a copy of an earlier conversion,
+{{ included.path }}, which converted a different reference
+({{ included.reference }}). Its files are here as that agent left them
+({{ included.entries | join(", ") }}), with two changes: its reference copy is now
+{{ included.renamed }}/, and python/ links to this conversion's reference
+instead. Its run records, IO/ and synthesis/ were not copied. Reuse and adapt
+whatever applies to this reference instead of rewriting it; nothing in it has
+been measured against this reference yet. Files may still name paths under
+{{ included.path }}, which you cannot read: the same files are here, and
+anything that imported python/ now gets the new reference.
+{% endif %}
 The complete evaluator interface is documented in TOOL_GUIDE.md. Start there;
 you do not need to discover the socket protocol or inspect evaluator internals.
 `sim` and `synth` are ready-to-use commands on PATH, run from this directory.
@@ -74,7 +86,8 @@ Work loop:
    changed reference files: measured numbers, not a generic passing verdict.
 
 Do not install software, commit, push, or change anything outside this conversion.
-Use the supplied tools rather than trying to invoke Vivado inside the sandbox.
+Vivado, xsim and a persistent Vivado Tcl session (vtcl) are available as
+commands; see TOOL_GUIDE.md. Do not try to install or locate a toolchain.
 The runner records every evaluation and terminates at the weighted token budget.
 {% if extra %}
 Additional user requirements:

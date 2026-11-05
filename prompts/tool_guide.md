@@ -7,13 +7,53 @@ toolchain; no server startup, package installation or socket probing is needed.
     sim --samples 20000        # measure a longer (or shorter) stream prefix
     sim --drain-stall 20       # additionally test randomized output backpressure
     sim --rate 50000000        # optional paced-input experiment (samples/second)
+    sim --simulator iverilog   # iverilog instead of the default xsim
     synth                     # resource counts and synthesis-estimated Fmax
     synth --paths 5            # show worst timing paths to guide pipelining
     synth --implement         # place and route: measured routed timing
 
 Both accept --top MODULE if automatic top detection is ambiguous. No positional
 paths are needed or accepted. sim always uses this conversion's Python copy;
-the runner separately tests the original Python when you finish.
+the runner separately tests the original Python when you finish. These two
+are the recorded measurements.
+
+sim uses Vivado's xsim by default: about 6x faster than iverilog on long
+streams, with ~3 s of fixed compile cost. iverilog compiles instantly, so it
+can win for runs of a few thousand cycles.
+
+## Vivado and xsim directly
+
+The Xilinx tools (Vivado 2023.2) also run as ordinary commands, from anywhere
+inside this conversion, with any arguments:
+
+    vivado -mode batch -source x.tcl     # -mode batch is added if no -mode is given
+    xvlog -sv a.sv b.sv; xelab -debug typical tb -s snap; xsim snap -R
+
+They run on the host, jailed to this conversion directory (no network, nothing
+else writable), and stream their output. At most 2 toolchain jobs run at once,
+counting sim and synth; extra commands wait for a slot. There is no GUI.
+
+`vtcl` keeps a `vivado -mode tcl` session open between calls, so state persists
+and nothing restarts:
+
+    vtcl 'open_checkpoint synthesis/post_route.dcp'      # once, ~10 s
+    vtcl 'report_timing -max_paths 3 -return_string'     # then each query is instant
+    vtcl -s simdbg 'exec xvlog -sv tb.sv rtl/top.sv 2>@1; exec xelab -debug typical tb -s dbg 2>@1'
+    vtcl -s simdbg 'xsim dbg; run 20 us; get_value /tb/dut/state'
+    vtcl -s simdbg 'restart; run all'                    # rerun without reloading
+    vtcl -f script.tcl     vtcl < script.tcl
+    vtcl --list            vtcl -s NAME --stop
+
+Sessions are named (-s, default main; up to 4 open). Each call runs in your
+current directory; exit status 1 means the Tcl code raised an error. Inside
+Tcl, `exec` external tools with `2>@1` as the last word, or their stderr chatter
+becomes an error. Use `xelab -debug typical` (or `-debug all`) when you want to
+probe signals; `-debug off` is faster. A full session log is vtcl_NAME.log.
+A synth run writes synthesis/post_synth.dcp, and --implement also
+synthesis/post_route.dcp, so you can inspect the last design with
+open_checkpoint, report_timing, report_utilization -hierarchical and
+report_design_analysis without rerunning it. These commands are for exploration
+and debugging; they are logged to vivado_commands.jsonl but are not measurements.
 
 An exit status of zero from sim means it obtained a measurement, not that the
 design is good. Precision = log2(peak reference magnitude / RMS error).
@@ -41,8 +81,9 @@ algorithm block size.
 
 Synthesis Fmax is an estimate until --implement routes the design. A successful
 tool execution does not alone imply timing closure: compare Fmax with target
-frequency. LUT/DSP/RAM report used, available and percentage. Serial evaluations
-can take several minutes; wait for the current command, do not start another.
+frequency. LUT/DSP/RAM report used, available and percentage. Evaluations can take
+several minutes; sim and synth each run one at a time, so a second request
+waits for the first.
 
 Each evaluation appends its measurements to evald.jsonl. IO/ and synthesis/
 (reports and logs) hold the most recent sim and synth run.

@@ -7,6 +7,7 @@ overshoot). All messages are retained, including failed tools and deltas.
 from __future__ import annotations
 
 import json
+import math
 import os
 import queue
 import re
@@ -67,7 +68,7 @@ def run(command: list[str], conversion: Path, prompt: str, model: str,
     """
     started = time.monotonic()
     inbox = queue.Queue()
-    result = {"status": "failed", "budget": usage.budget,
+    result = {"status": "failed", "budget": usage.budget if math.isfinite(usage.budget) else None,
               "requested_reasoning_effort": reasoning_effort,
               "weights": dict(zip(("input", "output", "cached"), usage.weights))}
     with log_path.open("a") as errors, (conversion / "agent_events.jsonl").open("w") as trace:

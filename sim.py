@@ -46,8 +46,9 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--samples", type=int,
                         help="input samples measured (default: params sim_samples, else 10*N, "
                              "else 163840); later input keeps flowing so partial beats complete")
-    parser.add_argument("--timeout", type=int, default=100_000,
-                        help="fail after this many cycles without an AXI handshake")
+    parser.add_argument("--timeout", type=int, default=0,
+                        help="fail after this many cycles without an AXI handshake "
+                             "(default 0: never; a deadlocked design then runs until stopped)")
     parser.add_argument("--rate", type=float, default=0,
                         help="input samples per second (0, the default, streams as fast as "
                              "TREADY allows, so throughput measures design capacity)")
@@ -215,7 +216,7 @@ module tb;
   always @(posedge aclk) if (aresetn) begin
     if ((s_axis_tvalid && s_axis_tready) || (m_axis_tvalid && m_axis_tready))
       progress <= cycle;
-    else if (cycle - progress > IDLE_LIMIT)
+    else if (IDLE_LIMIT > 0 && cycle - progress > IDLE_LIMIT)
       $fatal(1, "no AXI handshake for %0d cycles after %0d of %0d input beats and %0d of %0d output beats",
              IDLE_LIMIT, sent, IN_BEATS, received, OUT_BEATS);
     if (received >= OUT_BEATS && (OUT_BEATS > 0 || sent == IN_BEATS)) begin

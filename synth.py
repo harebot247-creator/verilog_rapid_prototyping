@@ -19,7 +19,8 @@ from pathlib import Path
 from vrp import infer_top, load_params, verilog_files
 
 
-DEFAULT_TIMEOUT = {"quartus": 20.0, "vivado": 600.0}
+# None: no wall-clock limit unless --timeout asks for one.
+DEFAULT_TIMEOUT = {"quartus": None, "vivado": None}
 DEFAULT_PERIOD_NS = 10.0
 # Xilinx part numbers all start with one of these; everything else is Altera.
 VIVADO_PREFIXES = ("xc", "xa", "xq", "xck")
@@ -70,10 +71,11 @@ def copy_memories(rtl_dir: Path, work: Path) -> None:
             shutil.copy2(source, work / source.name)
 
 
-def run(command: list[str], work: Path, limit: float, label: str,
+def run(command: list[str], work: Path, limit: float | None, label: str,
         started: float, hint: str = "") -> str:
     """Run a synthesis tool under a wall-clock budget and return its output."""
-    print(f"{label}: {' '.join(command[:2])} (timeout: {limit:g}s)...",
+    print(f"{label}: {' '.join(command[:2])}"
+          f"{f' (timeout: {limit:g}s)' if limit else ''}...",
           file=sys.stderr, flush=True)
     try:
         process = subprocess.Popen(command, cwd=work, text=True, stdout=subprocess.PIPE,

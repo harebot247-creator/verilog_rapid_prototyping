@@ -8,6 +8,7 @@ import filecmp
 import getpass
 import hashlib
 import json
+import math
 import os
 import re
 import shlex
@@ -54,13 +55,10 @@ RUN_RECORDS = ("run.json", "agent_events.jsonl", "tokens.jsonl", "convert.log",
                "reference_check.log")
 RESUME_PROMPT = ("Your previous run in this directory ended ({status}). Continue the "
                  "conversion from where you left off; the files are as you left them.")
-RETARGET_PROMPT = ("Your previous run in this directory ended ({status}). The reference has "
-                   "changed: python/ now links to {name}/, a fresh copy of {project}, and the "
-                   "final check measures your RTL against it. The previous reference copy is "
-                   "still at {previous}/. Your RTL, PLAN.md and other files are as you left "
-                   "them. Re-read python/main.py, python/params.yaml and TOOL_GUIDE.md, update "
-                   "PLAN.md for the new reference, then adapt and extend your existing design "
-                   "to it, reusing what still applies.")
+# Stamped into session.json. --resume continues only sessions from this version:
+# an agent resumed into a changed harness works from a stale picture of its
+# tools. Bump it whenever the agent-facing tools or contract change.
+HARNESS_VERSION = 2
 
 
 def arguments(argv: list[str] | None = None) -> argparse.Namespace:
@@ -80,8 +78,8 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
                         help="Qwen model ID or alias (default: Qwen CLI configuration)")
     parser.add_argument("--extra-prompt", default="", metavar="TEXT",
                         help="additional conversion requirements")
-    parser.add_argument("--token-budget", type=float, default=1000000,
-                        help="per-project weighted Codex/Claude token limit (default: 1000000; 0 disables)")
+    parser.add_argument("--token-budget", type=float, default=math.inf,
+                        help="per-project weighted Codex/Claude token limit (default: none; 0 also means none)")
     parser.add_argument("--token-weights", type=float, nargs=3, default=[1, 5, 0.1],
                         metavar=("INPUT", "OUTPUT", "CACHED"),
                         help="weights for uncached input, output and cached input (default: 1 5 0.1)")
@@ -102,7 +100,11 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
                         metavar="PATH", help="additional writable sandbox path")
     parser.add_argument("--dry-run", action="store_true",
                         help="print the command and prompt without invoking the agent")
-    parser.set_defaults(session=None, retarget_from=None)
+    parser.add_argument("--include", type=Path, metavar="DIR",
+                        help="start a new conversion from a copy of an earlier one: everything "
+                             f"except run records, IO/ and synthesis/, with its reference copy "
+                             f"renamed {PREVIOUS_REFERENCE}/")
+    parser.set_defaults(session=None)
     return parser.parse_args(argv)
 
 
@@ -146,16 +148,14 @@ def validate(args: argparse.Namespace) -> tuple[Path, Path, Path]:
     return project, output, conversion
 
 
-def prepare_layout(project: Path, conversion: Path, retarget: bool = False) -> None:
-    """Snapshot the reference once, before the agent or evaluators run.
-
-    ``retarget`` moves an existing conversion's python link to a new reference."""
+def prepare_layout(project: Path, conversion: Path) -> None:
+    """Snapshot the reference once, before the agent or evaluators run."""
     copied = conversion / project.name
     alias = conversion / "python"
     if copied.is_symlink() or (copied.exists() and not copied.is_dir()):
         raise ValueError(f"reference copy is not a directory: {copied}")
     if project.name != "python" and (alias.exists() or alias.is_symlink()):
-        if not alias.is_symlink() or (alias.resolve() != copied and not retarget):
+        if not alias.is_symlink() or alias.resolve() != copied:
             raise ValueError(f"python link already points elsewhere: {alias}")
     rtl = conversion / "rtl"
     if rtl.is_symlink() or (rtl.exists() and not rtl.is_dir()):
@@ -163,8 +163,6 @@ def prepare_layout(project: Path, conversion: Path, retarget: bool = False) -> N
     conversion.mkdir(parents=True, exist_ok=True)
     shutil.copytree(project, copied, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"))
-    if project.name != "python" and alias.is_symlink() and alias.resolve() != copied:
-        alias.unlink()
     if project.name != "python" and not alias.is_symlink():
         alias.symlink_to(project.name, target_is_directory=True)
     rtl.mkdir(exist_ok=True)
@@ -182,16 +180,20 @@ def load_session(args: argparse.Namespace) -> None:
     conversion = args.resume.resolve()
     if args.output and args.output.resolve() != conversion:
         raise ValueError("a resumed session continues in its own directory; omit -o")
-    # A different -i retargets the session: the agent keeps its work and memory
-    # but continues against the new reference.
-    project = args.input.resolve() if args.input else Path(saved["input"])
-    args.retarget_from = Path(saved["input"]) if project != Path(saved["input"]) else None
+    if saved.get("harness_version", 1) != HARNESS_VERSION:
+        raise ValueError(f"{args.resume} was run by harness version {saved.get('harness_version', 1)}; "
+                         f"--resume only continues version {HARNESS_VERSION} sessions. Start a new "
+                         f"conversion instead, e.g. with --include {args.resume} to begin from its RTL")
+    if args.include:
+        raise ValueError("--include starts a new conversion; it cannot be combined with --resume")
+    if args.input and args.input.resolve() != Path(saved["input"]):
+        raise ValueError(f"session {saved['session_id']} converted {saved['input']}, not {args.input}")
     args.model = args.model or saved["model"]
     if args.model.partition(":")[0] != saved["harness"]:
         raise ValueError(f"session {saved['session_id']} belongs to {saved['harness']}, not {args.model}")
     if args.reasoning_effort is None:
         args.reasoning_effort = saved.get("reasoning_effort")
-    args.input, args.output, args.session = project, conversion, saved
+    args.input, args.output, args.session = Path(saved["input"]), conversion, saved
 
 
 def read_run(conversion: Path) -> dict:
@@ -217,19 +219,73 @@ def archive_run(conversion: Path) -> Path:
     return target
 
 
-def make_prompt(project: Path, conversion: Path, extra: str = "") -> str:
+def make_prompt(project: Path, conversion: Path, extra: str = "",
+                included: dict | None = None) -> str:
     """Render prompts/convert.md.j2 for one conversion."""
     environment = jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT / "prompts"),
                                      undefined=jinja2.StrictUndefined, keep_trailing_newline=True)
     return environment.get_template("convert.md.j2").render(
-        project=project, conversion=conversion, extra=extra.strip())
+        project=project, conversion=conversion, extra=extra.strip(), included=included)
+
+
+# Left behind by --include: the harness writes these fresh for every run, and
+# IO/ and synthesis/ are regenerated (and can be large).
+NOT_INCLUDED = {*RUN_RECORDS, SESSION, "evald.jsonl", "vivado_commands.jsonl", "TOOL_GUIDE.md",
+                "previous_runs", "IO", "synthesis", ".xilinx_home", "python"}
+PREVIOUS_REFERENCE = "previous_reference"
+
+
+def describe_include(source: Path | None, project: Path | None = None) -> dict | None:
+    """Plan --include: copy an earlier conversion whole, except harness-owned
+    files, with its reference copy (the target of its python link) renamed so it
+    cannot be mistaken for the new reference."""
+    if source is None:
+        return None
+    source = source.resolve()
+    alias = source / "python"
+    if not alias.is_symlink() or alias.resolve().parent != source or not alias.resolve().is_dir():
+        raise ValueError(f"--include needs a conversion directory whose python link points at "
+                         f"its reference copy: {source}")
+    old_reference = alias.resolve().name
+    entries = sorted(path.name for path in source.iterdir()
+                     if path.name not in NOT_INCLUDED and not path.name.startswith("vtcl_"))
+    if project is not None and project.name in entries and project.name != old_reference:
+        raise ValueError(f"{source / project.name} would collide with the new reference copy")
+    renamed = PREVIOUS_REFERENCE
+    index = 2
+    while renamed in entries:  # an include of an include keeps the older ones
+        renamed, index = f"{PREVIOUS_REFERENCE}_{index}", index + 1
+    reference = None
+    try:
+        reference = json.loads((source / SESSION).read_text()).get("input")
+    except (OSError, ValueError):
+        pass
+    return {"path": str(source), "reference": reference or old_reference,
+            "old_reference": old_reference, "renamed": renamed,
+            "entries": [renamed if name == old_reference else name for name in entries]}
+
+
+def include_conversion(included: dict, conversion: Path) -> None:
+    """Copy the planned entries of an earlier conversion into a new one."""
+    source = Path(included["path"])
+    conversion.mkdir(parents=True, exist_ok=True)
+    skip = shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo")
+    for entry in sorted(source.iterdir()):
+        if entry.name in NOT_INCLUDED or entry.name.startswith("vtcl_"):
+            continue
+        target = conversion / (included["renamed"] if entry.name == included["old_reference"]
+                               else entry.name)
+        if entry.is_dir() and not entry.is_symlink():
+            shutil.copytree(entry, target, symlinks=True, ignore=skip)
+        else:
+            shutil.copy2(entry, target, follow_symlinks=False)
 
 
 def batch_info(args: argparse.Namespace, projects: list[Path]) -> dict:
     """Model settings plus everything else that defines a batch experiment."""
     info = model.settings(args)
     info["test_file"] = str(args.test)
-    info["token_budget"] = args.token_budget
+    info["token_budget"] = args.token_budget if math.isfinite(args.token_budget) else None
     info["token_weights"] = dict(zip(("uncached_input", "output", "cached_input"), args.token_weights))
     info["projects"] = [str(project) for project in projects]
     info["captured_at_utc"] = datetime.now(timezone.utc).isoformat()
@@ -386,20 +442,18 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
     session = args.session
     if session:
         previous = read_run(conversion)
-        status = previous.get("status", "unknown reason")
-        if args.retarget_from:
-            prompt = RETARGET_PROMPT.format(status=status, name=project.name, project=project,
-                                            previous=args.retarget_from.name)
-        else:
-            prompt = RESUME_PROMPT.format(status=status)
+        prompt = RESUME_PROMPT.format(status=previous.get("status", "unknown reason"))
         if args.extra_prompt.strip():
             prompt += "\n\n" + args.extra_prompt.strip()
     else:
-        prompt = make_prompt(project, conversion, args.extra_prompt)
+        included = describe_include(args.include, project)
+        prompt = make_prompt(project, conversion, args.extra_prompt, included)
         # Claude takes its session id from us; Codex assigns its thread id on start.
         session = {"harness": harness, "model": args.model, "input": str(project),
                    "reasoning_effort": args.reasoning_effort,
                    "session_id": str(uuid.uuid4()) if harness == "claude" else None,
+                   "harness_version": HARNESS_VERSION,
+                   "included_from": included["path"] if included else None,
                    "created_utc": datetime.now(timezone.utc).isoformat(), "resumes": []}
     resuming = bool(args.session)
     writable = workspace(conversion)
@@ -422,13 +476,13 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
             archived = archive_run(conversion)
             session["resumes"].append({"started_utc": datetime.now(timezone.utc).isoformat(),
                                        "previous_run": str(archived.relative_to(conversion))})
-            if args.retarget_from:
-                prepare_layout(project, conversion, retarget=True)
-                session["resumes"][-1]["retargeted_from"] = session["input"]
-                session["input"] = str(project)
-                print(f"retargeted {conversion} from {args.retarget_from} to {project}")
             print(f"resuming {harness} session {session['session_id']}; previous run: {archived}")
         else:
+            if included:
+                # Before the reference snapshot, so a name clash fails loudly.
+                include_conversion(included, conversion)
+                print(f"starts from a copy of {included['path']}; its reference is now "
+                      f"{included['renamed']}/")
             prepare_layout(project, conversion)
         if harness in RESUMABLE:
             save_session(conversion, session)
@@ -563,10 +617,13 @@ def run(argv: list[str] | None = None) -> int:
     elif args.model is None or (args.input is None and args.test is None):
         raise ValueError("-m and one of -i/-t are required unless --resume names a "
                          f"conversion directory with {SESSION}")
-    import math
-    if any(not math.isfinite(v) or v < 0 for v in [args.token_budget, *args.token_weights]) or not any(args.token_weights):
-        raise ValueError("token budget and weights must be finite and nonnegative, with a positive weight")
+    if (args.token_budget < 0 or math.isnan(args.token_budget)
+            or any(not math.isfinite(v) or v < 0 for v in args.token_weights) or not any(args.token_weights)):
+        raise ValueError("the token budget must be nonnegative (inf for none), and the weights "
+                         "finite and nonnegative with a positive weight")
     harness = model.check(args)
+    if args.test and args.include:
+        raise ValueError("--include seeds one conversion; it cannot be combined with -t")
     if args.test:
         return run_batch(args)
     if args.output is None:

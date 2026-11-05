@@ -12,6 +12,7 @@ trace because the assembled assistant events already contain that content.
 from __future__ import annotations
 
 import json
+import math
 import queue
 import subprocess
 import threading
@@ -44,7 +45,7 @@ def run(command: list[str], conversion: Path, prompt: str, usage, stop_process, 
         reasoning_effort: str | None = None) -> tuple[int, dict]:
     started = time.monotonic()
     inbox = queue.Queue()
-    result = {"status": "failed", "budget": usage.budget,
+    result = {"status": "failed", "budget": usage.budget if math.isfinite(usage.budget) else None,
               "requested_reasoning_effort": reasoning_effort,
               "weights": dict(zip(("input", "output", "cached"), usage.weights))}
     # Streamed chunks of one API response repeat its message id; keep the latest.

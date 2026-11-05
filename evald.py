@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent
 
 # Flags the agent may pass through. The service chooses the conversion's
 # Python copy and RTL paths; agents cannot redirect an evaluator elsewhere.
-ALLOWED = {"sim": {"--top", "--drain-stall", "--rate", "--samples"},
+ALLOWED = {"sim": {"--top", "--drain-stall", "--rate", "--samples", "--simulator", "--timeout"},
            "synth": {"--top", "--implement", "--paths"}}
 # The agent-facing tool guide; also each stub's --help text.
 TOOL_GUIDE = (ROOT / "prompts" / "tool_guide.md").read_text()
@@ -109,7 +109,8 @@ class Recorder:
         self.index = len(trail.read_text().splitlines()) if trail.exists() else 0
         self.started = time.monotonic()
 
-    def evaluate(self, tool: str, extra: list[str], reference="copied") -> dict:
+    def evaluate(self, tool: str, extra: list[str], reference="copied",
+                 cancel: threading.Event | None = None) -> dict:
         with self.tool_locks[tool]:
             with self.lock:
                 self.index += 1
@@ -141,7 +142,7 @@ class Recorder:
                     actual.extend(("--project", str(self.project)))
             if tool == "synth":
                 actual.extend(("--work", str(conversion / "synthesis")))
-            code, printed = evaluate(tool, actual, self.output)
+            code, printed = evaluate(tool, actual, self.output, cancel=cancel)
             entry.update({"exit": code, "elapsed": time.monotonic() - self.started,
                           **measurements(printed)})
             if code:
@@ -248,8 +249,12 @@ def record(log: Path | None, entry: dict) -> None:
         pass
 
 
-def evaluate(tool: str, extra: list[str], output: Path) -> tuple[int, str]:
-    """Run one evaluator to completion and return its status and output."""
+def evaluate(tool: str, extra: list[str], output: Path,
+             cancel: threading.Event | None = None) -> tuple[int, str]:
+    """Run one evaluator to completion and return its status and output.
+
+    Nothing limits how long it runs; ``cancel`` (the caller hung up) or an
+    interrupt here stops it and everything it started."""
     command = [sys.executable, str(ROOT / f"{tool}.py"), str(output.parent)]
     command.extend(extra)
     try:
@@ -262,17 +267,26 @@ def evaluate(tool: str, extra: list[str], output: Path) -> tuple[int, str]:
                                    start_new_session=True)
     except OSError as error:
         return 1, f"cannot start {tool}: {error}\n"
+    if cancel is not None:
+        threading.Thread(target=lambda: cancel.wait() and process.poll() is None
+                         and kill_tree(process.pid), daemon=True).start()
     try:
         printed, _ = process.communicate(timeout=TIMEOUT[tool])
-    except subprocess.TimeoutExpired:
+    except BaseException as error:
+        if not isinstance(error, subprocess.TimeoutExpired):
+            kill_tree(process.pid)
+            raise
         kill_tree(process.pid)
         printed, _ = process.communicate()
         return 1, (printed + f"\n{tool} exceeded the {TIMEOUT[tool]:g}s service limit "
                    f"and was stopped\n")
+    if cancel is not None and cancel.is_set():
+        printed += f"\n{tool} was stopped: the caller disconnected\n"
     return process.returncode, printed
 
 
-def handle(payload: dict, project: Path, output: Path, recorder=None) -> dict:
+def handle(payload: dict, project: Path, output: Path, recorder=None,
+           cancel: threading.Event | None = None) -> dict:
     """Validate one request and answer it."""
     tool = payload.get("tool")
     if tool not in ALLOWED:
@@ -289,8 +303,8 @@ def handle(payload: dict, project: Path, output: Path, recorder=None) -> dict:
                 return {"exit": 2, "output": f"{flag} requires a value\n"}
             index += 1
     if recorder:
-        return recorder.evaluate(tool, extra)
-    code, printed = evaluate(tool, extra, output)
+        return recorder.evaluate(tool, extra, cancel=cancel)
+    code, printed = evaluate(tool, extra, output, cancel=cancel)
     return {"exit": code, "output": printed}
 
 
@@ -310,6 +324,14 @@ class Stream:
         except OSError:
             pass
         self.closed.set()
+
+    def finish(self) -> None:
+        """End the reply. A plain close would not wake the watcher blocked in
+        recv, and the connection would stay open with the client waiting."""
+        try:
+            self.conn.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
 
     def send(self, **message) -> None:
         if self.closed.is_set():
@@ -445,6 +467,11 @@ class TclSession:
             stderr=subprocess.STDOUT, text=True, errors="replace", bufsize=1,
             start_new_session=True)
         threading.Thread(target=self._read, daemon=True).start()
+        # Swallow the startup banner so the first command's output is its own.
+        self.process.stdin.write("puts @@VRP_READY\n")
+        self.process.stdin.flush()
+        while (line := self.lines.get()) is not None and not line.startswith("@@VRP_READY"):
+            pass
 
     def _read(self) -> None:
         for line in self.process.stdout:
@@ -473,9 +500,13 @@ class TclSession:
                 # Errors print their stack; a non-empty result prints like the
                 # interactive shell would. The marker carries the catch code.
                 try:
+                    # The stack is cut where it enters this wrapper.
                     self.process.stdin.write(
                         f"cd {{{cwd}}}; set ::vrp_rc [catch {{uplevel #0 [list source -notrace {{{script}}}]}} "
-                        f"::vrp_res ::vrp_opt]; if {{$::vrp_rc == 1}} {{puts [dict get $::vrp_opt -errorinfo]}} "
+                        f"::vrp_res ::vrp_opt]; if {{$::vrp_rc == 1}} {{set ::vrp_ei [dict get $::vrp_opt -errorinfo]; "
+                        f"set ::vrp_cut [string first \"\\n    invoked from within\\n\\\"source -notrace\" $::vrp_ei]; "
+                        f"if {{$::vrp_cut >= 0}} {{set ::vrp_ei [string range $::vrp_ei 0 $::vrp_cut-1]}}; "
+                        f"puts [string map [list {{{script}}} vtcl] $::vrp_ei]}} "
                         f"elseif {{$::vrp_res ne {{}}}} {{puts $::vrp_res}}; puts \"{done} $::vrp_rc\"; flush stdout\n")
                     self.process.stdin.flush()
                 except OSError:
@@ -532,12 +563,15 @@ def serve(socket_path: Path, project: Path, output: Path,
                     (toolbox.run_program if payload["tool"] == "exec" else toolbox.tcl)(payload, out)
                 except Exception as error:
                     out.send(exit=1, out=f"evaluation service: {type(error).__name__}: {error}\n")
+                finally:
+                    out.finish()
                 return
+            watcher = Stream(conn) if payload is not None else None
             if payload is not None:
                 with toolbox.jobs:
                     tool = payload.get("tool")
                     try:
-                        reply = handle(payload, project, output, recorder)
+                        reply = handle(payload, project, output, recorder, cancel=watcher.closed)
                     except Exception as error:
                         reply = {"exit": 1, "output": f"evaluation service: {type(error).__name__}: {error}\n"}
                     if tool in attempts and recorder is None:
@@ -554,6 +588,8 @@ def serve(socket_path: Path, project: Path, output: Path,
                 conn.sendall(json.dumps(reply).encode())
             except OSError:
                 pass
+            if watcher:
+                watcher.finish()
 
     while True:
         try:
@@ -576,8 +612,8 @@ if "--help" in sys.argv[1:] or "-h" in sys.argv[1:]:
 client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 try:
     client.connect(SOCKET)
+    # The write side stays open: closing it is how the service sees a cancel.
     client.sendall(json.dumps({{"tool": {tool!r}, "args": sys.argv[1:]}}).encode() + b"\\n")
-    client.shutdown(socket.SHUT_WR)
     chunks = []
     while True:
         chunk = client.recv(65536)
