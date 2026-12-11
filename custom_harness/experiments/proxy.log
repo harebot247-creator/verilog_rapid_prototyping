@@ -1,0 +1,1638 @@
+proxy on 127.0.0.1:18782 -> http://127.0.0.1:18781
+proxy on 127.0.0.1:9950 -> http://127.0.0.1:9948
+proxy on 127.0.0.1:9950 -> http://127.0.0.1:9948
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 42238)
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 208, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+proxy on 127.0.0.1:18782 -> http://127.0.0.1:18781
+proxy on 127.0.0.1:18782 -> http://127.0.0.1:18781
+proxy on 127.0.0.1:18782 -> http://127.0.0.1:18781
+proxy on 127.0.0.1:9950 -> http://127.0.0.1:9948
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48126)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48164)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 217, in handle_any
+    data = response.read1(65536)
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 217, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+proxy on 127.0.0.1:18782 -> http://127.0.0.1:18781
+proxy on 127.0.0.1:9950 -> http://127.0.0.1:9948
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 37628)
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 247, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 38048)
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 247, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 35398)
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 247, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 39302)
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 247, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 55740)
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 247, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 41568)
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 247, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 57310)
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 247, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/1ba3icxl6pqjjdhgr8v963rjsz696lh0-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+proxy on 127.0.0.1:9959 -> http://127.0.0.1:9958
+proxy on 127.0.0.1:9959 -> http://127.0.0.1:9958
+proxy on 127.0.0.1:9950 -> http://127.0.0.1:9948
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45762)
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 278, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 32926)
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 278, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 39260)
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 561, in _read_next_chunk_size
+    return int(line, 16)
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 278, in handle_any
+    data = response.read1(65536)
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ~~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/client.py", line 605, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+----------------------------------------
+proxy on 127.0.0.1:9950 -> http://127.0.0.1:9948
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36578)
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36694)
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36658)
+Exception occurred during processing of request from ('127.0.0.1', 36580)
+Exception occurred during processing of request from ('127.0.0.1', 36638)
+Exception occurred during processing of request from ('127.0.0.1', 36600)
+Exception occurred during processing of request from ('127.0.0.1', 36666)
+Exception occurred during processing of request from ('127.0.0.1', 36642)
+Exception occurred during processing of request from ('127.0.0.1', 36602)
+Exception occurred during processing of request from ('127.0.0.1', 36614)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36626)
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+----------------------------------------
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+----------------------------------------
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+----------------------------------------
+----------------------------------------
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59368)
+Exception occurred during processing of request from ('127.0.0.1', 59400)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36682)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44020)
+Traceback (most recent call last):
+----------------------------------------
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception occurred during processing of request from ('127.0.0.1', 44032)
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50166)
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50150)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49852)
+Exception occurred during processing of request from ('127.0.0.1', 49828)
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50104)
+Exception occurred during processing of request from ('127.0.0.1', 49868)
+Exception occurred during processing of request from ('127.0.0.1', 50080)
+Exception occurred during processing of request from ('127.0.0.1', 50178)
+Exception occurred during processing of request from ('127.0.0.1', 50050)
+Exception occurred during processing of request from ('127.0.0.1', 50074)
+Exception occurred during processing of request from ('127.0.0.1', 49844)
+Exception occurred during processing of request from ('127.0.0.1', 49920)
+Exception occurred during processing of request from ('127.0.0.1', 49906)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50084)
+Exception occurred during processing of request from ('127.0.0.1', 49916)
+Exception occurred during processing of request from ('127.0.0.1', 49882)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49850)
+Exception occurred during processing of request from ('127.0.0.1', 49890)
+Exception occurred during processing of request from ('127.0.0.1', 50134)
+Exception occurred during processing of request from ('127.0.0.1', 50144)
+Exception occurred during processing of request from ('127.0.0.1', 50062)
+Exception occurred during processing of request from ('127.0.0.1', 50090)
+Exception occurred during processing of request from ('127.0.0.1', 49830)
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 231, in handle_any
+    return self.reply(*slot_state(upstream, self.path.rsplit("/", 1)[1]))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+  File "/home/work/Projects/verilog_rapid_prototyping/custom_harness/proxy.py", line 225, in reply
+    self.wfile.write(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/nix/store/598ag5c192z7kf4mja0sdpgk75146x30-python3-3.13.17-env/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------

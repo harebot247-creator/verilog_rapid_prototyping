@@ -1,0 +1,76 @@
+# Configuration of the continuous optimizer (custom_harness/experiments/optimize.py).
+# The parameters themselves are in space.py.
+
+# Bump the epoch whenever the harness changes in a way the parameters do not
+# describe (a bug fix, a new tool, a changed prompt, a different server model).
+# Older epochs are still fitted, as other tasks of a multi-task model that
+# learns from the data how far their results carry over to the current one.
+epoch: 4
+# Runs of earlier epochs are ignored entirely (not fitted, not counted toward
+# initial_trials, not adopted): epoch 4 starts the optimizer fresh.
+history_min_epoch: 4
+epoch_notes:
+  1: "overnight 2026-11-07, conversion_overnight_000: compaction dead-end bug (runs it killed are excluded); UD-IQ3_XXS model file"
+  2: "2026-11-09: compaction fix and new knobs, proxy logging, FF counted; server restarted on the IQ3_S abliterated model file with reasoning_effort medium as its template default"
+  3: "2026-11-09 11:00: server restarted with --ctx-checkpoints 2 -b 512 (was 0 / 2048): prompt cache reuse and decode interleaving change, so cost is not comparable with epoch 2; context set by the scheduler"
+  4: "2026-11-12: fresh start. Context size is no longer a parameter: every run gets its slot's whole context (no -kvu). Fixes from conversion_optimize_011: the Vivado FHS environment has a GC root (nightly nix-gc deleted it, failing every evaluation after 05:00); a tool call cut off mid-arguments no longer poisons the history (HTTP 500 retried for hours); the request guard watches the run's slot instead of a 90-min clock; infrastructure failures are lost, not fitted; X/Z outputs are measured; qwen/codex client timeouts disabled"
+
+server:
+  upstream: http://127.0.0.1:9948
+  proxy_port: 9950
+  # One run per server slot, pinned to it; each gets its slot's whole context
+  # (/props n_ctx = -c / -np). The server must run without -kvu.
+
+python: python3         # interpreter for convert.py (the system python; the optimizer venv need not have jinja2)
+toolchain_jobs: 8       # Vivado/xsim jobs at once across all runs
+history:                # run folders the model is fitted on (globs relative to the repository)
+  - conversion_overnight_000/[0-9]*
+  - conversion_optimize_*/runs/*
+retire_out_of_space: true   # stop running runs whose configuration today's space.py no longer contains
+health:                 # launches pause, and runs are not fitted, when the server barely works
+  stall_minutes: 15           # window over which progress is measured
+  min_tokens_per_minute: 500  # prompt + generated tokens/min below which runs waiting on it count as stalled
+  min_free_ram_gb: 6          # no new launches below this much MemAvailable
+exclude_batches:        # batches whose results say nothing about their configurations
+  - conversion_optimize_000   # 2026-11-09 night: server without --cache-ram 0 --ctx-checkpoints 0 ran out of RAM; 4 model responses all night
+
+# Projects: files listing project paths (relative to the file), with an optional
+# size class. Otherwise a project's class is its vivado_match catalog tier when
+# that is hundreds/thousands, else from Codex's RTL size. list.txt is the
+# catalog's own list, so projects the catalog adds are picked up once generated
+# (entries without a params.yaml yet are skipped).
+suites:
+  - file: Projects/vivado_match/list.txt
+  # - file: test_sizes_small
+  #   size: small
+  # - file: test_sizes_medium
+  #   size: medium
+  # - file: test_sizes_large
+  #   size: large
+sizes:                  # nominal RTL lines (used when Codex has no reference) and class limits
+  small: {loc: 40, below: 100}
+  medium: {loc: 200, below: 500}
+  large: {loc: 1000, below: .inf}
+size_mix: {small: 0.55, medium: 0.30, large: 0.15}   # share of launches; renormalised over classes present
+
+codex_reference_batches:  # Codex runs that define each project's expected size and difficulty
+  - conversion_test_VIP_GPT_luna
+  - conversion_test_0*
+
+kill:                   # per run, from the expected RTL size (Codex's final RTL lines)
+  minutes_base: 90
+  minutes_per_loc: 3
+  output_token_factor: 10     # stop after this many times Codex's output tokens for the project
+  min_output_tokens: 30000
+
+initial_trials: 64      # per epoch: draws from space.py's initial distribution before Ax takes over
+replicate_every: 25     # one launch in this many repeats an observed Pareto configuration on another project
+objectives:             # the reference point only anchors the hypervolume; it is not a pass mark
+  accuracy_bits: {goal: max, reference: 4}
+  log10_resource_pct: {goal: min, reference: 2.0}   # 100% of the device
+  log10_cost: {goal: min, reference: 4.5}           # ~8.8 h of a fully loaded server
+cost:                   # outcomes.py; ensemble server-seconds
+  prefill_tokens_per_second: 150          # /metrics 2026-11-09 morning: 660k prompt tokens in 4365 s of prefill (q8_0 KV cache)
+  decode_step_seconds: 0.674              # one 64-slot decode step: 64 / 95 tok/s benchmark
+  decode_seconds_per_context_token: 3.0e-6  # PROVISIONAL best guess (calibration stopped before it measured decode); rerun calibrate_cost.py --long-context 4000 when the server is free
+seed: 20261109

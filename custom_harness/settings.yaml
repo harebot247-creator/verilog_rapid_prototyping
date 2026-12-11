@@ -1,0 +1,81 @@
+# Local harness settings (python convert.py -m local). convert.py reads this
+# file at run time and records it in run.json; batches archive their own copy
+# in harness_sources/, so editing it never changes a batch already running.
+
+# llama-server's OpenAI-compatible endpoint.
+base_url: http://127.0.0.1:9948/v1
+# Sent as the request's "model" field. llama-server serves one model and
+# ignores it; -m local:NAME overrides it.
+model: ""
+
+# Tokens one conversation may hold: prompt plus generated output. Under the
+# optimizer this is always the run's llama-server slot's context (-c / -np; the
+# server runs without -kvu, so each slot owns a fixed n_ctx). This value is only
+# the default for runs started by hand; keep it at most the slot's n_ctx.
+context_size: 32768
+# Compact when a turn's prompt plus output reaches this fraction of
+# context_size: the model writes a summary of its progress (tools off) and the
+# conversation restarts from the task plus that summary. The headroom has to
+# hold the next tool outputs and the summary itself.
+compact_at: 0.75
+
+# Qwen chat-template thinking (chat_template_kwargs.enable_thinking).
+thinking: true
+# With thinking on: xhigh, medium or low (chat_template_kwargs.reasoning_effort,
+# sent on every request). The Qwen3.8 template treats high as xhigh; the server
+# now runs with --chat-template-kwargs reasoning_effort medium. xhigh cost 4-7x
+# medium overnight and is not tested any more.
+reasoning_effort: medium
+# Characters of one tool result kept; longer output is cut from the middle.
+tool_output_limit: 30000
+
+# Tools: bash (a shell plus write_file/edit_file) or eval (sim and synth as
+# tools, write/edit limited to rtl/, read limited to rtl/ and IO/; no shell).
+tools: bash
+# Tool results: full (cut at tool_output_limit) or short (sim/synth reports
+# reduced to their measurement and error lines; everything cut at 4000 chars).
+tool_output: full
+# Sampling temperature sent with each request; null keeps the server default.
+temperature: null
+# Resend each turn's reasoning in later requests (true keeps the cached prefix
+# intact); false drops it so the context grows only by answers and tool calls.
+preserve_thinking: true
+# Output tokens one response may use (max_tokens); null: no cap. A response
+# cut off at the cap is told so and continues.
+max_tokens_per_turn: null
+# Compaction notes: free (one paragraph of instructions), template (fixed
+# headings: Files, Measurements, Problems, Next) or minimal (at most ten lines).
+compaction_notes: free
+# Append "[harness: turn N; context X of Y tokens, ...]" to each tool result
+# (old format; context_notice below is the current one).
+budget_notice: false
+
+# Every value below reproduces the harness as it was before the setting
+# existed; custom_harness/experiments/space.py lets the optimizer vary them.
+# Largest fraction of context_size one tool result may take.
+tool_output_share: 0.2
+# Characters of the newest reasoning kept (as visible text) when old reasoning
+# is dropped to make room for compaction notes.
+reasoning_tail: 3000
+# notes: compaction always asks the model for notes. elide_first: first shorten
+# tool outputs older than the last two exchanges (no model call) and write
+# notes only if the context is still above 60% of the compaction point.
+compaction_mode: notes
+# Let the model reason while writing compaction notes.
+notes_thinking: true
+# Output tokens the notes call may use; null: whatever room the cap leaves.
+notes_max_tokens: null
+# Newest exchanges (assistant turn plus its tool results) kept verbatim after
+# the notes.
+keep_recent: 0
+# "[context: X/CAP tok, Y before compaction]" after each turn's tool results:
+# none, tool_results, or with_system (also states the cap in the system prompt).
+context_notice: none
+# Extra sentences appended to the compaction-notes request and to the message
+# that resumes after compaction.
+compact_extra: []
+resume_extra: []
+# Times a finishing message is answered with "make one more improvement attempt".
+continue_nudges: 0
+# Eval tool set only: also a vivado_tcl tool (persistent vtcl session).
+eval_vivado: false

@@ -1,0 +1,9 @@
+# Optimizer environment (custom_harness/experiments/optimize.py). convert.py
+# itself keeps running on the system python; only the scheduler needs these.
+#   uv venv .venv-opt && uv pip install --python .venv-opt -r custom_harness/experiments/requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+ax-platform
+pyyaml
+numpy
+pytest  # custom_harness/experiments/test_optimizer.py
