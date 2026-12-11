@@ -2,3 +2,21 @@
 **/__pycache__/
 conversion_*/
 
+*.pyc
+.venv/
+# runtime lock/slot files
+.llm_slots/
+.toolchain_slots/
+np8_mtp*
+# Vivado-generated IP cores / run outputs (multi-GB; regenerate with catalog.py)
+Projects/vivado_algo/_ip/
+*.dcp
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+.Xil/
+*.jou
+*.backup.log
+conversion_*

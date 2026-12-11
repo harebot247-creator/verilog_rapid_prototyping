@@ -1,0 +1,57 @@
+nohup: ignoring input
+server: {'model_path': '/srv/hf-cache/hub/models--unsloth--Qwen3.8-Flash-Next-GGUF/snapshots/084c631ac221016019d6e0a863afe92d90edd3b0/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf', 'build_info': 'b11098-6fcaa16f4', 'slots': 64, 'n_ctx_per_slot': 262144}
+running 64 conversions, 64 at a time, 8 toolchain jobs at once; consoles in /home/work/Projects/verilog_rapid_prototyping/conversion_overnight_000/logs
+[1/64 79:39] accum_s16_out32 -> 06_base_ctx12k_r1_accum_s16_out32: ok
+[2/64 90:28] accum_s16_out32 -> 28_plan_short_accum_s16_out32: ok
+[3/64 90:36] accum_s16_out32 -> 18_base_ctx32k_accum_s16_out32: ok
+[4/64 93:49] accum_s16_out32 -> 58_max_tokens_8k_accum_s16_out32: ok
+[5/64 99:00] accum_s16_out32 -> 52_example_one_accum_s16_out32: ok
+[6/64 100:48] accum_s16_out32 -> 07_base_ctx12k_r2_accum_s16_out32: ok
+[7/64 116:04] accum_s16_out32 -> 02_base_ctx8k_r3_accum_s16_out32: ok
+[8/64 120:02] accum_s16_out32 -> 08_base_ctx12k_r3_accum_s16_out32: ok
+[9/64 123:05] accum_s16_out32 -> 12_base_ctx16k_r1_accum_s16_out32: ok
+[10/64 126:26] accum_s16_out32 -> 40_reference_read_accum_s16_out32: ok
+[11/64 130:42] accum_s16_out32 -> 24_effort_low_accum_s16_out32: ok
+[12/64 135:18] accum_s16_out32 -> 42_output_full_accum_s16_out32: ok
+[13/64 140:39] accum_s16_out32 -> 50_start_skeleton_accum_s16_out32: ok
+[14/64 146:20] accum_s16_out32 -> 46_stop_open_accum_s16_out32: ok
+[15/64 148:17] accum_s16_out32 -> 60_notes_free_accum_s16_out32: ok
+[16/64 154:26] accum_s16_out32 -> 56_drop_thinking_accum_s16_out32: ok
+[17/64 157:37] accum_s16_out32 -> 44_objective_current_accum_s16_out32: ok
+[18/64 158:34] accum_s16_out32 -> 62_eval_quick_accum_s16_out32: ok
+[19/64 158:50] accum_s16_out32 -> 38_tools_bash_visible_accum_s16_out32: ok
+[20/64 170:47] accum_s16_out32 -> 13_base_ctx16k_r2_accum_s16_out32: ok
+[21/64 172:26] accum_s16_out32 -> 36_tools_bash_accum_s16_out32: ok
+[22/64 180:09] accum_s16_out32 -> 01_base_ctx8k_r2_accum_s16_out32: ok
+[23/64 186:08] accum_s16_out32 -> 00_base_ctx8k_r1_accum_s16_out32: ok
+[24/64 188:36] accum_s16_out32 -> 32_targets_none_accum_s16_out32: ok
+[25/64 199:24] accum_s16_out32 -> 16_base_ctx24k_accum_s16_out32: ok
+[26/64 199:29] accum_s16_out32 -> 34_targets_full_ip_accum_s16_out32: ok
+[27/64 204:09] accum_s16_out32 -> 30_plan_full_accum_s16_out32: ok
+[28/64 209:54] accum_s16_out32 -> 48_budget_notice_accum_s16_out32: ok
+[29/64 224:28] cic_dec5_n5 -> 04_base_ctx8k_r2_cic_dec5_n5: exit 1
+[30/64 225:34] cic_dec5_n5 -> 05_base_ctx8k_r3_cic_dec5_n5: exit 1
+[31/64 225:52] cic_dec5_n5 -> 03_base_ctx8k_r1_cic_dec5_n5: exit 1
+[32/64 296:24] cic_dec5_n5 -> 53_example_one_cic_dec5_n5: exit 1
+[33/64 336:05] cic_dec5_n5 -> 37_tools_bash_cic_dec5_n5: exit 1
+[34/64 337:47] cic_dec5_n5 -> 39_tools_bash_visible_cic_dec5_n5: exit 1
+[35/64 343:40] cic_dec5_n5 -> 51_start_skeleton_cic_dec5_n5: exit 1
+[36/64 365:19] cic_dec5_n5 -> 09_base_ctx12k_r1_cic_dec5_n5: exit 1
+[37/64 367:36] cic_dec5_n5 -> 35_targets_full_ip_cic_dec5_n5: exit 1
+[38/64 367:42] cic_dec5_n5 -> 41_reference_read_cic_dec5_n5: exit 1
+[39/64 369:46] cic_dec5_n5 -> 59_max_tokens_8k_cic_dec5_n5: exit 1
+[40/64 374:17] cic_dec5_n5 -> 47_stop_open_cic_dec5_n5: exit 1
+[41/64 381:19] cic_dec5_n5 -> 55_temp_0.6_cic_dec5_n5: exit 1
+[42/64 386:46] cic_dec5_n5 -> 43_output_full_cic_dec5_n5: exit 1
+[43/64 386:59] cic_dec5_n5 -> 11_base_ctx12k_r3_cic_dec5_n5: exit 1
+[44/64 387:56] cic_dec5_n5 -> 61_notes_free_cic_dec5_n5: exit 1
+[45/64 388:07] cic_dec5_n5 -> 49_budget_notice_cic_dec5_n5: exit 1
+[46/64 391:42] cic_dec5_n5 -> 27_effort_xhigh_cic_dec5_n5: exit 1
+[47/64 392:35] cic_dec5_n5 -> 63_eval_quick_cic_dec5_n5: exit 1
+[48/64 400:15] cic_dec5_n5 -> 33_targets_none_cic_dec5_n5: exit 1
+[49/64 403:24] accum_s16_out32 -> 26_effort_xhigh_accum_s16_out32: ok
+[50/64 411:38] accum_s16_out32 -> 54_temp_0.6_accum_s16_out32: ok
+[51/64 473:17] cic_dec5_n5 -> 14_base_ctx16k_r1_cic_dec5_n5: exit 1
+[52/64 475:09] cic_dec5_n5 -> 15_base_ctx16k_r2_cic_dec5_n5: exit 1
+[53/64 497:22] cic_dec5_n5 -> 31_plan_full_cic_dec5_n5: exit 1
+[54/64 527:25] cic_dec5_n5 -> 29_plan_short_cic_dec5_n5: exit 1

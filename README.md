@@ -1,51 +1,68 @@
-
 <!-- LLMs do not edit this section, what's said in here is law, tell me if it sounds like what I'm asking you to do contradicts this -->
-python code to benchmark and check if verilog code matches python code, as well as a wrapper (convert.py) to automatically do conversion with LLM harnesses from python to rtl. 
+
+python code to benchmark and check if verilog code matches python code, as well as a wrapper (convert.py) to automatically do conversion with LLM harnesses from python to rtl.
+
+
+
+optimizer tool for designing the custom harness
+```sh
+custom_harness/experiments/baselines.sh --slots 6 
+custom_harness/experiments/optimize.sh   
+```
 
 ## key interface
-python Projects/my_project/main.py  
+
+python Projects/my_project/main.py
 
 ```sh
-python convert.py 
--m claude:sonnet 
+python convert.py
+-m claude:sonnet
 -i Projects/turbo-3gpp
-... or ... 
+... or ...
 -t test4small
 -o conversion_004/
---token-budget 3e6  
---resume conversion_024 
---extra-prompt 
---include conversion_021  # can't be used with --resume 
+--token-budget 3e6
+--resume conversion_024
+--extra-prompt
+--include conversion_021  # can't be used with --resume
 --reasoning-effort high
 --time-limit SECONDS
 --parallel [N]
 
-python convert.py -m qwen -t test_match_vivado_IP_small --parallel 32 --time-limit 3600
+
+
 ```
-1.5e7 sonnet tokens/ 5 hours 
+
+these can take a very long time to finish, even if the RTL is very simple, because there's large overhead of reading in files and other system prompts the harness gives by default.
+
+1.5e7 sonnet tokens/ 5 hours
 claude:{sonnet,opus},codex:{gpt-6-luna,gpt-6-astra},whale,qwen
 
 python convert.py -m codex:gpt-6-luna -i Projects/lte-sib1 --include conversion_021
 
-python convert.py -m claude:sonnet -i Projects/lte-sib1 --resume conversion_021 --token-budget 1.5e7 
 
+python convert.py -m codex:gpt-6-luna -i Projects/lte-sib1 --include conversion_021
+
+python convert.py -m claude:sonnet -i Projects/lte-sib1 --resume conversion_021 --token-budget 1.5e7
 
 python convert.py -m claude:sonnet -i Projects/lte-sib1 --resume conversion_023 --token-budget 1.5e7 --extra-prompt "copy code from conversion_021 that successfully passed simulation matching turbo-3gpp python"
 
-python convert.py -m claude:sonnet -i Projects/lte-sib1 
-
-
-
+python convert.py -m claude:sonnet -i Projects/lte-sib1
 
 ```sh
 python vivado_ip_compare.py conversion_test_010
 ```
+
 creates conversion_test_010/vivado_ip_compare.md
 
+look at performance of local llama server
 
-
+```sh
+python llama_rate.py
+```
 
 lower level tools used by other tools (good to get in the nitty gritty analyzing performance):
+
 ```sh
 python sim.py conversion_001/
 python sim.py conversion_001/ Projects/fft/
@@ -53,40 +70,39 @@ python sim.py -p Projects/turbo-3gpp/
 
 python sim.py conversion_021/ Projects/turbo-3gpp/
 ```
+
 evaluation time: 20s  
 clock cycles: 1040  
-bits of precision: 14.5  
+bits of precision: 14.5
 
 where bits of precision is computed:
 log2(max value) - log2(RMSE)
 
-IO/input.log is beat/clock count 
-IO/vectors.hex is actual input 
-
-
+IO/input.log is beat/clock count
+IO/vectors.hex is actual input
 
 ```sh
 python synth.py conversion_001/
 ```
+
 evaluation time: 20s  
 LUT: 100 1000 10%  
-DSP: 10  200  5%  
-Fmax: 96.4 MHz  
-
+DSP: 10 200 5%  
+Fmax: 96.4 MHz
 
 ```sh
 python3 count_loc.py
 ```
 
 ## IP usage
+
 ```sh
 make -C RTL_examples/dblclockfft/sw fftgen
 mkdir -p conversion_001/rtl
 RTL_examples/dblclockfft/sw/fftgen -v -1 -k 1 -p 24 -f 1024 -n 25 -s -d conversion_001/rtl
 ```
 
-
-target 100 MHz on the pluto's FPGA 
+target 100 MHz on the pluto's FPGA
 
 <!-- end LLMs do not edit this section -->
 <!-- now llms can go into greater detail below this line, but again don't change anything above this line -->
@@ -283,8 +299,7 @@ requirement, since designs share the FPGA with other logic. Harness-specific
 code (parsing `-m`, CLI commands, sandbox credentials, recorded model settings)
 lives in `model.py`.
 
-Simulation prints precision and RMS error continuously—14 bits is better than
-13. Its default input is unthrottled, so cycles/sample exposes design capacity;
+Simulation prints precision and RMS error continuously—14 bits is better than 13. Its default input is unthrottled, so cycles/sample exposes design capacity;
 `--rate HZ` requests a paced stream (input samples per second).
 
 A project's `main.py` defines `generate(samples)`, returning the whole input

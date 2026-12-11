@@ -1,0 +1,1371 @@
+nohup: ignoring input
+[optimizer] finished 0001_fir_rand32_c12: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0002_delay_d100_w8: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0003_fir_lp21_full: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0004_mult_u12xu12_lut: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0005_dds_lut_p8_o8_sine: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0006_cordic_sincos_16_scaled: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] finished 0007_remap_byteswap32: accuracy 1.3 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0009_f64_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0010_fft_rt_r4burst_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0011_f16_sub: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0012_f32_mul_dsp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0015_cic_dec16_n4_m2: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0017_rom_dist_rand64x8: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0018_fft16_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0019_cic_dec5_n5_codex: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0021_fir_dec2_32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0023_cmpy_18x18_perf: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0024_f32_mul_lut: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0025_ecc_hsiao_dec32: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0026_cordic_sincos_16_scaled: accuracy 0.0 bits, resources nan%, cost 22 s (None)
+[optimizer] finished 0027_fft_rt_r4burst_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0029_cordic_translate_20_round: accuracy 0.0 bits, resources nan%, cost 13 s (None)
+[optimizer] finished 0030_fir_2ch_lp21: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0032_dsp_c_minus_a_times_b: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0033_mult_s16xs16: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0035_f32_to_q8_24: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0036_rom_dist_sine256x16: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0037_f32_mul_lut: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0038_f32_mul_lut: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0043_cmpy_12x12_luts: accuracy 2.1 bits, resources 0.05%, cost 0 s (time_limit)
+[optimizer] finished 0044_ifft16_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0046_cic_dec32_n2: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0047_dsp_a_times_b_plus_c: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0048_mult_u12xu12_lut: accuracy 1.5 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0049_f32_div: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0052_cordic_translate_20_round: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0054_f16_mul: accuracy 0.0 bits, resources nan%, cost 23 s (time_limit)
+[optimizer] finished 0057_cic_dec16_n4_m2: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0058_f16_sqrt: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0060_ecc_hsiao_dec32: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0061_f16_add: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0062_f32_to_q8_24: accuracy 0.0 bits, resources nan%, cost 0 s (time_limit)
+[optimizer] finished 0064_cordic_sincos_16_serial: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0065_f16_to_f32: accuracy 0.8 bits, resources 0.07%, cost 0 s (time_limit)
+[optimizer] finished 0066_f64_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0067_fft256_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0068_ecc_hsiao_enc32: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] finished 0069_ecc_hsiao_dec32: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] finished 0078_dds_lut_p10_o12: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] finished 0079_fft_rt_r2lite_unscaled_codex: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0080_fastconv256: accuracy 0.0 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0081_addsub_sub_s24: accuracy 1.0 bits, resources 0.09%, cost 0 s (context_limit)
+[optimizer] finished 0082_fft256_r2lite: accuracy 4.8 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0083_delay_d100_w8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0084_addsub_add_u32_dsp: accuracy 1.5 bits, resources 0.11%, cost 0 s (context_limit)
+[optimizer] finished 0085_f32_sqrt: accuracy 1.5 bits, resources 0.11%, cost 0 s (context_limit)
+[optimizer] finished 0086_fft16_pipe: accuracy 2.8 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0087_dds_lut_p10_o12: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] finished 0088_fft16_pipe: accuracy 2.8 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0089_f64_sqrt: accuracy 1.4 bits, resources 0.11%, cost 0 s (context_limit)
+[optimizer] finished 0090_mult_const_s16_m1234: accuracy 0.8 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0091_ifft16_pipe: accuracy 2.8 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0092_rom_dist_rand64x8: accuracy 0.7 bits, resources 0.04%, cost 0 s (context_limit)
+[optimizer] finished 0093_fft_rt_r2lite_unscaled: accuracy 4.2 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0094_f32_from_q16_16: accuracy 1.7 bits, resources 0.11%, cost 0 s (context_limit)
+[optimizer] finished 0095_conv_k9_r13: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0096_remap_bitrev16: accuracy 1.3 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0097_fir_dec4_48: accuracy 1.7 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0098_cic_dec32_n2: accuracy 2.9 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0099_cic_int4_n4_claude: accuracy 0.0 bits, resources nan%, cost 0 s (success)
+[optimizer] finished 0100_counter_mod100: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0101_fastconv256: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+/home/work/Projects/verilog_rapid_prototyping/.venv-opt/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[optimizer] model rebuilt: 125 runs, epochs [1, 2]
+[optimizer] launched 0000_f16_sqrt: local local, ax, context 12949, kill at 4.0 h / 101720 output tokens
+[optimizer] launched 0001_addsub_sub_s24: local local, ax, context 10297, kill at 3.0 h / 37870 output tokens
+[optimizer] launched 0002_ecc_hamming_enc32: local local, ax, context 9914, kill at 3.6 h / 30000 output tokens
+[optimizer] launched 0003_cmpy_18x18_perf: local local, ax, context 4669, kill at 5.6 h / 50900 output tokens
+[optimizer] launched 0004_fft1024_pipe: local local, ax, context 105381, kill at 9.2 h / 352470 output tokens
+[optimizer] launched 0005_dsp_a_times_b_plus_c: local local, ax, context 262144, kill at 3.8 h / 39710 output tokens
+[optimizer] launched 0006_cordic_sqrt_int32: local local, ax, context 59065, kill at 5.1 h / 89950 output tokens
+[optimizer] launched 0007_fir_rand32_c12: local local, ax, context 223524, kill at 5.5 h / 126280 output tokens
+[optimizer] launched 0008_fir_lp21_round16_inf: local local, ax, context 9234, kill at 8.0 h / 225270 output tokens
+[optimizer] launched 0009_counter_mod100: local local, ax, context 4120, kill at 3.3 h / 47010 output tokens
+[optimizer] launched 0010_addsub_add_s16: local local, ax, context 25305, kill at 3.1 h / 39210 output tokens
+[optimizer] launched 0011_ecc_hsiao_enc32: local local, ax, context 147641, kill at 3.6 h / 91160 output tokens
+[optimizer] launched 0012_mult_s32xs32_high: local local, ax, context 48332, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0013_div_r2_u32_u16_rem: local local, ax, context 37807, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0014_div_lut_u8_u8_rem: local local, ax, context 5623, kill at 5.5 h / 79380 output tokens
+[optimizer] waiting for KV pool room: 957216 reserved, next needs 262144
+[optimizer] finished 0003_cmpy_18x18_perf: accuracy 2.1 bits, resources 0.07%, cost 0 s (context_limit)
+[optimizer] finished 0009_counter_mod100: accuracy 0.8 bits, resources 0.02%, cost 0 s (context_limit)
+[optimizer] finished 0014_div_lut_u8_u8_rem: accuracy 2.3 bits, resources 0.04%, cost 0 s (context_limit)
+[optimizer] no more launches; waiting for running runs (Ctrl-C again to leave them running and exit)
+[optimizer] exiting now; runs keep going and are adopted on restart
+=== restarted 2026-11-09T10:34:50-05:00 after fixes
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0000_f16_sqrt
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0001_addsub_sub_s24
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0002_ecc_hamming_enc32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0004_fft1024_pipe
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0005_dsp_a_times_b_plus_c
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0006_cordic_sqrt_int32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0007_fir_rand32_c12
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0008_fir_lp21_round16_inf
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0010_addsub_add_s16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0011_ecc_hsiao_enc32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0012_mult_s32xs32_high
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0013_div_r2_u32_u16_rem
+[optimizer] launched 0000_cordic_sincos_12_round: local local, initial, context 16822, kill at 8.2 h / 83660 output tokens
+[optimizer] launched 0001_fir_lp21_trunc16: local local, initial, context 21003, kill at 6.8 h / 146720 output tokens
+[optimizer] launched 0002_f16_sqrt: local local, initial, context 14295, kill at 4.0 h / 101720 output tokens
+[optimizer] launched 0003_fft512_r2burst_bfp: local local, initial, context 12724, kill at 11.5 h / 126811 output tokens
+[optimizer] no more launches; waiting for running runs (Ctrl-C again to leave them running and exit)
+[optimizer] exiting now; runs keep going and are adopted on restart
+=== restarted 2026-11-09T10:47:12-05:00: context set by scheduler, retire/health guards
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0000_f16_sqrt
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0001_addsub_sub_s24
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0002_ecc_hamming_enc32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0004_fft1024_pipe
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0005_dsp_a_times_b_plus_c
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0006_cordic_sqrt_int32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0007_fir_rand32_c12
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0008_fir_lp21_round16_inf
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0010_addsub_add_s16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0011_ecc_hsiao_enc32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0012_mult_s32xs32_high
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0013_div_r2_u32_u16_rem
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_002/runs/0000_cordic_sincos_12_round
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_002/runs/0001_fir_lp21_trunc16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_002/runs/0002_f16_sqrt
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_002/runs/0003_fft512_r2burst_bfp
+[optimizer] retired 0005_dsp_a_times_b_plus_c: its configuration is outside today's space (context 262144)
+[optimizer] retired 0007_fir_rand32_c12: its configuration is outside today's space (context 223524)
+[optimizer] retired 0011_ecc_hsiao_enc32: its configuration is outside today's space (context 147641)
+[optimizer] launched 0000_cmpy_16x18_full_codex: baseline codex, baseline, context 98304, kill at 3.8 h / 97560 output tokens
+[optimizer] launched 0001_fft4096_pipe_bfp_conv: local local, initial, context 21516, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0002_cic_dec8_n3: local local, initial, context 14987, kill at 4.1 h / 65000 output tokens
+[optimizer] launched 0003_mult_u12xu12_lut: local local, initial, context 11210, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0004_fft_power_f32_1024: local local, initial, context 9502, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0005_fft16_pipe: local local, initial, context 12936, kill at 6.8 h / 219910 output tokens
+[optimizer] launched 0006_f32_sub: local local, initial, context 16493, kill at 7.0 h / 79150 output tokens
+[optimizer] launched 0007_fft_rt_pipe_scaled_conv: local local, initial, context 8192, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0008_cmpy_12x12_luts: local local, initial, context 36695, kill at 4.3 h / 72350 output tokens
+[optimizer] launched 0009_conv_k3_r12: local local, initial, context 8192, kill at 3.2 h / 30020 output tokens
+[optimizer] launched 0010_cmpy_16x18_full: local local, initial, context 8192, kill at 3.8 h / 97560 output tokens
+[optimizer] launched 0011_cordic_sincos_16: local local, initial, context 8953, kill at 7.6 h / 73930 output tokens
+[optimizer] launched 0012_f32_div: local local, initial, context 11595, kill at 5.6 h / 441570 output tokens
+[optimizer] launched 0013_mult_s18xs25: local local, initial, context 11558, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0014_f64_sqrt: local local, initial, context 8192, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0015_cordic_translate_16_comp: local local, initial, context 8192, kill at 7.2 h / 274610 output tokens
+[optimizer] launched 0016_fir_halfband_dec2_23: local local, initial, context 8192, kill at 4.7 h / 219830 output tokens
+[optimizer] launched 0017_fastconv256: local local, initial, context 15821, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0018_fft64_pipe: local local, initial, context 8192, kill at 8.3 h / 48490 output tokens
+[optimizer] launched 0019_mult_s32xs32_high: local local, initial, context 13692, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0020_div_r2_s24_s24_rem_claude: baseline claude, baseline, context 98304, kill at 6.0 h / 45260 output tokens
+[optimizer] launched 0021_accum_s16_out32: local local, initial, context 8192, kill at 3.2 h / 40275 output tokens
+[optimizer] launched 0022_mult_u12xu12_lut: local local, initial, context 11047, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0023_cordic_sincos_24: local local, initial, context 14297, kill at 7.4 h / 194700 output tokens
+[optimizer] launched 0024_accum_u8_out12_wrap: local local, initial, context 12276, kill at 3.0 h / 35015 output tokens
+[optimizer] launched 0025_cordic_atan_16: local local, initial, context 10654, kill at 16.2 h / 212480 output tokens
+[optimizer] launched 0026_ofdm_tx64: local local, initial, context 12557, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0027_fir_interp2_32: local local, initial, context 17884, kill at 8.1 h / 205580 output tokens
+[optimizer] launched 0028_fft_rt_pipe_bfp: local local, initial, context 8192, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0029_fft256_r2lite: local local, initial, context 18601, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0030_cmpy_16x16_trunc16: local local, initial, context 11846, kill at 4.9 h / 42940 output tokens
+[optimizer] launched 0031_cordic_translate_20_round: local local, initial, context 17643, kill at 7.7 h / 121470 output tokens
+[optimizer] launched 0032_accum_sub_s16_out24: local local, initial, context 11071, kill at 3.2 h / 36435 output tokens
+[optimizer] launched 0033_fft_rt_pipe_bfp: local local, initial, context 8757, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0034_f16_mul: local local, initial, context 8192, kill at 6.7 h / 50460 output tokens
+[optimizer] launched 0035_div_r2_u32_u16_rem: local local, initial, context 22357, kill at 5.5 h / 76224 output tokens
+[optimizer] finished 0005_dsp_a_times_b_plus_c: accuracy 0.0 bits, resources nan%, cost 519 s (None)
+[optimizer] finished 0007_fir_rand32_c12: accuracy 0.0 bits, resources nan%, cost 246 s (None)
+[optimizer] finished 0011_ecc_hsiao_enc32: accuracy 0.0 bits, resources nan%, cost 392 s (None)
+[optimizer] finished 0007_fft_rt_pipe_scaled_conv: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] finished 0015_cordic_translate_16_comp: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] launched 0036_mult_s18xs25: local local, initial, context 12629, kill at 5.5 h / 76224 output tokens
+[optimizer] no more launches; waiting for running runs (Ctrl-C again to leave them running and exit)
+[optimizer] exiting now; runs keep going and are adopted on restart
+=== restarted 2026-11-09T10:48:27-05:00: context never below what the prompt needs
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0000_f16_sqrt
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0001_addsub_sub_s24
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0002_ecc_hamming_enc32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0004_fft1024_pipe
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0006_cordic_sqrt_int32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0008_fir_lp21_round16_inf
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0010_addsub_add_s16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0012_mult_s32xs32_high
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0013_div_r2_u32_u16_rem
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_002/runs/0000_cordic_sincos_12_round
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_002/runs/0001_fir_lp21_trunc16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_002/runs/0002_f16_sqrt
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_002/runs/0003_fft512_r2burst_bfp
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0000_cmpy_16x18_full_codex
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0001_fft4096_pipe_bfp_conv
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0002_cic_dec8_n3
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0003_mult_u12xu12_lut
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0004_fft_power_f32_1024
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0005_fft16_pipe
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0006_f32_sub
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0008_cmpy_12x12_luts
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0009_conv_k3_r12
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0010_cmpy_16x18_full
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0011_cordic_sincos_16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0012_f32_div
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0013_mult_s18xs25
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0014_f64_sqrt
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0016_fir_halfband_dec2_23
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0017_fastconv256
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0018_fft64_pipe
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0019_mult_s32xs32_high
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0020_div_r2_s24_s24_rem_claude
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0021_accum_s16_out32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0022_mult_u12xu12_lut
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0023_cordic_sincos_24
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0024_accum_u8_out12_wrap
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0025_cordic_atan_16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0026_ofdm_tx64
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0027_fir_interp2_32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0028_fft_rt_pipe_bfp
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0029_fft256_r2lite
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0030_cmpy_16x16_trunc16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0031_cordic_translate_20_round
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0032_accum_sub_s16_out24
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0033_fft_rt_pipe_bfp
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0034_f16_mul
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0035_div_r2_u32_u16_rem
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0036_mult_s18xs25
+[optimizer] finished 0000_cordic_sincos_12_round: accuracy 0.0 bits, resources nan%, cost 20 s (server_error)
+[optimizer] finished 0001_fir_lp21_trunc16: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0002_f16_sqrt: accuracy 0.0 bits, resources nan%, cost 59 s (server_error)
+[optimizer] finished 0003_fft512_r2burst_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0000_cmpy_16x18_full_codex: accuracy 0.0 bits, resources nan%, cost 0 s (failed)
+[optimizer] finished 0002_cic_dec8_n3: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0035_div_r2_u32_u16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0036_mult_s18xs25: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] launched 0000_fir_lp21_round16_inf: local local, initial, context raised to fit the prompt, context 12081, kill at 8.0 h / 225270 output tokens
+[optimizer] launched 0001_multadd_s18x18_plus_s40: local local, initial, context raised to fit the prompt, context 13323, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0002_fft_rt_r4burst_bfp: local local, initial, context raised to fit the prompt, context 19494, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0003_fft_rt_r4burst_bfp_qwen: baseline qwen, baseline, context 98304, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0004_fir_lp63_d12_c18: local local, initial, context 15012, kill at 9.4 h / 186110 output tokens
+[optimizer] launched 0005_f64_mul: local local, initial, context raised to fit the prompt, context 11558, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0006_f32_add: local local, initial, context raised to fit the prompt, context 13184, kill at 6.1 h / 100760 output tokens
+[optimizer] launched 0007_f64_add: local local, initial, context 32645, kill at 11.5 h / 126811 output tokens
+[optimizer] finished 0000_fir_lp21_round16_inf: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0001_multadd_s18x18_plus_s40: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0002_fft_rt_r4burst_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0003_fft_rt_r4burst_bfp_qwen: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0004_fir_lp63_d12_c18: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0005_f64_mul: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0006_f32_add: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0007_f64_add: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] launched 0008_ofdm_tx64: local local, initial, context raised to fit the prompt, context 13903, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0009_fir_dec3_33: local local, initial, context 15011, kill at 5.2 h / 45320 output tokens
+[optimizer] launched 0010_f64_div: local local, initial, context raised to fit the prompt, context 12965, kill at 11.5 h / 126811 output tokens
+/home/work/Projects/verilog_rapid_prototyping/.venv-opt/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[optimizer] model rebuilt: 85 runs, epochs [1, 2]
+[optimizer] no more launches; waiting for running runs (Ctrl-C again to leave them running and exit)
+[optimizer] exiting now; runs keep going and are adopted on restart
+=== restarted 2026-11-09T10:52:34-05:00: niced, 2 fitting threads, one machine-wide toolchain pool
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0002_ecc_hamming_enc32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_001/runs/0006_cordic_sqrt_int32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0003_mult_u12xu12_lut
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0004_fft_power_f32_1024
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0005_fft16_pipe
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0006_f32_sub
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0008_cmpy_12x12_luts
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0010_cmpy_16x18_full
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0011_cordic_sincos_16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0013_mult_s18xs25
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0016_fir_halfband_dec2_23
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0017_fastconv256
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0018_fft64_pipe
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0019_mult_s32xs32_high
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0020_div_r2_s24_s24_rem_claude
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0022_mult_u12xu12_lut
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0023_cordic_sincos_24
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0025_cordic_atan_16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0026_ofdm_tx64
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0027_fir_interp2_32
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0028_fft_rt_pipe_bfp
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0029_fft256_r2lite
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0030_cmpy_16x16_trunc16
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0031_cordic_translate_20_round
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0033_fft_rt_pipe_bfp
+[optimizer] adopted running /home/work/Projects/verilog_rapid_prototyping/conversion_optimize_003/runs/0034_f16_mul
+[optimizer] finished 0000_f16_sqrt: accuracy 1.3 bits, resources 0.07%, cost 1497 s (server_error)
+[optimizer] finished 0001_addsub_sub_s24: accuracy 28.0 bits, resources 0.23%, cost 1223 s (server_error)
+[optimizer] finished 0004_fft1024_pipe: accuracy 5.5 bits, resources 0.07%, cost 45 s (server_error)
+[optimizer] finished 0008_fir_lp21_round16_inf: accuracy 0.2 bits, resources 0.07%, cost 354 s (server_error)
+[optimizer] finished 0010_addsub_add_s16: accuracy 20.0 bits, resources 0.16%, cost 144 s (server_error)
+[optimizer] finished 0012_mult_s32xs32_high: accuracy 0.0 bits, resources 0.11%, cost 191 s (server_error)
+[optimizer] finished 0013_div_r2_u32_u16_rem: accuracy 3.5 bits, resources 0.11%, cost 180 s (server_error)
+[optimizer] finished 0001_fft4096_pipe_bfp_conv: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0009_conv_k3_r12: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0012_f32_div: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0014_f64_sqrt: accuracy 1.4 bits, resources 0.11%, cost 0 s (server_error)
+[optimizer] finished 0021_accum_s16_out32: accuracy 1.0 bits, resources 0.07%, cost 0 s (server_error)
+[optimizer] finished 0024_accum_u8_out12_wrap: accuracy 0.9 bits, resources 0.05%, cost 0 s (server_error)
+[optimizer] finished 0032_accum_sub_s16_out24: accuracy 1.2 bits, resources 0.07%, cost 0 s (server_error)
+[optimizer] finished 0008_ofdm_tx64: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0009_fir_dec3_33: accuracy 1.8 bits, resources 0.07%, cost 0 s (server_error)
+[optimizer] finished 0010_f64_div: accuracy 1.3 bits, resources 0.11%, cost 0 s (server_error)
+/home/work/Projects/verilog_rapid_prototyping/.venv-opt/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[optimizer] model rebuilt: 85 runs, epochs [1, 2]
+[optimizer] launched 0000_cic_dec5_n5: local local, ax, context raised to fit the prompt, context 17591, kill at 5.0 h / 44780 output tokens
+[optimizer] launched 0001_fir_dec2_32: local local, ax, context 24184, kill at 8.6 h / 144470 output tokens
+[optimizer] finished 0002_ecc_hamming_enc32: accuracy 0.0 bits, resources nan%, cost 1288 s (server_error)
+[optimizer] finished 0006_cordic_sqrt_int32: accuracy 0.3 bits, resources 0.07%, cost 0 s (server_error)
+[optimizer] finished 0003_mult_u12xu12_lut: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0004_fft_power_f32_1024: accuracy 0.0 bits, resources 0.07%, cost 0 s (server_error)
+[optimizer] finished 0005_fft16_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0006_f32_sub: accuracy 1.5 bits, resources 0.11%, cost 0 s (server_error)
+[optimizer] finished 0008_cmpy_12x12_luts: accuracy 2.1 bits, resources 0.05%, cost 0 s (server_error)
+[optimizer] finished 0010_cmpy_16x18_full: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0011_cordic_sincos_16: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0013_mult_s18xs25: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0016_fir_halfband_dec2_23: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0017_fastconv256: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0018_fft64_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0019_mult_s32xs32_high: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0020_div_r2_s24_s24_rem_claude: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0022_mult_u12xu12_lut: accuracy 1.6 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0023_cordic_sincos_24: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0025_cordic_atan_16: accuracy 0.7 bits, resources 0.07%, cost 0 s (server_error)
+[optimizer] finished 0026_ofdm_tx64: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0027_fir_interp2_32: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0028_fft_rt_pipe_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] finished 0029_fft256_r2lite: accuracy 0.0 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0030_cmpy_16x16_trunc16: accuracy 0.0 bits, resources 0.07%, cost 0 s (server_error)
+[optimizer] finished 0031_cordic_translate_20_round: accuracy 1.1 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0033_fft_rt_pipe_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (context_limit)
+[optimizer] finished 0034_f16_mul: accuracy 1.4 bits, resources 0.07%, cost 0 s (server_error)
+[optimizer] finished 0000_cic_dec5_n5: accuracy 2.3 bits, resources nan%, cost 0 s (server_error)
+[optimizer] finished 0001_fir_dec2_32: accuracy 1.8 bits, resources nan%, cost 0 s (server_error)
+[optimizer] launched 0000_cic_dec8_n3: local local, initial, context raised to fit the prompt, context 14158, kill at 4.1 h / 65000 output tokens
+[optimizer] launched 0001_mult_s16xu8: local local, initial, context 15589, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0002_cic_dec5_n5: local local, initial, context 22756, kill at 5.0 h / 44780 output tokens
+[optimizer] launched 0003_fastconv256: local local, initial, context 18276, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0004_mult_s18xs25: local local, initial, context raised to fit the prompt, context 16803, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0005_cordic_sqrt_int32: local local, initial, context raised to fit the prompt, context 14181, kill at 5.1 h / 89950 output tokens
+[optimizer] launched 0006_cordic_sqrt_int32: local local, initial, context 18452, kill at 5.1 h / 89950 output tokens
+[optimizer] launched 0007_mult_s16xu8: local local, initial, context raised to fit the prompt, context 11225, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0008_f32_fma: local local, initial, context 24571, kill at 6.9 h / 40360 output tokens
+[optimizer] launched 0009_cic_dec32_n2: local local, initial, context raised to fit the prompt, context 16843, kill at 4.4 h / 62400 output tokens
+[optimizer] launched 0010_f32_to_q8_24: local local, initial, context raised to fit the prompt, context 17008, kill at 5.7 h / 161020 output tokens
+[optimizer] launched 0011_cic_dec16_n4_m2: local local, initial, context 19055, kill at 5.3 h / 42660 output tokens
+[optimizer] launched 0012_f32_lt: local local, initial, context raised to fit the prompt, context 17300, kill at 4.5 h / 70120 output tokens
+[optimizer] launched 0013_fir_lp21_full: local local, initial, context 25669, kill at 5.8 h / 182980 output tokens
+[optimizer] launched 0014_f32_div: local local, initial, context 23311, kill at 5.6 h / 441570 output tokens
+[optimizer] launched 0015_cic_int8_n3: local local, initial, context raised to fit the prompt, context 11272, kill at 4.2 h / 198350 output tokens
+[optimizer] launched 0016_cordic_sincos_16_serial: local local, initial, context raised to fit the prompt, context 14759, kill at 8.0 h / 69400 output tokens
+[optimizer] launched 0017_f16_mul: local local, initial, context raised to fit the prompt, context 9592, kill at 6.7 h / 50460 output tokens
+[optimizer] launched 0018_ddc_fft256: local local, initial, context 15249, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0019_cmpy_16x16_trunc16_codex: baseline codex, baseline, context 98304, kill at 4.9 h / 42940 output tokens
+[optimizer] launched 0020_fir_rand32_c12: local local, initial, context raised to fit the prompt, context 13431, kill at 5.5 h / 126280 output tokens
+[optimizer] launched 0021_cordic_atan_24: local local, initial, context 19838, kill at 6.3 h / 75150 output tokens
+[optimizer] launched 0022_rom_dist_sine256x16: local local, initial, context raised to fit the prompt, context 13997, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0023_fft_rt_r2lite_unscaled: local local, initial, context raised to fit the prompt, context 12319, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0024_f64_fma: local local, initial, context 11099, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0025_dsp_preadd_d_plus_a_times_b: local local, initial, context raised to fit the prompt, context 10406, kill at 4.2 h / 53820 output tokens
+[optimizer] launched 0026_fft_rt_r2lite_unscaled: local local, initial, context 24856, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0027_cordic_sincos_16: local local, initial, context raised to fit the prompt, context 14016, kill at 7.6 h / 73930 output tokens
+[optimizer] launched 0028_ddc_fft256: local local, initial, context raised to fit the prompt, context 13370, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0029_accum_s16_out32: local local, initial, context 20929, kill at 3.2 h / 40275 output tokens
+[optimizer] launched 0030_cordic_sqrt_frac16: local local, initial, context raised to fit the prompt, context 15881, kill at 5.0 h / 61860 output tokens
+[optimizer] launched 0031_fir_interp4_48: local local, initial, context raised to fit the prompt, context 19402, kill at 7.8 h / 91080 output tokens
+[optimizer] launched 0032_ddc_fft256: local local, initial, context raised to fit the prompt, context 15808, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0033_f32_div: local local, initial, context 12219, kill at 5.6 h / 441570 output tokens
+[optimizer] launched 0034_ecc_hsiao_enc32: local local, initial, context raised to fit the prompt, context 11153, kill at 3.6 h / 91160 output tokens
+[optimizer] launched 0035_f32_from_q16_16: local local, initial, context raised to fit the prompt, context 14136, kill at 5.0 h / 117130 output tokens
+[optimizer] launched 0036_f32_add: local local, initial, context raised to fit the prompt, context 15691, kill at 6.1 h / 100760 output tokens
+[optimizer] launched 0037_div_r2_s8_s8_serial: local local, initial, context 25172, kill at 6.3 h / 66920 output tokens
+[optimizer] launched 0038_remap_bitrev16: local local, initial, context raised to fit the prompt, context 12645, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0039_conv_k5_r12_claude: baseline claude, baseline, context 98304, kill at 3.2 h / 63720 output tokens
+[optimizer] launched 0040_conv_k5_r12: local local, initial, context raised to fit the prompt, context 12898, kill at 3.2 h / 63720 output tokens
+[optimizer] launched 0041_cic_dec16_n4_m2: local local, initial, context raised to fit the prompt, context 14902, kill at 5.3 h / 42660 output tokens
+[optimizer] launched 0042_cordic_sincos_16_scaled: local local, initial, context 14166, kill at 7.8 h / 75590 output tokens
+[optimizer] launched 0043_dds_lut_p12_o16: local local, initial, context 11608, kill at 3.6 h / 31080 output tokens
+[optimizer] launched 0044_mult_u12xu12_lut: local local, initial, context 16067, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0045_dsp_preadd_d_plus_a_times_b: local local, initial, context 17627, kill at 4.2 h / 53820 output tokens
+[optimizer] launched 0046_delay_d16_w16: local local, initial, context raised to fit the prompt, context 12543, kill at 3.6 h / 78280 output tokens
+[optimizer] launched 0047_fft_rt_r2lite_unscaled: local local, initial, context raised to fit the prompt, context 17669, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0048_rom_dist_rand64x8: local local, initial, context 14216, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0049_fft_rt_pipe_scaled_conv: local local, initial, context raised to fit the prompt, context 12326, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0050_f32_gt: local local, initial, context raised to fit the prompt, context 12454, kill at 4.5 h / 58920 output tokens
+[optimizer] launched 0051_f16_sub: local local, initial, context raised to fit the prompt, context 16963, kill at 6.4 h / 30000 output tokens
+[optimizer] launched 0052_cordic_sincos_16: local local, initial, context raised to fit the prompt, context 16057, kill at 7.6 h / 73930 output tokens
+[optimizer] finished 0039_conv_k5_r12_claude: accuracy 0.0 bits, resources nan%, cost 0 s (success)
+[optimizer] launched 0053_fastconv256: local local, initial, context 9581, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0054_mult_s32xs32_high: local local, initial, context 11186, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0055_addsub_add_const_s12: local local, initial, context raised to fit the prompt, context 11520, kill at 2.9 h / 34600 output tokens
+[optimizer] launched 0056_f16_div: local local, initial, context raised to fit the prompt, context 16065, kill at 8.9 h / 247300 output tokens
+[optimizer] launched 0057_f32_mul_dsp: local local, initial, context raised to fit the prompt, context 14108, kill at 7.5 h / 74250 output tokens
+[optimizer] launched 0058_fft16_pipe: local local, initial, context 14301, kill at 6.8 h / 219910 output tokens
+[optimizer] shutting down: stopping 58 runs
+[optimizer] stopped
+[optimizer] finished 0000_cic_dec8_n3: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0001_mult_s16xu8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0002_cic_dec5_n5: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0003_fastconv256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0004_mult_s18xs25: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0005_cordic_sqrt_int32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0006_cordic_sqrt_int32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0007_mult_s16xu8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0008_f32_fma: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0009_cic_dec32_n2: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0010_f32_to_q8_24: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0011_cic_dec16_n4_m2: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0012_f32_lt: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0013_fir_lp21_full: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0014_f32_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0015_cic_int8_n3: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0016_cordic_sincos_16_serial: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0017_f16_mul: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0018_ddc_fft256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0019_cmpy_16x16_trunc16_codex: accuracy 0.0 bits, resources nan%, cost 69 s (None)
+[optimizer] finished 0020_fir_rand32_c12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0021_cordic_atan_24: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0022_rom_dist_sine256x16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0023_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0024_f64_fma: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0025_dsp_preadd_d_plus_a_times_b: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0026_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0027_cordic_sincos_16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0028_ddc_fft256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0029_accum_s16_out32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0030_cordic_sqrt_frac16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0031_fir_interp4_48: accuracy 0.0 bits, resources nan%, cost 36 s (None)
+[optimizer] finished 0032_ddc_fft256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0033_f32_div: accuracy 0.0 bits, resources nan%, cost 20 s (None)
+[optimizer] finished 0034_ecc_hsiao_enc32: accuracy 0.0 bits, resources nan%, cost 42 s (None)
+[optimizer] finished 0035_f32_from_q16_16: accuracy 0.0 bits, resources nan%, cost 78 s (None)
+[optimizer] finished 0036_f32_add: accuracy 0.0 bits, resources nan%, cost 46 s (None)
+[optimizer] finished 0037_div_r2_s8_s8_serial: accuracy 0.0 bits, resources nan%, cost 19 s (None)
+[optimizer] finished 0038_remap_bitrev16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0040_conv_k5_r12: accuracy 0.0 bits, resources nan%, cost 33 s (None)
+[optimizer] finished 0041_cic_dec16_n4_m2: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0042_cordic_sincos_16_scaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0043_dds_lut_p12_o16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0044_mult_u12xu12_lut: accuracy 0.0 bits, resources nan%, cost 30 s (None)
+[optimizer] finished 0045_dsp_preadd_d_plus_a_times_b: accuracy 0.0 bits, resources nan%, cost 30 s (None)
+[optimizer] finished 0046_delay_d16_w16: accuracy 0.0 bits, resources nan%, cost 25 s (None)
+[optimizer] finished 0047_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 65 s (None)
+[optimizer] finished 0048_rom_dist_rand64x8: accuracy 0.0 bits, resources nan%, cost 26 s (None)
+[optimizer] finished 0049_fft_rt_pipe_scaled_conv: accuracy 0.0 bits, resources nan%, cost 44 s (None)
+[optimizer] finished 0050_f32_gt: accuracy 0.0 bits, resources nan%, cost 50 s (None)
+[optimizer] finished 0051_f16_sub: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0052_cordic_sincos_16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0053_fastconv256: accuracy 0.0 bits, resources nan%, cost 19 s (None)
+[optimizer] finished 0054_mult_s32xs32_high: accuracy 0.0 bits, resources nan%, cost 37 s (None)
+[optimizer] finished 0055_addsub_add_const_s12: accuracy 0.0 bits, resources nan%, cost 30 s (None)
+[optimizer] finished 0056_f16_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0057_f32_mul_dsp: accuracy 0.0 bits, resources nan%, cost 52 s (None)
+[optimizer] finished 0058_fft16_pipe: accuracy 0.0 bits, resources nan%, cost 41 s (None)
+[optimizer] launched 0000_dds_lut_p10_o12_qwen: baseline qwen, baseline, context 98304, kill at 53.6 h / 77980 output tokens
+[optimizer] launched 0001_fir_interp4_48: local local, initial, context 18269, kill at 7.8 h / 91080 output tokens
+[optimizer] launched 0002_div_r2_u32_u16_rem: local local, initial, context raised to fit the prompt, context 9226, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0003_f32_sqrt: local local, initial, context raised to fit the prompt, context 15045, kill at 8.7 h / 185070 output tokens
+[optimizer] launched 0004_ecc_hamming_enc16: local local, initial, context 17214, kill at 3.5 h / 119420 output tokens
+[optimizer] launched 0005_fft16_pipe: local local, initial, context 15300, kill at 6.8 h / 219910 output tokens
+[optimizer] launched 0006_f16_sub: local local, initial, context 19615, kill at 6.4 h / 30000 output tokens
+[optimizer] launched 0007_mult_const_u10_77: local local, initial, context 27733, kill at 2.9 h / 58110 output tokens
+[optimizer] model rebuilt: 94 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0008_cordic_sincos_16_scaled: local local, ax, context raised to fit the prompt, context 11301, kill at 7.8 h / 75590 output tokens
+[optimizer] launched 0009_f32_to_s32: local local, ax, context 20211, kill at 6.5 h / 117920 output tokens
+[optimizer] launched 0010_f32_from_s32: local local, ax, context 15964, kill at 6.1 h / 45850 output tokens
+[optimizer] launched 0011_ofdm_tx64: local local, ax, context 24868, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0012_fir_lp15_trunc12: local local, ax, context 18590, kill at 6.2 h / 38320 output tokens
+[optimizer] launched 0013_f16_sqrt: local local, ax, context raised to fit the prompt, context 11649, kill at 4.0 h / 101720 output tokens
+[optimizer] launched 0014_f32_mul_lut: local local, ax, context 13186, kill at 8.1 h / 131660 output tokens
+[optimizer] launched 0015_cic_int4_n4: local local, replicate of 06_base_ctx12k_r1_accum_s16_out32, context raised to fit the prompt, context 10567, kill at 4.4 h / 98630 output tokens
+[optimizer] launched 0016_counter_inc5_w12: local local, ax, context 20742, kill at 3.2 h / 30590 output tokens
+[optimizer] launched 0017_dds_lut_p10_o12: local local, ax, context 16130, kill at 53.6 h / 77980 output tokens
+[optimizer] launched 0018_f32_add: local local, ax, context raised to fit the prompt, context 11444, kill at 6.1 h / 100760 output tokens
+[optimizer] launched 0019_div_r2_s16_s16_rem: local local, ax, context 14945, kill at 5.5 h / 77190 output tokens
+[optimizer] launched 0020_rom_dist_sine256x16_codex: baseline codex, baseline, context 98304, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0021_ddc_fft256: local local, ax, context 12595, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0022_fir_lp15_trunc12: local local, ax, context raised to fit the prompt, context 9753, kill at 6.2 h / 38320 output tokens
+[optimizer] launched 0023_addsub_add_s16: local local, ax, context 13558, kill at 3.1 h / 39210 output tokens
+[optimizer] launched 0024_cmpy_12x12_luts: local local, ax, context 35059, kill at 4.3 h / 72350 output tokens
+[optimizer] launches paused: only 5.8 GB RAM available (< 6)
+[optimizer] launches paused: only 5.9 GB RAM available (< 6)
+[optimizer] launches paused: only 5.8 GB RAM available (< 6)
+[optimizer] launches paused: only 5.6 GB RAM available (< 6)
+[optimizer] launches paused: only 5.5 GB RAM available (< 6)
+[optimizer] launches paused: only 5.4 GB RAM available (< 6)
+[optimizer] launches paused: only 5.2 GB RAM available (< 6)
+[optimizer] launches paused: only 5.0 GB RAM available (< 6)
+[optimizer] launches paused: only 4.9 GB RAM available (< 6)
+[optimizer] launches paused: only 4.7 GB RAM available (< 6)
+[optimizer] launches paused: only 4.8 GB RAM available (< 6)
+[optimizer] shutting down: stopping 25 runs
+[optimizer] stopped
+[optimizer] finished 0000_dds_lut_p10_o12_qwen: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0001_fir_interp4_48: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0002_div_r2_u32_u16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0003_f32_sqrt: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0004_ecc_hamming_enc16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0005_fft16_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0006_f16_sub: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0007_mult_const_u10_77: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0008_cordic_sincos_16_scaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0009_f32_to_s32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0010_f32_from_s32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0011_ofdm_tx64: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0012_fir_lp15_trunc12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0013_f16_sqrt: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0014_f32_mul_lut: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0015_cic_int4_n4: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0016_counter_inc5_w12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0017_dds_lut_p10_o12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0018_f32_add: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0019_div_r2_s16_s16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0020_rom_dist_sine256x16_codex: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0021_ddc_fft256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0022_fir_lp15_trunc12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0023_addsub_add_s16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0024_cmpy_12x12_luts: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] model rebuilt: 87 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0000_div_r2_s16_s12_frac8: local local, ax, context 11717, kill at 8.0 h / 64560 output tokens
+[optimizer] launched 0001_ifft16_pipe: local local, ax, context 31226, kill at 10.3 h / 153930 output tokens
+[optimizer] launched 0002_div_r2_u32_u16_rem: local local, ax, context raised to fit the prompt, context 9321, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0003_f32_from_q8_8: local local, ax, context 12078, kill at 3.8 h / 62170 output tokens
+[optimizer] launched 0004_fir_halfband_dec2_23: local local, ax, context raised to fit the prompt, context 9340, kill at 4.7 h / 219830 output tokens
+[optimizer] launched 0005_fft_rt_r2lite_unscaled: local local, ax, context 17298, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0006_rom_dist_sine256x16: local local, ax, context 25788, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0007_fir_lp15_trunc12: local local, ax, context raised to fit the prompt, context 9809, kill at 6.2 h / 38320 output tokens
+[optimizer] launched 0008_ifft128_r4burst_bfp: local local, ax, context 14587, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0009_cordic_atan_16: local local, ax, context raised to fit the prompt, context 11318, kill at 16.2 h / 212480 output tokens
+[optimizer] launched 0010_addsub_add_const_s12: local local, ax, context raised to fit the prompt, context 8901, kill at 2.9 h / 34600 output tokens
+[optimizer] launched 0011_addsub_add_u32_dsp: local local, ax, context 14438, kill at 2.9 h / 42760 output tokens
+[optimizer] launched 0012_cic_int8_n3: local local, ax, context 19369, kill at 4.2 h / 198350 output tokens
+[optimizer] shutting down: stopping 13 runs
+[optimizer] stopped
+[optimizer] finished 0000_div_r2_s16_s12_frac8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0001_ifft16_pipe: accuracy 0.0 bits, resources nan%, cost 30 s (None)
+[optimizer] finished 0002_div_r2_u32_u16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0003_f32_from_q8_8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0004_fir_halfband_dec2_23: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0005_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0006_rom_dist_sine256x16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0007_fir_lp15_trunc12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0008_ifft128_r4burst_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0009_cordic_atan_16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0010_addsub_add_const_s12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0011_addsub_add_u32_dsp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0012_cic_int8_n3: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] launched 0000_delay_d100_w8: local local, random while the model works, context 20434, kill at 3.8 h / 32440 output tokens
+[optimizer] launched 0001_delay_d100_w8: local local, random while the model works, context 15235, kill at 3.8 h / 32440 output tokens
+[optimizer] launched 0002_cordic_sqrt_frac16_claude: baseline claude, baseline, context 98304, kill at 5.0 h / 61860 output tokens
+[optimizer] launched 0003_remap_byteswap32: local local, random while the model works, context raised to fit the prompt, context 9133, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0004_fastconv256: local local, random while the model works, context raised to fit the prompt, context 11235, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0005_cordic_sqrt_int32: local local, random while the model works, context raised to fit the prompt, context 18886, kill at 5.1 h / 89950 output tokens
+[optimizer] launched 0006_div_r2_u32_u16_rem: local local, random while the model works, context raised to fit the prompt, context 14501, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0007_mult_u16xu16: local local, random while the model works, context raised to fit the prompt, context 14826, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0008_div_lut_u8_u8_rem: local local, random while the model works, context 18794, kill at 5.5 h / 79380 output tokens
+[optimizer] launched 0009_fir_lp21_trunc16: local local, random while the model works, context raised to fit the prompt, context 14798, kill at 6.8 h / 146720 output tokens
+[optimizer] launched 0010_cmpy_16x16_trunc16: local local, random while the model works, context 12023, kill at 4.9 h / 42940 output tokens
+[optimizer] launched 0011_cordic_sincos_24: local local, random while the model works, context 16774, kill at 7.4 h / 194700 output tokens
+[optimizer] launched 0012_mult_s16xu8: local local, random while the model works, context raised to fit the prompt, context 14073, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0013_mult_s16xs16: local local, random while the model works, context raised to fit the prompt, context 13172, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0014_fft1024_r4burst_scaled_conv: local local, random while the model works, context raised to fit the prompt, context 10353, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0015_ifft16_pipe: local local, random while the model works, context 15196, kill at 10.3 h / 153930 output tokens
+[optimizer] launched 0016_fft_rt_r2lite_unscaled: local local, random while the model works, context 18603, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0017_mult_const_s16_m1234: local local, random while the model works, context 15084, kill at 4.0 h / 58560 output tokens
+[optimizer] launched 0018_cmpy_12x12_luts: local local, random while the model works, context raised to fit the prompt, context 15415, kill at 4.3 h / 72350 output tokens
+[optimizer] launched 0019_f32_mul_lut: local local, random while the model works, context 21244, kill at 8.1 h / 131660 output tokens
+[optimizer] launched 0020_fft16_pipe: local local, random while the model works, context 9537, kill at 6.8 h / 219910 output tokens
+[optimizer] launched 0021_fir_dec3_33: local local, random while the model works, context 14203, kill at 5.2 h / 45320 output tokens
+[optimizer] launched 0022_f32_div_qwen: baseline qwen, baseline, context 98304, kill at 5.6 h / 441570 output tokens
+[optimizer] launched 0023_f32_add: local local, random while the model works, context raised to fit the prompt, context 18143, kill at 6.1 h / 100760 output tokens
+[optimizer] launched 0024_fft_rt_pipe_bfp: local local, random while the model works, context raised to fit the prompt, context 9940, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0025_f32_to_q8_24: local local, random while the model works, context raised to fit the prompt, context 19281, kill at 5.7 h / 161020 output tokens
+[optimizer] launched 0026_div_r2_u16_u8_frac8: local local, random while the model works, context 17468, kill at 5.9 h / 42220 output tokens
+[optimizer] launched 0027_fir_lp21_round16_even: local local, replicate of 06_base_ctx12k_r1_accum_s16_out32, context 11885, kill at 6.3 h / 36690 output tokens
+[optimizer] launched 0028_ddc_fft256: local local, random while the model works, context 16764, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0029_f32_div: local local, random while the model works, context raised to fit the prompt, context 16310, kill at 5.6 h / 441570 output tokens
+[optimizer] launched 0030_fft4096_pipe_bfp_conv: local local, random while the model works, context raised to fit the prompt, context 18333, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0031_cmpy_12x12_luts: local local, random while the model works, context 32130, kill at 4.3 h / 72350 output tokens
+[optimizer] launched 0032_f32_eq: local local, random while the model works, context raised to fit the prompt, context 13117, kill at 3.7 h / 30000 output tokens
+[optimizer] launched 0033_fft_rt_r2burst_bfp_conv: local local, random while the model works, context 15953, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0034_ddc_fft256: local local, random while the model works, context raised to fit the prompt, context 10656, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0035_f32_from_q8_8: local local, random while the model works, context raised to fit the prompt, context 12907, kill at 3.8 h / 62170 output tokens
+[optimizer] launched 0036_cordic_sincos_16: local local, random while the model works, context 18424, kill at 7.6 h / 73930 output tokens
+[optimizer] launched 0037_fft_rt_pipe_bfp: local local, random while the model works, context 36338, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0038_fft4096_pipe_bfp_conv: local local, random while the model works, context 30229, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0039_cic_int4_n4: local local, random while the model works, context raised to fit the prompt, context 9645, kill at 4.4 h / 98630 output tokens
+[optimizer] launched 0040_cordic_translate_20_round: local local, random while the model works, context raised to fit the prompt, context 9936, kill at 7.7 h / 121470 output tokens
+[optimizer] launched 0041_fft256_pipe: local local, random while the model works, context raised to fit the prompt, context 14420, kill at 17.7 h / 264550 output tokens
+[optimizer] launched 0042_fir_dec2_32: local local, random while the model works, context 11381, kill at 8.6 h / 144470 output tokens
+[optimizer] launched 0043_div_r2_u32_u16_rem: local local, random while the model works, context 10593, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0044_f16_sub: local local, random while the model works, context 14619, kill at 6.4 h / 30000 output tokens
+[optimizer] launched 0045_f32_add: local local, random while the model works, context raised to fit the prompt, context 21202, kill at 6.1 h / 100760 output tokens
+[optimizer] launched 0046_div_r2_u32_u16_rem: local local, random while the model works, context 23449, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0047_rom_dist_rand64x8: local local, random while the model works, context raised to fit the prompt, context 10937, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0048_ofdm_tx64: local local, random while the model works, context raised to fit the prompt, context 17257, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0049_f64_mul: local local, random while the model works, context raised to fit the prompt, context 15258, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0050_ecc_hamming_enc16: local local, random while the model works, context raised to fit the prompt, context 10772, kill at 3.5 h / 119420 output tokens
+[optimizer] launched 0051_div_r2_s16_s16_rem: local local, random while the model works, context 12513, kill at 5.5 h / 77190 output tokens
+[optimizer] launched 0052_rom_dist_sine256x16: local local, replicate of 0004_fft1024_pipe, context raised to fit the prompt, context 17273, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0053_dsp_c_minus_a_times_b: local local, random while the model works, context 26984, kill at 4.2 h / 35870 output tokens
+[optimizer] launched 0054_dds_lut_p8_o8_sine: local local, random while the model works, context 29368, kill at 15.6 h / 31060 output tokens
+[optimizer] launched 0055_div_r2_s16_s16_rem: local local, random while the model works, context raised to fit the prompt, context 9390, kill at 5.5 h / 77190 output tokens
+[optimizer] launched 0056_cic_dec32_n2: local local, random while the model works, context raised to fit the prompt, context 12112, kill at 4.4 h / 62400 output tokens
+[optimizer] launched 0057_f32_eq: local local, random while the model works, context 16417, kill at 3.7 h / 30000 output tokens
+[optimizer] launched 0058_dds_lut_p12_o16: local local, random while the model works, context raised to fit the prompt, context 10770, kill at 3.6 h / 31080 output tokens
+[optimizer] launched 0059_f64_sub: local local, random while the model works, context raised to fit the prompt, context 18688, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0060_cic_dec5_n5: local local, random while the model works, context 14325, kill at 5.0 h / 44780 output tokens
+[optimizer] launched 0061_ofdm_rx64: local local, random while the model works, context raised to fit the prompt, context 15085, kill at 51.5 h / 306330 output tokens
+[optimizer] model rebuilt: 147 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0062_f64_add: local local, ax, context raised to fit the prompt, context 11129, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0063_f16_div: local local, ax, context 13504, kill at 8.9 h / 247300 output tokens
+[optimizer] finished 0002_cordic_sqrt_frac16_claude: accuracy 0.0 bits, resources nan%, cost 0 s (success)
+[optimizer] model rebuilt: 149 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0064_conv_k3_r12: local local, ax, context raised to fit the prompt, context 8435, kill at 3.2 h / 30020 output tokens
+[optimizer] shutting down: stopping 64 runs
+[optimizer] stopped
+[optimizer] finished 0000_delay_d100_w8: accuracy 0.0 bits, resources nan%, cost 41 s (None)
+[optimizer] finished 0001_delay_d100_w8: accuracy 0.0 bits, resources nan%, cost 23 s (None)
+[optimizer] finished 0003_remap_byteswap32: accuracy 0.0 bits, resources nan%, cost 15 s (None)
+[optimizer] finished 0004_fastconv256: accuracy 0.0 bits, resources nan%, cost 22 s (None)
+[optimizer] finished 0005_cordic_sqrt_int32: accuracy 0.0 bits, resources nan%, cost 31 s (None)
+[optimizer] finished 0006_div_r2_u32_u16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0007_mult_u16xu16: accuracy 0.0 bits, resources nan%, cost 18 s (None)
+[optimizer] finished 0008_div_lut_u8_u8_rem: accuracy 0.0 bits, resources nan%, cost 42 s (None)
+[optimizer] finished 0009_fir_lp21_trunc16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0010_cmpy_16x16_trunc16: accuracy 0.0 bits, resources nan%, cost 21 s (None)
+[optimizer] finished 0011_cordic_sincos_24: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0012_mult_s16xu8: accuracy 0.0 bits, resources nan%, cost 25 s (None)
+[optimizer] finished 0013_mult_s16xs16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0014_fft1024_r4burst_scaled_conv: accuracy 0.0 bits, resources nan%, cost 47 s (None)
+[optimizer] finished 0015_ifft16_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0016_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 27 s (None)
+[optimizer] finished 0017_mult_const_s16_m1234: accuracy 0.0 bits, resources nan%, cost 56 s (None)
+[optimizer] finished 0018_cmpy_12x12_luts: accuracy 0.0 bits, resources nan%, cost 30 s (None)
+[optimizer] finished 0019_f32_mul_lut: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0020_fft16_pipe: accuracy 0.0 bits, resources nan%, cost 15 s (None)
+[optimizer] finished 0021_fir_dec3_33: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0022_f32_div_qwen: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0023_f32_add: accuracy 0.0 bits, resources nan%, cost 36 s (None)
+[optimizer] finished 0024_fft_rt_pipe_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0025_f32_to_q8_24: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0026_div_r2_u16_u8_frac8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0027_fir_lp21_round16_even: accuracy 0.0 bits, resources nan%, cost 23 s (None)
+[optimizer] finished 0028_ddc_fft256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0029_f32_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0030_fft4096_pipe_bfp_conv: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0031_cmpy_12x12_luts: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0032_f32_eq: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0033_fft_rt_r2burst_bfp_conv: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0034_ddc_fft256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0035_f32_from_q8_8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0036_cordic_sincos_16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0037_fft_rt_pipe_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0038_fft4096_pipe_bfp_conv: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0039_cic_int4_n4: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0040_cordic_translate_20_round: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0041_fft256_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0042_fir_dec2_32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0043_div_r2_u32_u16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0044_f16_sub: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0045_f32_add: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0046_div_r2_u32_u16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0047_rom_dist_rand64x8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0048_ofdm_tx64: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0049_f64_mul: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0050_ecc_hamming_enc16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0051_div_r2_s16_s16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0052_rom_dist_sine256x16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0053_dsp_c_minus_a_times_b: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0054_dds_lut_p8_o8_sine: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0055_div_r2_s16_s16_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0056_cic_dec32_n2: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0057_f32_eq: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0058_dds_lut_p12_o16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0059_f64_sub: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0060_cic_dec5_n5: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0061_ofdm_rx64: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0062_f64_add: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0063_f16_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0064_conv_k3_r12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] resuming batch conversion_optimize_009
+[optimizer] launched 0065_multadd_s18x18_plus_s40: local local, random while the model works, context raised to fit the prompt, context 10462, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0066_mult_u12xu12_lut: local local, random while the model works, context raised to fit the prompt, context 11201, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0067_fastconv256: local local, random while the model works, context raised to fit the prompt, context 16976, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0068_mult_const_s16_m1234: local local, random while the model works, context 22613, kill at 4.0 h / 58560 output tokens
+[optimizer] launched 0069_dsp_a_times_b_plus_c: local local, random while the model works, context 20650, kill at 3.8 h / 39710 output tokens
+[optimizer] launched 0070_fft_rt_r2lite_unscaled: local local, random while the model works, context raised to fit the prompt, context 16495, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0071_fft512_r2burst_bfp: local local, random while the model works, context raised to fit the prompt, context 22522, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0072_ecc_hsiao_enc32: local local, random while the model works, context raised to fit the prompt, context 14904, kill at 3.6 h / 91160 output tokens
+[optimizer] launched 0073_cordic_sincos_16_scaled: local local, random while the model works, context raised to fit the prompt, context 14543, kill at 7.8 h / 75590 output tokens
+[optimizer] launched 0074_cordic_atan_16: local local, random while the model works, context raised to fit the prompt, context 11693, kill at 16.2 h / 212480 output tokens
+[optimizer] launched 0075_f32_mul_dsp: local local, random while the model works, context raised to fit the prompt, context 13928, kill at 7.5 h / 74250 output tokens
+[optimizer] launched 0076_conv_k3_r12: local local, random while the model works, context 19863, kill at 3.2 h / 30020 output tokens
+[optimizer] launched 0077_ddc_fft256: local local, replicate of 0008_cmpy_12x12_luts, context 11166, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0078_rom_dist_rand64x8: local local, random while the model works, context 10937, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0079_fastconv256: local local, random while the model works, context 21530, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0080_remap_bitrev16: local local, random while the model works, context 14426, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0081_mult_s16xu8: local local, random while the model works, context raised to fit the prompt, context 16483, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0082_remap_byteswap32_qwen: baseline qwen, baseline, context 98304, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0083_cmpy_16x16_full: local local, random while the model works, context raised to fit the prompt, context 11007, kill at 4.1 h / 94620 output tokens
+[optimizer] launched 0084_addsub_add_s16: local local, random while the model works, context 15544, kill at 3.1 h / 39210 output tokens
+[optimizer] launched 0085_f32_add: local local, random while the model works, context 14262, kill at 6.1 h / 100760 output tokens
+[optimizer] launched 0086_mult_s32xs32_high: local local, random while the model works, context 21179, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0087_f32_mul_dsp: local local, random while the model works, context raised to fit the prompt, context 15966, kill at 7.5 h / 74250 output tokens
+[optimizer] launched 0088_f16_mul: local local, random while the model works, context 25965, kill at 6.7 h / 50460 output tokens
+[optimizer] launched 0089_cmpy_12x12_luts: local local, random while the model works, context raised to fit the prompt, context 13648, kill at 4.3 h / 72350 output tokens
+[optimizer] launched 0090_fft_rt_r2lite_unscaled: local local, random while the model works, context raised to fit the prompt, context 15129, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0091_multadd_s18x18_plus_s40: local local, random while the model works, context raised to fit the prompt, context 18703, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0092_cmpy_16x16_trunc16: local local, random while the model works, context 15612, kill at 4.9 h / 42940 output tokens
+[optimizer] launched 0093_f32_mul_lut: local local, random while the model works, context 15280, kill at 8.1 h / 131660 output tokens
+[optimizer] launched 0094_mult_const_u10_77: local local, random while the model works, context raised to fit the prompt, context 12211, kill at 2.9 h / 58110 output tokens
+[optimizer] model rebuilt: 116 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0095_rom_dist_sine256x16: local local, ax, context 14225, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0096_addsub_add_const_s12: local local, ax, context 14067, kill at 2.9 h / 34600 output tokens
+[optimizer] shutting down: stopping 32 runs
+[optimizer] stopped
+[optimizer] finished 0065_multadd_s18x18_plus_s40: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0066_mult_u12xu12_lut: accuracy 0.0 bits, resources nan%, cost 63 s (None)
+[optimizer] finished 0067_fastconv256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0068_mult_const_s16_m1234: accuracy 0.0 bits, resources nan%, cost 84 s (None)
+[optimizer] finished 0069_dsp_a_times_b_plus_c: accuracy 0.0 bits, resources nan%, cost 117 s (None)
+[optimizer] finished 0070_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 206 s (None)
+[optimizer] finished 0071_fft512_r2burst_bfp: accuracy 0.0 bits, resources nan%, cost 125 s (None)
+[optimizer] finished 0072_ecc_hsiao_enc32: accuracy 0.0 bits, resources nan%, cost 65 s (None)
+[optimizer] finished 0073_cordic_sincos_16_scaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0074_cordic_atan_16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0075_f32_mul_dsp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0076_conv_k3_r12: accuracy 0.0 bits, resources nan%, cost 41 s (None)
+[optimizer] finished 0077_ddc_fft256: accuracy 0.0 bits, resources nan%, cost 23 s (None)
+[optimizer] finished 0078_rom_dist_rand64x8: accuracy 0.0 bits, resources nan%, cost 49 s (None)
+[optimizer] finished 0079_fastconv256: accuracy 0.0 bits, resources nan%, cost 30 s (None)
+[optimizer] finished 0080_remap_bitrev16: accuracy 19.0 bits, resources 0.01%, cost 117 s (None)
+[optimizer] finished 0081_mult_s16xu8: accuracy 0.0 bits, resources nan%, cost 33 s (None)
+[optimizer] finished 0082_remap_byteswap32_qwen: accuracy 0.0 bits, resources nan%, cost 416 s (None)
+[optimizer] finished 0083_cmpy_16x16_full: accuracy 0.0 bits, resources nan%, cost 18 s (None)
+[optimizer] finished 0084_addsub_add_s16: accuracy 0.0 bits, resources nan%, cost 54 s (None)
+[optimizer] finished 0085_f32_add: accuracy 0.0 bits, resources nan%, cost 23 s (None)
+[optimizer] finished 0086_mult_s32xs32_high: accuracy 0.0 bits, resources nan%, cost 32 s (None)
+[optimizer] finished 0087_f32_mul_dsp: accuracy 0.0 bits, resources nan%, cost 46 s (None)
+[optimizer] finished 0088_f16_mul: accuracy 0.0 bits, resources nan%, cost 40 s (None)
+[optimizer] finished 0089_cmpy_12x12_luts: accuracy 0.0 bits, resources nan%, cost 78 s (None)
+[optimizer] finished 0090_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0091_multadd_s18x18_plus_s40: accuracy 0.0 bits, resources nan%, cost 87 s (None)
+[optimizer] finished 0092_cmpy_16x16_trunc16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0093_f32_mul_lut: accuracy 0.0 bits, resources nan%, cost 148 s (None)
+[optimizer] finished 0094_mult_const_u10_77: accuracy 0.0 bits, resources nan%, cost 84 s (None)
+[optimizer] finished 0095_rom_dist_sine256x16: accuracy 0.0 bits, resources nan%, cost 37 s (None)
+[optimizer] finished 0096_addsub_add_const_s12: accuracy 0.0 bits, resources nan%, cost 64 s (None)
+[optimizer] resuming batch conversion_optimize_009
+[optimizer] launched 0097_cordic_sincos_16_scaled: local local, random while the model works, context 16906, kill at 7.8 h / 75590 output tokens
+[optimizer] launched 0098_cordic_sincos_16_serial: local local, random while the model works, context raised to fit the prompt, context 11424, kill at 8.0 h / 69400 output tokens
+[optimizer] launched 0099_f32_gt: local local, random while the model works, context raised to fit the prompt, context 13330, kill at 4.5 h / 58920 output tokens
+[optimizer] launched 0100_dsp_a_times_b_plus_c: local local, random while the model works, context raised to fit the prompt, context 13609, kill at 3.8 h / 39710 output tokens
+[optimizer] launched 0101_fft_rt_pipe_bfp: local local, random while the model works, context raised to fit the prompt, context 24446, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0102_fir_lp21_round16_inf_codex: baseline codex, baseline, context 98304, kill at 8.0 h / 225270 output tokens
+[optimizer] launched 0103_cic_dec32_n2: local local, random while the model works, context 17540, kill at 4.4 h / 62400 output tokens
+[optimizer] launched 0104_fir_dec4_48: local local, random while the model works, context 41891, kill at 6.7 h / 56090 output tokens
+[optimizer] launched 0105_fir_dec2_32: local local, random while the model works, context 16465, kill at 8.6 h / 144470 output tokens
+[optimizer] launched 0106_fir_dec4_48: local local, random while the model works, context raised to fit the prompt, context 10256, kill at 6.7 h / 56090 output tokens
+[optimizer] launched 0107_delay_d16_w16: local local, random while the model works, context 18155, kill at 3.6 h / 78280 output tokens
+[optimizer] launched 0108_f32_fma: local local, random while the model works, context 34155, kill at 6.9 h / 40360 output tokens
+[optimizer] launched 0109_f32_fma: local local, random while the model works, context 16132, kill at 6.9 h / 40360 output tokens
+[optimizer] launched 0110_fft256_r2lite: local local, random while the model works, context 16743, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0111_fft1024_pipe: local local, random while the model works, context 12623, kill at 9.2 h / 352470 output tokens
+[optimizer] launched 0112_f16_div: local local, random while the model works, context raised to fit the prompt, context 17109, kill at 8.9 h / 247300 output tokens
+[optimizer] launched 0113_fft_rt_pipe_bfp: local local, random while the model works, context raised to fit the prompt, context 17827, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0114_f64_add: local local, random while the model works, context raised to fit the prompt, context 11345, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0115_fir_lp63_d12_c18: local local, random while the model works, context raised to fit the prompt, context 14034, kill at 9.4 h / 186110 output tokens
+[optimizer] launched 0116_div_r2_s16_s12_frac8: local local, random while the model works, context 27514, kill at 8.0 h / 64560 output tokens
+[optimizer] launched 0117_fir_lp21_round16_even: local local, random while the model works, context 9507, kill at 6.3 h / 36690 output tokens
+[optimizer] launched 0118_fft_rt_r2burst_bfp_conv: local local, random while the model works, context raised to fit the prompt, context 11497, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0119_dds_lut_p8_o8_sine: local local, random while the model works, context raised to fit the prompt, context 10067, kill at 15.6 h / 31060 output tokens
+[optimizer] launched 0120_ecc_hamming_enc32: local local, random while the model works, context raised to fit the prompt, context 17615, kill at 3.6 h / 30000 output tokens
+[optimizer] launched 0121_accum_sub_s16_out24: local local, random while the model works, context raised to fit the prompt, context 10511, kill at 3.2 h / 36435 output tokens
+[optimizer] launched 0122_f64_fma_claude: baseline claude, baseline, context 98304, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0123_cic_dec32_n2: local local, random while the model works, context raised to fit the prompt, context 16425, kill at 4.4 h / 62400 output tokens
+[optimizer] launched 0124_f64_div: local local, random while the model works, context raised to fit the prompt, context 16154, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0125_ecc_hamming_enc32: local local, random while the model works, context raised to fit the prompt, context 9591, kill at 3.6 h / 30000 output tokens
+[optimizer] launched 0126_cmpy_12x12_luts: local local, random while the model works, context 18836, kill at 4.3 h / 72350 output tokens
+[optimizer] model rebuilt: 115 runs, epochs [1, 2, 'pooled']
+[optimizer] finished 0102_fir_lp21_round16_inf_codex: accuracy 0.0 bits, resources nan%, cost 0 s (failed)
+[optimizer] launched 0127_ifft16_pipe: local local, replicate of 0008_cmpy_12x12_luts, context 29085, kill at 10.3 h / 153930 output tokens
+[optimizer] launched 0128_fir_lp21_trunc16: local local, ax, context 10682, kill at 6.8 h / 146720 output tokens
+[optimizer] model rebuilt: 117 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0129_fft_rt_r2lite_unscaled: local local, ax, context 14550, kill at 51.5 h / 306330 output tokens
+[optimizer] finished 0122_f64_fma_claude: accuracy 0.0 bits, resources nan%, cost 0 s (success)
+[optimizer] model rebuilt: 118 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0130_f32_to_f16: local local, ax, context 15983, kill at 5.2 h / 127950 output tokens
+[optimizer] shutting down: stopping 32 runs
+[optimizer] stopped
+[optimizer] finished 0097_cordic_sincos_16_scaled: accuracy 0.0 bits, resources nan%, cost 22 s (None)
+[optimizer] finished 0098_cordic_sincos_16_serial: accuracy 0.0 bits, resources nan%, cost 69 s (None)
+[optimizer] finished 0099_f32_gt: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0100_dsp_a_times_b_plus_c: accuracy 0.0 bits, resources nan%, cost 50 s (None)
+[optimizer] finished 0101_fft_rt_pipe_bfp: accuracy 0.0 bits, resources nan%, cost 63 s (None)
+[optimizer] finished 0103_cic_dec32_n2: accuracy 0.0 bits, resources nan%, cost 39 s (None)
+[optimizer] finished 0104_fir_dec4_48: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0105_fir_dec2_32: accuracy 0.0 bits, resources nan%, cost 40 s (None)
+[optimizer] finished 0106_fir_dec4_48: accuracy 0.0 bits, resources nan%, cost 45 s (None)
+[optimizer] finished 0107_delay_d16_w16: accuracy 0.0 bits, resources nan%, cost 18 s (None)
+[optimizer] finished 0108_f32_fma: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0109_f32_fma: accuracy 0.0 bits, resources nan%, cost 64 s (None)
+[optimizer] finished 0110_fft256_r2lite: accuracy 0.0 bits, resources nan%, cost 53 s (None)
+[optimizer] finished 0111_fft1024_pipe: accuracy 0.0 bits, resources nan%, cost 26 s (None)
+[optimizer] finished 0112_f16_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0113_fft_rt_pipe_bfp: accuracy 0.0 bits, resources nan%, cost 78 s (None)
+[optimizer] finished 0114_f64_add: accuracy 0.0 bits, resources nan%, cost 69 s (None)
+[optimizer] finished 0115_fir_lp63_d12_c18: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0116_div_r2_s16_s12_frac8: accuracy 0.0 bits, resources nan%, cost 31 s (None)
+[optimizer] finished 0117_fir_lp21_round16_even: accuracy 0.0 bits, resources nan%, cost 57 s (None)
+[optimizer] finished 0118_fft_rt_r2burst_bfp_conv: accuracy 0.0 bits, resources nan%, cost 122 s (None)
+[optimizer] finished 0119_dds_lut_p8_o8_sine: accuracy 0.0 bits, resources nan%, cost 34 s (None)
+[optimizer] finished 0120_ecc_hamming_enc32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0121_accum_sub_s16_out24: accuracy 0.0 bits, resources nan%, cost 32 s (None)
+[optimizer] finished 0123_cic_dec32_n2: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0124_f64_div: accuracy 0.0 bits, resources nan%, cost 135 s (None)
+[optimizer] finished 0125_ecc_hamming_enc32: accuracy 0.0 bits, resources nan%, cost 68 s (None)
+[optimizer] finished 0126_cmpy_12x12_luts: accuracy 0.0 bits, resources nan%, cost 32 s (None)
+[optimizer] finished 0127_ifft16_pipe: accuracy 0.0 bits, resources nan%, cost 25 s (None)
+[optimizer] finished 0128_fir_lp21_trunc16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0129_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0130_f32_to_f16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] launched 0000_fastconv256: local local, random while the model works, context 26456, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0001_f32_to_s32: local local, random while the model works, context 12375, kill at 6.5 h / 117920 output tokens
+[optimizer] launched 0002_f64_sqrt: local local, random while the model works, context raised to fit the prompt, context 18374, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0003_cic_dec5_n5: local local, random while the model works, context 12558, kill at 5.0 h / 44780 output tokens
+[optimizer] launched 0004_rom_dist_sine256x16: local local, random while the model works, context 14628, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0005_f16_add: local local, random while the model works, context raised to fit the prompt, context 9605, kill at 6.5 h / 34010 output tokens
+[optimizer] launched 0006_f32_from_q16_16: local local, random while the model works, context raised to fit the prompt, context 16215, kill at 5.0 h / 117130 output tokens
+[optimizer] launched 0007_rom_dist_sine256x16: local local, random while the model works, context 21075, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0008_div_r2_s16_s16_rem: local local, random while the model works, context raised to fit the prompt, context 11945, kill at 5.5 h / 77190 output tokens
+[optimizer] launched 0009_f16_add: local local, random while the model works, context 21918, kill at 6.5 h / 34010 output tokens
+[optimizer] launched 0010_addsub_sub_s24: local local, random while the model works, context 17996, kill at 3.0 h / 37870 output tokens
+[optimizer] launched 0011_rom_bram_log1024x18_qwen: baseline qwen, baseline, context 32768, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0012_ecc_hsiao_enc32: local local, random while the model works, context raised to fit the prompt, context 12769, kill at 3.6 h / 91160 output tokens
+[optimizer] launched 0013_cordic_sqrt_int32: local local, random while the model works, context raised to fit the prompt, context 17642, kill at 5.1 h / 89950 output tokens
+[optimizer] launched 0014_cordic_sincos_16_serial: local local, random while the model works, context 17960, kill at 8.0 h / 69400 output tokens
+[optimizer] launched 0015_f16_sqrt: local local, random while the model works, context raised to fit the prompt, context 19060, kill at 4.0 h / 101720 output tokens
+[optimizer] launched 0016_addsub_add_const_s12: local local, random while the model works, context 13009, kill at 2.9 h / 34600 output tokens
+[optimizer] launched 0017_f32_mul_lut: local local, random while the model works, context 20286, kill at 8.1 h / 131660 output tokens
+[optimizer] launched 0018_dds_lut_p8_o8_sine: local local, random while the model works, context 12614, kill at 15.6 h / 31060 output tokens
+[optimizer] launched 0019_ddc_fft256: local local, random while the model works, context raised to fit the prompt, context 12063, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0020_cordic_sqrt_int32: local local, random while the model works, context 11582, kill at 5.1 h / 89950 output tokens
+[optimizer] launched 0021_dds_lut_p10_o12: local local, replicate of 0004_fft1024_pipe, context raised to fit the prompt, context 16698, kill at 53.6 h / 77980 output tokens
+[optimizer] launched 0022_fft_rt_pipe_bfp: local local, random while the model works, context 17894, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0023_cmpy_16x16_trunc16: local local, random while the model works, context 22811, kill at 4.9 h / 42940 output tokens
+[optimizer] launched 0024_fft64_pipe: local local, random while the model works, context 17448, kill at 8.3 h / 48490 output tokens
+[optimizer] launched 0025_fft256_r2lite: local local, random while the model works, context raised to fit the prompt, context 18990, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0026_f32_from_q16_16: local local, random while the model works, context raised to fit the prompt, context 20275, kill at 5.0 h / 117130 output tokens
+[optimizer] launched 0027_fir_interp2_32: local local, random while the model works, context 18573, kill at 8.1 h / 205580 output tokens
+[optimizer] launched 0028_f32_from_s32: local local, random while the model works, context raised to fit the prompt, context 20163, kill at 6.1 h / 45850 output tokens
+[optimizer] launched 0029_mult_s18xs25: local local, random while the model works, context raised to fit the prompt, context 14108, kill at 5.5 h / 76224 output tokens
+[optimizer] model rebuilt: 116 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0030_addsub_add_s16: local local, ax, context 17748, kill at 3.1 h / 39210 output tokens
+[optimizer] launched 0031_ddc_fft256_codex: baseline codex, baseline, context 32768, kill at 51.5 h / 306330 output tokens
+[optimizer] finished 0031_ddc_fft256_codex: accuracy 0.0 bits, resources nan%, cost 0 s (failed)
+[optimizer] model rebuilt: 117 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0032_ecc_hamming_enc32: local local, ax, context 25341, kill at 3.6 h / 30000 output tokens
+[optimizer] shutting down: stopping 32 runs
+[optimizer] stopped
+[optimizer] finished 0000_fastconv256: accuracy 0.0 bits, resources nan%, cost 30 s (None)
+[optimizer] finished 0001_f32_to_s32: accuracy 0.0 bits, resources nan%, cost 47 s (None)
+[optimizer] finished 0002_f64_sqrt: accuracy 0.0 bits, resources nan%, cost 57 s (None)
+[optimizer] finished 0003_cic_dec5_n5: accuracy 0.0 bits, resources nan%, cost 39 s (None)
+[optimizer] finished 0004_rom_dist_sine256x16: accuracy 0.0 bits, resources nan%, cost 25 s (None)
+[optimizer] finished 0005_f16_add: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0006_f32_from_q16_16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0007_rom_dist_sine256x16: accuracy 0.0 bits, resources nan%, cost 54 s (None)
+[optimizer] finished 0008_div_r2_s16_s16_rem: accuracy 0.0 bits, resources nan%, cost 32 s (None)
+[optimizer] finished 0009_f16_add: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0010_addsub_sub_s24: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0011_rom_bram_log1024x18_qwen: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0012_ecc_hsiao_enc32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0013_cordic_sqrt_int32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0014_cordic_sincos_16_serial: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0015_f16_sqrt: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0016_addsub_add_const_s12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0017_f32_mul_lut: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0018_dds_lut_p8_o8_sine: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0019_ddc_fft256: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0020_cordic_sqrt_int32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0021_dds_lut_p10_o12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0022_fft_rt_pipe_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0023_cmpy_16x16_trunc16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0024_fft64_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0025_fft256_r2lite: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0026_f32_from_q16_16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0027_fir_interp2_32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0028_f32_from_s32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0029_mult_s18xs25: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0030_addsub_add_s16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0032_ecc_hamming_enc32: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] resuming batch conversion_optimize_010
+[optimizer] launched 0033_f16_sqrt: local local, random while the model works, context 12088, kill at 4.0 h / 101720 output tokens
+[optimizer] launched 0034_f32_from_s32: local local, random while the model works, context raised to fit the prompt, context 16367, kill at 6.1 h / 45850 output tokens
+[optimizer] launched 0035_cic_int4_n4: local local, random while the model works, context raised to fit the prompt, context 8652, kill at 4.4 h / 98630 output tokens
+[optimizer] launched 0036_div_r2_u32_u16_rem: local local, random while the model works, context 20160, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0037_cordic_atan_12_round: local local, random while the model works, context raised to fit the prompt, context 10369, kill at 5.3 h / 79920 output tokens
+[optimizer] launched 0038_rom_dist_rand64x8: local local, random while the model works, context 16075, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0039_fir_lp15_trunc12: local local, random while the model works, context 32768, kill at 6.2 h / 38320 output tokens
+[optimizer] launched 0040_cordic_atan_24: local local, random while the model works, context raised to fit the prompt, context 12074, kill at 6.3 h / 75150 output tokens
+[optimizer] launched 0041_div_r2_s24_s24_rem: local local, random while the model works, context raised to fit the prompt, context 18630, kill at 6.0 h / 45260 output tokens
+[optimizer] launched 0042_counter_mod100: local local, random while the model works, context raised to fit the prompt, context 17397, kill at 3.3 h / 47010 output tokens
+[optimizer] launched 0043_cordic_atan_24: local local, random while the model works, context raised to fit the prompt, context 14513, kill at 6.3 h / 75150 output tokens
+[optimizer] launched 0044_mult_s16xs16: local local, random while the model works, context raised to fit the prompt, context 16378, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0045_f32_div: local local, random while the model works, context 26876, kill at 5.6 h / 441570 output tokens
+[optimizer] launched 0046_counter_inc5_w12: local local, replicate of 0008_cmpy_12x12_luts, context raised to fit the prompt, context 9052, kill at 3.2 h / 30590 output tokens
+[optimizer] launched 0047_counter_inc5_w12: local local, random while the model works, context 15134, kill at 3.2 h / 30590 output tokens
+[optimizer] launched 0048_cic_dec5_n5: local local, random while the model works, context raised to fit the prompt, context 17711, kill at 5.0 h / 44780 output tokens
+[optimizer] launched 0049_mult_const_u10_77: local local, random while the model works, context raised to fit the prompt, context 11491, kill at 2.9 h / 58110 output tokens
+[optimizer] launched 0050_cic_dec32_n2: local local, random while the model works, context raised to fit the prompt, context 16333, kill at 4.4 h / 62400 output tokens
+[optimizer] launched 0051_fft_rt_r2lite_unscaled_qwen: baseline qwen, baseline, context 32768, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0052_fft_power_f32_1024: local local, random while the model works, context raised to fit the prompt, context 16023, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0053_cmpy_16x16_trunc16: local local, random while the model works, context 18404, kill at 4.9 h / 42940 output tokens
+[optimizer] launched 0054_f16_mul: local local, random while the model works, context raised to fit the prompt, context 13619, kill at 6.7 h / 50460 output tokens
+[optimizer] launched 0055_ecc_hamming_enc16: local local, random while the model works, context 14275, kill at 3.5 h / 119420 output tokens
+[optimizer] launched 0056_ofdm_tx64: local local, random while the model works, context raised to fit the prompt, context 17274, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0057_fir_dec3_33: local local, random while the model works, context raised to fit the prompt, context 16262, kill at 5.2 h / 45320 output tokens
+[optimizer] launched 0058_delay_d100_w8: local local, random while the model works, context 23652, kill at 3.8 h / 32440 output tokens
+[optimizer] launched 0059_fir_interp4_48: local local, random while the model works, context raised to fit the prompt, context 10240, kill at 7.8 h / 91080 output tokens
+[optimizer] launched 0060_f32_to_q8_24: local local, random while the model works, context raised to fit the prompt, context 14122, kill at 5.7 h / 161020 output tokens
+[optimizer] launched 0061_fft512_r2burst_bfp: local local, random while the model works, context raised to fit the prompt, context 24323, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0062_f32_to_f16: local local, random while the model works, context raised to fit the prompt, context 19510, kill at 5.2 h / 127950 output tokens
+[optimizer] model rebuilt: 116 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0063_cic_dec16_n4_m2: local local, ax, context 14146, kill at 5.3 h / 42660 output tokens
+[optimizer] launched 0064_addsub_add_s16: local local, ax, context raised to fit the prompt, context 8915, kill at 3.1 h / 39210 output tokens
+[optimizer] shutting down: stopping 32 runs
+[optimizer] stopped
+[optimizer] finished 0033_f16_sqrt: accuracy 0.0 bits, resources nan%, cost 30 s (None)
+[optimizer] finished 0034_f32_from_s32: accuracy 0.0 bits, resources nan%, cost 31 s (None)
+[optimizer] finished 0035_cic_int4_n4: accuracy 0.0 bits, resources nan%, cost 23 s (None)
+[optimizer] finished 0036_div_r2_u32_u16_rem: accuracy 0.0 bits, resources nan%, cost 79 s (None)
+[optimizer] finished 0037_cordic_atan_12_round: accuracy 0.0 bits, resources nan%, cost 90 s (None)
+[optimizer] finished 0038_rom_dist_rand64x8: accuracy 0.0 bits, resources nan%, cost 19 s (None)
+[optimizer] finished 0039_fir_lp15_trunc12: accuracy 0.0 bits, resources nan%, cost 18 s (None)
+[optimizer] finished 0040_cordic_atan_24: accuracy 0.0 bits, resources nan%, cost 48 s (None)
+[optimizer] finished 0041_div_r2_s24_s24_rem: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0042_counter_mod100: accuracy 0.0 bits, resources nan%, cost 51 s (None)
+[optimizer] finished 0043_cordic_atan_24: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0044_mult_s16xs16: accuracy 0.0 bits, resources nan%, cost 82 s (None)
+[optimizer] finished 0045_f32_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0046_counter_inc5_w12: accuracy 0.0 bits, resources nan%, cost 23 s (None)
+[optimizer] finished 0047_counter_inc5_w12: accuracy 0.0 bits, resources nan%, cost 59 s (None)
+[optimizer] finished 0048_cic_dec5_n5: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0049_mult_const_u10_77: accuracy 0.0 bits, resources nan%, cost 32 s (None)
+[optimizer] finished 0050_cic_dec32_n2: accuracy 0.0 bits, resources nan%, cost 47 s (None)
+[optimizer] finished 0051_fft_rt_r2lite_unscaled_qwen: accuracy 0.0 bits, resources nan%, cost 167 s (None)
+[optimizer] finished 0052_fft_power_f32_1024: accuracy 0.0 bits, resources nan%, cost 31 s (None)
+[optimizer] finished 0053_cmpy_16x16_trunc16: accuracy 0.0 bits, resources nan%, cost 40 s (None)
+[optimizer] finished 0054_f16_mul: accuracy 0.0 bits, resources nan%, cost 144 s (None)
+[optimizer] finished 0055_ecc_hamming_enc16: accuracy 0.0 bits, resources nan%, cost 18 s (None)
+[optimizer] finished 0056_ofdm_tx64: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0057_fir_dec3_33: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0058_delay_d100_w8: accuracy 0.3 bits, resources nan%, cost 64 s (None)
+[optimizer] finished 0059_fir_interp4_48: accuracy 0.0 bits, resources nan%, cost 27 s (None)
+[optimizer] finished 0060_f32_to_q8_24: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0061_fft512_r2burst_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0062_f32_to_f16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0063_cic_dec16_n4_m2: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0064_addsub_add_s16: accuracy 0.0 bits, resources nan%, cost 44 s (None)
+[optimizer] launches paused: only 3.0 GB RAM available (< 6)
+[optimizer] shutting down: stopping 0 runs
+[optimizer] stopped
+[optimizer] resuming batch conversion_optimize_010
+[optimizer] launched 0065_fir_2ch_lp21: local local, random while the model works, context 25410, kill at 5.0 h / 67100 output tokens
+[optimizer] launched 0066_addsub_add_u32_dsp: local local, random while the model works, context 14113, kill at 2.9 h / 42760 output tokens
+[optimizer] launched 0067_cordic_atan_24: local local, random while the model works, context raised to fit the prompt, context 18394, kill at 6.3 h / 75150 output tokens
+[optimizer] launched 0068_cordic_sincos_16_scaled: local local, random while the model works, context raised to fit the prompt, context 13668, kill at 7.8 h / 75590 output tokens
+[optimizer] launched 0069_fft_rt_r2lite_unscaled: local local, random while the model works, context 19271, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0070_fft1024_pipe: local local, random while the model works, context 15360, kill at 9.2 h / 352470 output tokens
+[optimizer] launched 0071_fir_2ch_lp21_codex: baseline codex, baseline, context 32768, kill at 5.0 h / 67100 output tokens
+[optimizer] launched 0072_f32_sub: local local, random while the model works, context raised to fit the prompt, context 21010, kill at 7.0 h / 79150 output tokens
+[optimizer] launched 0073_fft_rt_pipe_scaled_conv: local local, random while the model works, context 10626, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0074_div_r2_u16_u8_frac8: local local, random while the model works, context raised to fit the prompt, context 11624, kill at 5.9 h / 42220 output tokens
+[optimizer] launched 0075_cmpy_16x16_full: local local, random while the model works, context 11585, kill at 4.1 h / 94620 output tokens
+[optimizer] launched 0076_ofdm_rx64: local local, random while the model works, context raised to fit the prompt, context 17984, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0077_f64_div: local local, random while the model works, context 16534, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0078_fft256_r2lite: local local, random while the model works, context raised to fit the prompt, context 17169, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0079_div_r2_u16_u8_frac8: local local, random while the model works, context raised to fit the prompt, context 11095, kill at 5.9 h / 42220 output tokens
+[optimizer] launched 0080_f16_div: local local, random while the model works, context raised to fit the prompt, context 20419, kill at 8.9 h / 247300 output tokens
+[optimizer] launched 0081_dsp_c_minus_a_times_b: local local, random while the model works, context raised to fit the prompt, context 10560, kill at 4.2 h / 35870 output tokens
+[optimizer] launched 0082_cmpy_16x16_trunc16: local local, random while the model works, context raised to fit the prompt, context 16331, kill at 4.9 h / 42940 output tokens
+[optimizer] launched 0083_ofdm_tx64: local local, random while the model works, context 15478, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0084_div_r2_s16_s12_frac8: local local, random while the model works, context raised to fit the prompt, context 9499, kill at 8.0 h / 64560 output tokens
+[optimizer] launched 0085_div_r2_s16_s16_rem: local local, random while the model works, context 21118, kill at 5.5 h / 77190 output tokens
+[optimizer] launched 0086_fft256_pipe: local local, random while the model works, context 20911, kill at 17.7 h / 264550 output tokens
+[optimizer] launched 0087_f32_lt: local local, random while the model works, context raised to fit the prompt, context 10156, kill at 4.5 h / 70120 output tokens
+[optimizer] launched 0088_f64_fma: local local, random while the model works, context raised to fit the prompt, context 9499, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0089_counter_inc5_w12: local local, random while the model works, context raised to fit the prompt, context 12132, kill at 3.2 h / 30590 output tokens
+[optimizer] launched 0090_cordic_sqrt_int32: local local, random while the model works, context 18344, kill at 5.1 h / 89950 output tokens
+[optimizer] launched 0091_div_r2_s16_s16_rem_qwen: baseline qwen, baseline, context 32768, kill at 5.5 h / 77190 output tokens
+[optimizer] launched 0092_remap_bitrev16: local local, random while the model works, context raised to fit the prompt, context 21294, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0093_conv_k7_r12: local local, random while the model works, context 14843, kill at 3.2 h / 32820 output tokens
+[optimizer] launched 0094_f32_eq: local local, random while the model works, context raised to fit the prompt, context 13150, kill at 3.7 h / 30000 output tokens
+[optimizer] launched 0095_f64_div: local local, random while the model works, context raised to fit the prompt, context 16481, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0096_f32_sub: local local, replicate of 0024_accum_u8_out12_wrap, context raised to fit the prompt, context 14419, kill at 7.0 h / 79150 output tokens
+[optimizer] launched 0097_f64_fma: local local, random while the model works, context raised to fit the prompt, context 13932, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0098_f32_to_q8_24: local local, random while the model works, context 14199, kill at 5.7 h / 161020 output tokens
+[optimizer] launched 0099_f64_mul: local local, random while the model works, context raised to fit the prompt, context 17775, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0100_div_r2_s8_s8_serial: local local, random while the model works, context 15806, kill at 6.3 h / 66920 output tokens
+[optimizer] launched 0101_fft_rt_r2lite_unscaled: local local, random while the model works, context raised to fit the prompt, context 11406, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0102_fir_halfband_dec2_23: local local, random while the model works, context raised to fit the prompt, context 12313, kill at 4.7 h / 219830 output tokens
+[optimizer] launched 0103_delay_d16_w16: local local, random while the model works, context 14454, kill at 3.6 h / 78280 output tokens
+[optimizer] launched 0104_f32_from_q16_16: local local, random while the model works, context raised to fit the prompt, context 19601, kill at 5.0 h / 117130 output tokens
+[optimizer] launched 0105_delay_d16_w16: local local, random while the model works, context raised to fit the prompt, context 19820, kill at 3.6 h / 78280 output tokens
+[optimizer] launched 0106_f64_sub: local local, random while the model works, context raised to fit the prompt, context 15797, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0107_cordic_sincos_16: local local, random while the model works, context raised to fit the prompt, context 9849, kill at 7.6 h / 73930 output tokens
+[optimizer] launched 0108_mult_s16xs16: local local, random while the model works, context raised to fit the prompt, context 14336, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0109_fft_polar1024: local local, random while the model works, context raised to fit the prompt, context 16951, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0110_fft_rt_r2burst_bfp_conv: local local, random while the model works, context raised to fit the prompt, context 12546, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0111_div_r2_u32_u16_rem_codex: baseline codex, baseline, context 32768, kill at 5.5 h / 76224 output tokens
+[optimizer] model rebuilt: 131 runs, epochs [1, 2, 'pooled']
+[optimizer] finished 0071_fir_2ch_lp21_codex: accuracy 0.0 bits, resources nan%, cost 0 s (failed)
+[optimizer] finished 0111_div_r2_u32_u16_rem_codex: accuracy 0.0 bits, resources nan%, cost 0 s (failed)
+[optimizer] launched 0112_f64_div: local local, random while the model works, context raised to fit the prompt, context 21451, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0113_ecc_hsiao_enc32: local local, ax, context 21574, kill at 3.6 h / 91160 output tokens
+[optimizer] model rebuilt: 133 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0114_cmpy_12x12_luts: local local, ax, context raised to fit the prompt, context 8909, kill at 4.3 h / 72350 output tokens
+[optimizer] shutting down: stopping 48 runs
+[optimizer] stopped
+[optimizer] finished 0065_fir_2ch_lp21: accuracy 0.0 bits, resources nan%, cost 37 s (None)
+[optimizer] finished 0066_addsub_add_u32_dsp: accuracy 0.0 bits, resources nan%, cost 22 s (None)
+[optimizer] finished 0067_cordic_atan_24: accuracy 0.0 bits, resources nan%, cost 218 s (None)
+[optimizer] finished 0068_cordic_sincos_16_scaled: accuracy 0.0 bits, resources nan%, cost 27 s (None)
+[optimizer] finished 0069_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0070_fft1024_pipe: accuracy 0.0 bits, resources nan%, cost 25 s (None)
+[optimizer] finished 0072_f32_sub: accuracy 0.0 bits, resources nan%, cost 51 s (None)
+[optimizer] finished 0073_fft_rt_pipe_scaled_conv: accuracy 0.0 bits, resources nan%, cost 75 s (None)
+[optimizer] finished 0074_div_r2_u16_u8_frac8: accuracy 0.0 bits, resources nan%, cost 18 s (None)
+[optimizer] finished 0075_cmpy_16x16_full: accuracy 0.0 bits, resources nan%, cost 21 s (None)
+[optimizer] finished 0076_ofdm_rx64: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0077_f64_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0078_fft256_r2lite: accuracy 0.0 bits, resources nan%, cost 155 s (None)
+[optimizer] finished 0079_div_r2_u16_u8_frac8: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0080_f16_div: accuracy 0.0 bits, resources nan%, cost 51 s (None)
+[optimizer] finished 0081_dsp_c_minus_a_times_b: accuracy 0.0 bits, resources nan%, cost 38 s (None)
+[optimizer] finished 0082_cmpy_16x16_trunc16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0083_ofdm_tx64: accuracy 0.0 bits, resources nan%, cost 61 s (None)
+[optimizer] finished 0084_div_r2_s16_s12_frac8: accuracy 0.0 bits, resources nan%, cost 19 s (None)
+[optimizer] finished 0085_div_r2_s16_s16_rem: accuracy 0.0 bits, resources nan%, cost 25 s (None)
+[optimizer] finished 0086_fft256_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0087_f32_lt: accuracy 0.0 bits, resources nan%, cost 31 s (None)
+[optimizer] finished 0088_f64_fma: accuracy 0.0 bits, resources nan%, cost 67 s (None)
+[optimizer] finished 0089_counter_inc5_w12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0090_cordic_sqrt_int32: accuracy 0.0 bits, resources nan%, cost 62 s (None)
+[optimizer] finished 0091_div_r2_s16_s16_rem_qwen: accuracy 0.0 bits, resources nan%, cost 180 s (None)
+[optimizer] finished 0092_remap_bitrev16: accuracy 19.0 bits, resources 0.07%, cost 311 s (None)
+[optimizer] finished 0093_conv_k7_r12: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0094_f32_eq: accuracy 0.0 bits, resources nan%, cost 68 s (None)
+[optimizer] finished 0095_f64_div: accuracy 0.0 bits, resources nan%, cost 53 s (None)
+[optimizer] finished 0096_f32_sub: accuracy 0.0 bits, resources nan%, cost 64 s (None)
+[optimizer] finished 0097_f64_fma: accuracy 0.0 bits, resources nan%, cost 59 s (None)
+[optimizer] finished 0098_f32_to_q8_24: accuracy 0.0 bits, resources nan%, cost 71 s (None)
+[optimizer] finished 0099_f64_mul: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0100_div_r2_s8_s8_serial: accuracy 0.0 bits, resources nan%, cost 49 s (None)
+[optimizer] finished 0101_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 86 s (None)
+[optimizer] finished 0102_fir_halfband_dec2_23: accuracy 0.0 bits, resources nan%, cost 63 s (None)
+[optimizer] finished 0103_delay_d16_w16: accuracy 0.0 bits, resources nan%, cost 23 s (None)
+[optimizer] finished 0104_f32_from_q16_16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0105_delay_d16_w16: accuracy 0.0 bits, resources nan%, cost 44 s (None)
+[optimizer] finished 0106_f64_sub: accuracy 0.0 bits, resources nan%, cost 27 s (None)
+[optimizer] finished 0107_cordic_sincos_16: accuracy 0.0 bits, resources nan%, cost 59 s (None)
+[optimizer] finished 0108_mult_s16xs16: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0109_fft_polar1024: accuracy 0.0 bits, resources nan%, cost 77 s (None)
+[optimizer] finished 0110_fft_rt_r2burst_bfp_conv: accuracy 0.0 bits, resources nan%, cost 77 s (None)
+[optimizer] finished 0112_f64_div: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] finished 0113_ecc_hsiao_enc32: accuracy 0.0 bits, resources nan%, cost 42 s (None)
+[optimizer] finished 0114_cmpy_12x12_luts: accuracy 0.0 bits, resources nan%, cost 0 s (None)
+[optimizer] launched 0000_f16_mul: local local, random while the model works, context raised to fit the prompt, context 12617, kill at 6.7 h / 50460 output tokens
+[optimizer] launched 0001_cordic_sincos_16_serial: local local, random while the model works, context 25311, kill at 8.0 h / 69400 output tokens
+[optimizer] launched 0002_cordic_atan_12_round: local local, random while the model works, context 16512, kill at 5.3 h / 79920 output tokens
+[optimizer] launched 0003_accum_s16_out32: local local, random while the model works, context 16142, kill at 3.2 h / 40275 output tokens
+[optimizer] launched 0004_ifft16_pipe: local local, random while the model works, context 11206, kill at 10.3 h / 153930 output tokens
+[optimizer] launched 0005_mult_const_s16_m1234: local local, random while the model works, context 20604, kill at 4.0 h / 58560 output tokens
+[optimizer] launched 0006_cic_int4_n4: local local, replicate of 0024_accum_u8_out12_wrap, context raised to fit the prompt, context 14422, kill at 4.4 h / 98630 output tokens
+[optimizer] launched 0007_mult_u16xu16: local local, random while the model works, context raised to fit the prompt, context 18064, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0008_fft1024_pipe: local local, random while the model works, context raised to fit the prompt, context 13079, kill at 9.2 h / 352470 output tokens
+[optimizer] launched 0009_fft4096_pipe_bfp_conv: local local, random while the model works, context 17672, kill at 11.5 h / 126811 output tokens
+[optimizer] launched 0010_dds_lut_p10_o12: local local, random while the model works, context 25301, kill at 53.6 h / 77980 output tokens
+[optimizer] launched 0011_multadd_s18x18_plus_s40: local local, random while the model works, context 10782, kill at 5.5 h / 76224 output tokens
+[optimizer] launched 0012_fft_rt_r4burst_bfp: local local, random while the model works, context 21700, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0013_fft64_pipe: local local, random while the model works, context raised to fit the prompt, context 18129, kill at 8.3 h / 48490 output tokens
+[optimizer] launched 0014_cordic_sincos_12_round: local local, random while the model works, context 22210, kill at 8.2 h / 83660 output tokens
+[optimizer] launched 0015_fir_dec2_32: local local, random while the model works, context 11653, kill at 8.6 h / 144470 output tokens
+[optimizer] launched 0016_fir_2ch_lp21_qwen: baseline qwen, baseline, context 32768, kill at 5.0 h / 67100 output tokens
+[optimizer] launched 0017_cordic_sincos_24: local local, random while the model works, context 17706, kill at 7.4 h / 194700 output tokens
+[optimizer] launched 0018_counter_inc5_w12: local local, random while the model works, context raised to fit the prompt, context 12225, kill at 3.2 h / 30590 output tokens
+[optimizer] launched 0019_dds_lut_p10_o12: local local, random while the model works, context raised to fit the prompt, context 14151, kill at 53.6 h / 77980 output tokens
+[optimizer] launched 0020_f32_to_q8_24: local local, random while the model works, context raised to fit the prompt, context 15077, kill at 5.7 h / 161020 output tokens
+[optimizer] launched 0021_fir_lp21_round16_even: local local, random while the model works, context raised to fit the prompt, context 13837, kill at 6.3 h / 36690 output tokens
+[optimizer] launched 0022_fft_rt_r2burst_bfp_conv: local local, random while the model works, context 28664, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0023_counter_inc5_w12: local local, random while the model works, context 11448, kill at 3.2 h / 30590 output tokens
+[optimizer] launched 0024_mult_const_s16_m1234: local local, random while the model works, context 11077, kill at 4.0 h / 58560 output tokens
+[optimizer] launched 0025_fir_interp2_32: local local, random while the model works, context 17888, kill at 8.1 h / 205580 output tokens
+[optimizer] launched 0026_cmpy_18x18_perf: local local, random while the model works, context raised to fit the prompt, context 10485, kill at 5.6 h / 50900 output tokens
+[optimizer] launched 0027_f32_sqrt: local local, random while the model works, context raised to fit the prompt, context 13826, kill at 8.7 h / 185070 output tokens
+[optimizer] launched 0028_f16_div: local local, random while the model works, context raised to fit the prompt, context 12084, kill at 8.9 h / 247300 output tokens
+[optimizer] launched 0029_f16_sub: local local, random while the model works, context 16098, kill at 6.4 h / 30000 output tokens
+[optimizer] launched 0030_cordic_atan_16: local local, random while the model works, context raised to fit the prompt, context 13073, kill at 16.2 h / 212480 output tokens
+[optimizer] launched 0031_cmpy_16x16_full: local local, replicate of 0008_cmpy_12x12_luts, context 15835, kill at 4.1 h / 94620 output tokens
+[optimizer] launched 0032_cmpy_16x16_trunc16: local local, random while the model works, context raised to fit the prompt, context 9740, kill at 4.9 h / 42940 output tokens
+[optimizer] launched 0033_f32_fma: local local, random while the model works, context 14675, kill at 6.9 h / 40360 output tokens
+[optimizer] launched 0034_cordic_atan_12_round: local local, random while the model works, context raised to fit the prompt, context 19526, kill at 5.3 h / 79920 output tokens
+[optimizer] launched 0035_mult_const_u10_77: local local, random while the model works, context 22658, kill at 2.9 h / 58110 output tokens
+[optimizer] launched 0036_ifft128_r4burst_bfp_codex: baseline codex, baseline, context 32768, kill at 11.5 h / 126811 output tokens
+[optimizer] model rebuilt: 122 runs, epochs [1, 2, 'pooled']
+[optimizer] finished 0036_ifft128_r4burst_bfp_codex: accuracy 0.0 bits, resources nan%, cost 0 s (failed)
+[optimizer] launched 0037_fft_rt_r2lite_unscaled: local local, random while the model works, context raised to fit the prompt, context 17877, kill at 51.5 h / 306330 output tokens
+[optimizer] launched 0038_f32_eq: local local, ax, context raised to fit the prompt, context 11735, kill at 3.7 h / 30000 output tokens
+[optimizer] model rebuilt: 124 runs, epochs [1, 2, 'pooled']
+[optimizer] launched 0039_conv_k5_r12: local local, ax, context 19162, kill at 3.2 h / 63720 output tokens
+[optimizer] GUARD KILL (request_timeout) 0008_fft1024_pipe: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0008_fft1024_pipe: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] GUARD KILL (request_timeout) 0012_fft_rt_r4burst_bfp: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0012_fft_rt_r4burst_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] GUARD KILL (request_timeout) 0030_cordic_atan_16: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0030_cordic_atan_16: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] launched 0040_ofdm_tx64: local local, random while the model works, context 19872, kill at 51.5 h / 306330 output tokens
+[optimizer] model rebuilt: 125 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0037_fft_rt_r2lite_unscaled: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0037_fft_rt_r2lite_unscaled: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] launched 0041_mult_u12xu12_lut: local local, random while the model works, context 15894, kill at 5.5 h / 76224 output tokens
+[optimizer] GUARD KILL (request_timeout) 0013_fft64_pipe: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0013_fft64_pipe: accuracy 3.8 bits, resources 0.07%, cost 0 s (request_timeout)
+[optimizer] launched 0042_f32_fma: local local, random while the model works, context raised to fit the prompt, context 17680, kill at 6.9 h / 40360 output tokens
+[optimizer] launched 0043_fft1024_pipe: local local, ax, context 22684, kill at 9.2 h / 352470 output tokens
+[optimizer] model rebuilt: 129 runs, epochs [1, 2, 3]
+[optimizer] launched 0044_fir_lp21_full: local local, ax, context 17153, kill at 5.8 h / 182980 output tokens
+[optimizer] GUARD KILL (request_timeout) 0004_ifft16_pipe: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0004_ifft16_pipe: accuracy 0.0 bits, resources nan%, cost 17 s (request_timeout)
+[optimizer] model rebuilt: 130 runs, epochs [1, 2, 3]
+[optimizer] launched 0045_f64_fma: local local, ax, context raised to fit the prompt, context 15272, kill at 11.5 h / 126811 output tokens
+[optimizer] finished 0035_mult_const_u10_77: accuracy 20.0 bits, resources 1.27%, cost 268 s (completed)
+[optimizer] model rebuilt: 131 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0015_fir_dec2_32: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0015_fir_dec2_32: accuracy 0.0 bits, resources nan%, cost 17 s (request_timeout)
+[optimizer] launched 0046_cordic_sqrt_frac16: local local, ax, context raised to fit the prompt, context 13945, kill at 5.0 h / 61860 output tokens
+[optimizer] model rebuilt: 132 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0025_fir_interp2_32: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0025_fir_interp2_32: accuracy 0.0 bits, resources nan%, cost 25 s (request_timeout)
+[optimizer] launched 0047_addsub_add_u32_dsp: local local, ax, context 23016, kill at 2.9 h / 42760 output tokens
+[optimizer] model rebuilt: 133 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0020_f32_to_q8_24: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0020_f32_to_q8_24: accuracy 2.0 bits, resources 0.11%, cost 33 s (request_timeout)
+[optimizer] GUARD KILL (request_timeout) 0017_cordic_sincos_24: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0017_cordic_sincos_24: accuracy 0.0 bits, resources nan%, cost 23 s (request_timeout)
+[optimizer] launched 0048_ifft16_pipe: local local, random while the model works, context 15309, kill at 10.3 h / 153930 output tokens
+[optimizer] GUARD KILL (request_timeout) 0028_f16_div: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0028_f16_div: accuracy 0.0 bits, resources nan%, cost 39 s (request_timeout)
+[optimizer] launched 0049_div_lut_u8_u8_rem: local local, random while the model works, context 11296, kill at 5.5 h / 79380 output tokens
+[optimizer] launched 0050_mult_s32xs32_high: local local, ax, context raised to fit the prompt, context 12756, kill at 5.5 h / 76224 output tokens
+[optimizer] model rebuilt: 136 runs, epochs [1, 2, 3]
+[optimizer] launched 0051_cordic_translate_20_round: local local, ax, context 32768, kill at 7.7 h / 121470 output tokens
+[optimizer] GUARD KILL (request_timeout) 0022_fft_rt_r2burst_bfp_conv: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0022_fft_rt_r2burst_bfp_conv: accuracy 0.0 bits, resources nan%, cost 65 s (request_timeout)
+[optimizer] model rebuilt: 137 runs, epochs [1, 2, 3]
+[optimizer] launched 0052_cordic_sqrt_int32: local local, ax, context raised to fit the prompt, context 10332, kill at 5.1 h / 89950 output tokens
+[optimizer] finished 0011_multadd_s18x18_plus_s40: accuracy 51.0 bits, resources 1.39%, cost 215 s (completed)
+[optimizer] model rebuilt: 138 runs, epochs [1, 2, 3]
+[optimizer] launched 0053_f32_mul_dsp: local local, ax, context raised to fit the prompt, context 18992, kill at 7.5 h / 74250 output tokens
+[optimizer] GUARD KILL (request_timeout) 0033_f32_fma: turn 5: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0033_f32_fma: accuracy 1.5 bits, resources 0.11%, cost 89 s (request_timeout)
+[optimizer] model rebuilt: 139 runs, epochs [1, 2, 3]
+[optimizer] launched 0054_fir_2ch_lp21: local local, ax, context raised to fit the prompt, context 16643, kill at 5.0 h / 67100 output tokens
+[optimizer] GUARD KILL (request_timeout) 0005_mult_const_s16_m1234: turn 11: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0005_mult_const_s16_m1234: accuracy 0.0 bits, resources nan%, cost 120 s (request_timeout)
+[optimizer] model rebuilt: 140 runs, epochs [1, 2, 3]
+[optimizer] launched 0055_fft1024_r4burst_scaled_conv: local local, ax, context raised to fit the prompt, context 21374, kill at 11.5 h / 126811 output tokens
+[optimizer] finished 0024_mult_const_s16_m1234: accuracy 31.0 bits, resources 1.35%, cost 204 s (completed)
+[optimizer] launched 0056_cordic_atan_16_qwen: baseline qwen, baseline, context 32768, kill at 16.2 h / 212480 output tokens
+[optimizer] finished 0026_cmpy_18x18_perf: accuracy 40.0 bits, resources 5.01%, cost 304 s (completed)
+[optimizer] model rebuilt: 141 runs, epochs [1, 2, 3]
+[optimizer] launched 0057_mult_u16xu16: local local, ax, context raised to fit the prompt, context 15434, kill at 5.5 h / 76224 output tokens
+[optimizer] finished 0039_conv_k5_r12: accuracy 4.0 bits, resources 0.04%, cost 280 s (completed)
+[optimizer] model rebuilt: 142 runs, epochs [1, 2, 3]
+[optimizer] launched 0058_fir_halfband_dec2_23: local local, ax, context 14619, kill at 4.7 h / 219830 output tokens
+[optimizer] GUARD KILL (request_timeout) 0010_dds_lut_p10_o12: turn 3: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0010_dds_lut_p10_o12: accuracy 0.0 bits, resources nan%, cost 152 s (request_timeout)
+[optimizer] model rebuilt: 143 runs, epochs [1, 2, 3]
+[optimizer] launched 0059_cordic_sincos_16_serial: local local, ax, context raised to fit the prompt, context 18798, kill at 8.0 h / 69400 output tokens
+[optimizer] GUARD KILL (request_timeout) 0040_ofdm_tx64: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0040_ofdm_tx64: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 144 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0043_fft1024_pipe: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0043_fft1024_pipe: accuracy 5.5 bits, resources 0.07%, cost 0 s (request_timeout)
+[optimizer] launched 0060_fft2048_pipe_scaled_conv: local local, ax, context raised to fit the prompt, context 23299, kill at 11.5 h / 126811 output tokens
+[optimizer] model rebuilt: 145 runs, epochs [1, 2, 3]
+[optimizer] launched 0061_f32_fma: local local, ax, context raised to fit the prompt, context 21048, kill at 6.9 h / 40360 output tokens
+[optimizer] GUARD KILL (request_timeout) 0042_f32_fma: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0042_f32_fma: accuracy 0.0 bits, resources nan%, cost 37 s (request_timeout)
+[optimizer] model rebuilt: 146 runs, epochs [1, 2, 3]
+[optimizer] launched 0062_f32_mul_lut: local local, ax, context 28873, kill at 8.1 h / 131660 output tokens
+[optimizer] finished 0023_counter_inc5_w12: accuracy 0.0 bits, resources nan%, cost 361 s (time_limit)
+[optimizer] model rebuilt: 147 runs, epochs [1, 2, 3]
+[optimizer] finished 0003_accum_s16_out32: accuracy 35.0 bits, resources 0.29%, cost 239 s (time_limit)
+[optimizer] finished 0018_counter_inc5_w12: accuracy 15.0 bits, resources 0.07%, cost 519 s (time_limit)
+[optimizer] launched 0063_conv_k9_r13: local local, random while the model works, context raised to fit the prompt, context 12703, kill at 3.3 h / 36300 output tokens
+[optimizer] launched 0064_cordic_atan_16: local local, ax, context raised to fit the prompt, context 12564, kill at 16.2 h / 212480 output tokens
+[optimizer] model rebuilt: 149 runs, epochs [1, 2, 3]
+[optimizer] launched 0065_delay_d100_w8: local local, ax, context raised to fit the prompt, context 15116, kill at 3.8 h / 32440 output tokens
+[optimizer] GUARD KILL (request_timeout) 0048_ifft16_pipe: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0048_ifft16_pipe: accuracy 2.8 bits, resources 0.07%, cost 26 s (request_timeout)
+[optimizer] model rebuilt: 150 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0051_cordic_translate_20_round: turn 5: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0051_cordic_translate_20_round: accuracy 0.0 bits, resources nan%, cost 63 s (request_timeout)
+[optimizer] launched 0066_remap_bitrev16: local local, ax, context 31330, kill at 5.5 h / 76224 output tokens
+[optimizer] model rebuilt: 151 runs, epochs [1, 2, 3]
+[optimizer] launched 0067_dds_lut_p8_o8_sine: local local, ax, context 24888, kill at 15.6 h / 31060 output tokens
+[optimizer] GUARD KILL (request_timeout) 0053_f32_mul_dsp: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0053_f32_mul_dsp: accuracy 1.4 bits, resources 0.11%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 152 runs, epochs [1, 2, 3]
+[optimizer] launched 0068_f32_sub: local local, ax, context raised to fit the prompt, context 13290, kill at 7.0 h / 79150 output tokens
+[optimizer] GUARD KILL (request_timeout) 0054_fir_2ch_lp21: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0054_fir_2ch_lp21: accuracy 1.6 bits, resources 0.07%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 153 runs, epochs [1, 2, 3]
+[optimizer] launched 0069_fir_interp2_32: local local, ax, context 25767, kill at 8.1 h / 205580 output tokens
+[optimizer] finished 0038_f32_eq: accuracy 0.0 bits, resources 0.23%, cost 544 s (time_limit)
+[optimizer] model rebuilt: 154 runs, epochs [1, 2, 3]
+[optimizer] launched 0070_cmpy_16x16_full: local local, ax, context 14128, kill at 4.1 h / 94620 output tokens
+[optimizer] GUARD KILL (request_timeout) 0047_addsub_add_u32_dsp: turn 3: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0047_addsub_add_u32_dsp: accuracy 0.0 bits, resources nan%, cost 84 s (request_timeout)
+[optimizer] model rebuilt: 155 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0031_cmpy_16x16_full: turn 11: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0031_cmpy_16x16_full: accuracy 36.0 bits, resources 5.22%, cost 227 s (request_timeout)
+[optimizer] launched 0071_dsp_a_times_b_plus_c: local local, ax, context 16624, kill at 3.8 h / 39710 output tokens
+[optimizer] model rebuilt: 156 runs, epochs [1, 2, 3]
+[optimizer] launched 0072_multadd_s18x18_plus_s40: local local, ax, context 15238, kill at 5.5 h / 76224 output tokens
+[optimizer] GUARD KILL (request_timeout) 0058_fir_halfband_dec2_23: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0058_fir_halfband_dec2_23: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 157 runs, epochs [1, 2, 3]
+[optimizer] launched 0073_delay_d16_w16: local local, ax, context raised to fit the prompt, context 8899, kill at 3.6 h / 78280 output tokens
+[optimizer] GUARD KILL (request_timeout) 0059_cordic_sincos_16_serial: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0059_cordic_sincos_16_serial: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 158 runs, epochs [1, 2, 3]
+[optimizer] launched 0074_cordic_sqrt_int32: local local, ax, context 17051, kill at 5.1 h / 89950 output tokens
+[optimizer] GUARD KILL (request_timeout) 0049_div_lut_u8_u8_rem: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0049_div_lut_u8_u8_rem: accuracy 0.0 bits, resources nan%, cost 83 s (request_timeout)
+[optimizer] model rebuilt: 159 runs, epochs [1, 2, 3]
+[optimizer] launched 0075_fft512_r2burst_bfp: local local, ax, context 18396, kill at 11.5 h / 126811 output tokens
+[optimizer] GUARD KILL (request_timeout) 0060_fft2048_pipe_scaled_conv: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0060_fft2048_pipe_scaled_conv: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 160 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0061_f32_fma: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0061_f32_fma: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] launched 0076_f32_to_f16: local local, ax, context raised to fit the prompt, context 11443, kill at 5.2 h / 127950 output tokens
+[optimizer] model rebuilt: 161 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0062_f32_mul_lut: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0062_f32_mul_lut: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] launched 0077_cordic_translate_16_comp: local local, ax, context raised to fit the prompt, context 12454, kill at 7.2 h / 274610 output tokens
+[optimizer] model rebuilt: 162 runs, epochs [1, 2, 3]
+[optimizer] launched 0078_ddc_fft256: local local, ax, context raised to fit the prompt, context 20498, kill at 51.5 h / 306330 output tokens
+[optimizer] GUARD KILL (request_timeout) 0064_cordic_atan_16: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0064_cordic_atan_16: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 163 runs, epochs [1, 2, 3]
+[optimizer] launched 0079_ofdm_tx64: local local, ax, context raised to fit the prompt, context 23318, kill at 51.5 h / 306330 output tokens
+[optimizer] finished 0032_cmpy_16x16_trunc16: accuracy 0.0 bits, resources nan%, cost 208 s (time_limit)
+[optimizer] model rebuilt: 164 runs, epochs [1, 2, 3]
+[optimizer] launched 0080_fft_rt_r4burst_bfp: local local, ax, context raised to fit the prompt, context 12770, kill at 51.5 h / 306330 output tokens
+[optimizer] finished 0016_fir_2ch_lp21_qwen: accuracy 0.0 bits, resources nan%, cost 796 s (None)
+[optimizer] model rebuilt: 165 runs, epochs [1, 2, 3]
+[optimizer] launched 0081_conv_k5_r12: local local, ax, context 15168, kill at 3.2 h / 63720 output tokens
+[optimizer] GUARD KILL (request_timeout) 0068_f32_sub: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0068_f32_sub: accuracy 0.0 bits, resources nan%, cost 49 s (request_timeout)
+[optimizer] model rebuilt: 166 runs, epochs [1, 2, 3]
+[optimizer] launched 0082_f64_mul: local local, ax, context raised to fit the prompt, context 9731, kill at 11.5 h / 126811 output tokens
+[optimizer] finished 0034_cordic_atan_12_round: accuracy 0.0 bits, resources nan%, cost 428 s (time_limit)
+[optimizer] model rebuilt: 167 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0069_fir_interp2_32: turn 4: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0069_fir_interp2_32: accuracy 0.0 bits, resources nan%, cost 43 s (request_timeout)
+[optimizer] launched 0083_f64_add: local local, ax, context raised to fit the prompt, context 17147, kill at 11.5 h / 126811 output tokens
+[optimizer] model rebuilt: 168 runs, epochs [1, 2, 3]
+[optimizer] finished 0002_cordic_atan_12_round: accuracy 0.0 bits, resources nan%, cost 798 s (time_limit)
+[optimizer] launched 0084_fft16_pipe: local local, ax, context raised to fit the prompt, context 18613, kill at 6.8 h / 219910 output tokens
+[optimizer] model rebuilt: 169 runs, epochs [1, 2, 3]
+[optimizer] launched 0085_mult_s32xs32_high: local local, ax, context 18134, kill at 5.5 h / 76224 output tokens
+[optimizer] finished 0007_mult_u16xu16: accuracy 1.7 bits, resources nan%, cost 769 s (time_limit)
+[optimizer] model rebuilt: 170 runs, epochs [1, 2, 3]
+[optimizer] launched 0086_dds_lut_p12_o16: local local, ax, context 31406, kill at 3.6 h / 31080 output tokens
+[optimizer] finished 0066_remap_bitrev16: accuracy 19.0 bits, resources nan%, cost 308 s (completed)
+[optimizer] model rebuilt: 171 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0063_conv_k9_r13: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0063_conv_k9_r13: accuracy 0.0 bits, resources nan%, cost 90 s (request_timeout)
+[optimizer] launched 0087_f32_mul_dsp: local local, ax, context 16959, kill at 7.5 h / 74250 output tokens
+[optimizer] model rebuilt: 172 runs, epochs [1, 2, 3]
+[optimizer] launched 0088_cic_dec8_n3: local local, ax, context 14753, kill at 4.1 h / 65000 output tokens
+[optimizer] GUARD KILL (request_timeout) 0075_fft512_r2burst_bfp: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0075_fft512_r2burst_bfp: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 173 runs, epochs [1, 2, 3]
+[optimizer] launched 0089_remap_bitrev16: local local, ax, context raised to fit the prompt, context 9115, kill at 5.5 h / 76224 output tokens
+[optimizer] GUARD KILL (request_timeout) 0077_cordic_translate_16_comp: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0077_cordic_translate_16_comp: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] model rebuilt: 174 runs, epochs [1, 2, 3]
+[optimizer] launched 0090_cmpy_18x18_perf: local local, ax, context raised to fit the prompt, context 11046, kill at 5.6 h / 50900 output tokens
+[optimizer] finished 0021_fir_lp21_round16_even: accuracy 1.7 bits, resources nan%, cost 962 s (time_limit)
+[optimizer] model rebuilt: 175 runs, epochs [1, 2, 3]
+[optimizer] launched 0091_fft_rt_pipe_bfp: local local, ax, context raised to fit the prompt, context 30464, kill at 51.5 h / 306330 output tokens
+[optimizer] finished 0029_f16_sub: accuracy 1.4 bits, resources nan%, cost 1151 s (time_limit)
+[optimizer] model rebuilt: 176 runs, epochs [1, 2, 3]
+[optimizer] finished 0056_cordic_atan_16_qwen: accuracy 0.0 bits, resources nan%, cost 1334 s (None)
+[optimizer] launched 0092_f32_fma: local local, ax, context 17978, kill at 6.9 h / 40360 output tokens
+[optimizer] model rebuilt: 177 runs, epochs [1, 2, 3]
+[optimizer] launched 0093_f32_from_s32: local local, ax, context raised to fit the prompt, context 15393, kill at 6.1 h / 45850 output tokens
+[optimizer] finished 0046_cordic_sqrt_frac16: accuracy 0.0 bits, resources nan%, cost 435 s (time_limit)
+[optimizer] model rebuilt: 178 runs, epochs [1, 2, 3]
+[optimizer] finished 0000_f16_mul: accuracy 1.4 bits, resources nan%, cost 1516 s (time_limit)
+[optimizer] launched 0094_fir_rand32_c12: local local, ax, context raised to fit the prompt, context 13355, kill at 5.5 h / 126280 output tokens
+[optimizer] model rebuilt: 179 runs, epochs [1, 2, 3]
+[optimizer] launched 0095_mult_u12xu12_lut: local local, ax, context 17402, kill at 5.5 h / 76224 output tokens
+[optimizer] finished 0041_mult_u12xu12_lut: accuracy 27.0 bits, resources nan%, cost 477 s (time_limit)
+[optimizer] launched 0096_f32_to_f16_qwen: baseline qwen, baseline, context 32768, kill at 5.2 h / 127950 output tokens
+[optimizer] finished 0052_cordic_sqrt_int32: accuracy 0.0 bits, resources nan%, cost 907 s (time_limit)
+[optimizer] model rebuilt: 180 runs, epochs [1, 2, 3]
+[optimizer] launched 0097_f32_fma: local local, ax, context raised to fit the prompt, context 14242, kill at 6.9 h / 40360 output tokens
+[optimizer] finished 0065_delay_d100_w8: accuracy 0.0 bits, resources nan%, cost 365 s (time_limit)
+[optimizer] model rebuilt: 181 runs, epochs [1, 2, 3]
+[optimizer] launched 0098_cordic_atan_12_round: local local, ax, context 15955, kill at 5.3 h / 79920 output tokens
+[optimizer] GUARD KILL (request_timeout) 0074_cordic_sqrt_int32: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0074_cordic_sqrt_int32: accuracy 0.0 bits, resources nan%, cost 111 s (request_timeout)
+[optimizer] model rebuilt: 182 runs, epochs [1, 2, 3]
+[optimizer] launched 0099_dsp_c_minus_a_times_b: local local, ax, context raised to fit the prompt, context 12124, kill at 4.2 h / 35870 output tokens
+[optimizer] finished 0050_mult_s32xs32_high: accuracy 0.0 bits, resources nan%, cost 1103 s (time_limit)
+[optimizer] model rebuilt: 183 runs, epochs [1, 2, 3]
+[optimizer] launched 0100_f32_sqrt: local local, ax, context 16479, kill at 8.7 h / 185070 output tokens
+[optimizer] finished 0044_fir_lp21_full: accuracy 0.0 bits, resources nan%, cost 189 s (time_limit)
+[optimizer] model rebuilt: 184 runs, epochs [1, 2, 3]
+[optimizer] launched 0101_f32_div: local local, ax, context 27872, kill at 5.6 h / 441570 output tokens
+[optimizer] finished 0057_mult_u16xu16: accuracy 35.0 bits, resources 1.27%, cost 545 s (completed)
+[optimizer] model rebuilt: 185 runs, epochs [1, 2, 3]
+[optimizer] launched 0102_fir_rand32_c12: local local, ax, context raised to fit the prompt, context 14066, kill at 5.5 h / 126280 output tokens
+[optimizer] GUARD KILL (request_timeout) 0088_cic_dec8_n3: turn 4: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0088_cic_dec8_n3: accuracy 0.0 bits, resources nan%, cost 42 s (request_timeout)
+[optimizer] model rebuilt: 186 runs, epochs [1, 2, 3]
+[optimizer] launched 0103_mult_s16xu8: local local, ax, context 29254, kill at 5.5 h / 76224 output tokens
+[optimizer] finished 0071_dsp_a_times_b_plus_c: accuracy 0.0 bits, resources nan%, cost 101 s (time_limit)
+[optimizer] model rebuilt: 187 runs, epochs [1, 2, 3]
+[optimizer] launched 0104_ecc_hsiao_enc32: local local, ax, context raised to fit the prompt, context 15888, kill at 3.6 h / 91160 output tokens
+[optimizer] finished 0070_cmpy_16x16_full: accuracy 0.0 bits, resources nan%, cost 174 s (time_limit)
+[optimizer] model rebuilt: 188 runs, epochs [1, 2, 3]
+[optimizer] launched 0105_addsub_add_u32_dsp: local local, ax, context raised to fit the prompt, context 17019, kill at 2.9 h / 42760 output tokens
+[optimizer] finished 0073_delay_d16_w16: accuracy 0.0 bits, resources nan%, cost 577 s (time_limit)
+[optimizer] model rebuilt: 189 runs, epochs [1, 2, 3]
+[optimizer] GUARD KILL (request_timeout) 0093_f32_from_s32: turn 1: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0093_f32_from_s32: accuracy 0.0 bits, resources nan%, cost 0 s (request_timeout)
+[optimizer] launched 0106_fastconv256: local local, ax, context raised to fit the prompt, context 18518, kill at 51.5 h / 306330 output tokens
+[optimizer] model rebuilt: 190 runs, epochs [1, 2, 3]
+[optimizer] launched 0107_f32_from_q16_16: local local, ax, context 17053, kill at 5.0 h / 117130 output tokens
+[optimizer] finished 0081_conv_k5_r12: accuracy 4.0 bits, resources nan%, cost 183 s (time_limit)
+[optimizer] model rebuilt: 191 runs, epochs [1, 2, 3]
+[optimizer] launched 0108_f32_mul_lut: local local, ax, context 23815, kill at 8.1 h / 131660 output tokens
+[optimizer] GUARD KILL (request_timeout) 0097_f32_fma: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0097_f32_fma: accuracy 0.0 bits, resources nan%, cost 52 s (request_timeout)
+[optimizer] model rebuilt: 192 runs, epochs [1, 2, 3]
+[optimizer] launched 0109_remap_bitrev16: local local, ax, context raised to fit the prompt, context 13526, kill at 5.5 h / 76224 output tokens
+[optimizer] finished 0027_f32_sqrt: accuracy 0.0 bits, resources nan%, cost 1862 s (time_limit)
+[optimizer] model rebuilt: 193 runs, epochs [1, 2, 3]
+[optimizer] launched 0110_mult_s32xs32_high: local local, ax, context raised to fit the prompt, context 12710, kill at 5.5 h / 76224 output tokens
+[optimizer] GUARD KILL (request_timeout) 0067_dds_lut_p8_o8_sine: turn 25: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0067_dds_lut_p8_o8_sine: accuracy 0.6 bits, resources nan%, cost 763 s (request_timeout)
+[optimizer] model rebuilt: 194 runs, epochs [1, 2, 3]
+[optimizer] launched 0111_f32_mul_lut: local local, ax, context 32768, kill at 8.1 h / 131660 output tokens
+[optimizer] GUARD KILL (request_timeout) 0100_f32_sqrt: turn 2: one request got no answer in 90 min (no answer in 5400 s); settings None
+[optimizer] finished 0100_f32_sqrt: accuracy 0.0 bits, resources nan%, cost 42 s (request_timeout)
+[optimizer] model rebuilt: 195 runs, epochs [1, 2, 3]
+[optimizer] launched 0112_mult_s18xs25: local local, ax, context raised to fit the prompt, context 11240, kill at 5.5 h / 76224 output tokens
+[optimizer] shutting down: stopping 39 runs
+[optimizer] stopped
