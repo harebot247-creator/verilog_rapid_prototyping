@@ -1,0 +1,6 @@
+f64_add: ok (46s)
+f64_sub: ok (46s)
+f64_mul: ok (44s)
+f64_div: ok (55s)
+f64_sqrt: ok (62s)
+f64_fma: ok (59s)

@@ -1,0 +1,15 @@
+{
+ "name": "fft_polar1024",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 641.0,
+ "when": "2026-11-09 03:30:48",
+ "evaluation time": "640.2s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "3716 17600 21.1%",
+ "DSP": "12 80 15.0%",
+ "RAM": "3 60 5.0%",
+ "FF": "6084 35200 17.3%",
+ "Fmax": "139.8 MHz"
+}

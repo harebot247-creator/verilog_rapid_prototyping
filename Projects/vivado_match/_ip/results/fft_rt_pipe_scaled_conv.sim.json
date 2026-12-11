@@ -1,0 +1,31 @@
+{
+ "name": "fft_rt_pipe_scaled_conv",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 168.5,
+ "when": "2026-11-09 01:08:20",
+ "evaluation time": "168.4s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "12288 input samples measured (13456 sent), 22784 output values; IN_LANES=2, OUT_LANES=2",
+ "formats (bits, frac, signed)": "input (16, 0, True), output (16, 0, True)",
+ "throughput": "3.1 cycles/sample",
+ "latency": "8365 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 22784 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fft_rt_pipe_scaled_conv/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fft_rt_pipe_scaled_conv/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fft_rt_pipe_scaled_conv/IO/outputs.npz (seed 7846323021071422917)",
+ "measurements": {
+  "all": {
+   "samples": 22784,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 4096.0,
+   "exact": true
+  }
+ },
+ "seed": 7846323021071422917
+}

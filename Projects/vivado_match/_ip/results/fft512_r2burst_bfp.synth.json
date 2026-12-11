@@ -1,0 +1,15 @@
+{
+ "name": "fft512_r2burst_bfp",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 467.8,
+ "when": "2026-11-09 02:12:27",
+ "evaluation time": "467.5s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 3}",
+ "LUT": "633 17600 3.6%",
+ "DSP": "3 80 3.8%",
+ "RAM": "1.5 60",
+ "FF": "1209 35200 3.4%",
+ "Fmax": "180.3 MHz"
+}

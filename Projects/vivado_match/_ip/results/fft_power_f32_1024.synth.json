@@ -1,0 +1,15 @@
+{
+ "name": "fft_power_f32_1024",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 195.8,
+ "when": "2026-11-09 03:34:26",
+ "evaluation time": "195.0s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 1}",
+ "LUT": "3255 17600 18.5%",
+ "DSP": "18 80 22.5%",
+ "RAM": "3 60 5.0%",
+ "FF": "6206 35200 17.6%",
+ "Fmax": "144.0 MHz"
+}

@@ -1,0 +1,15 @@
+{
+ "name": "ofdm_tx64",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 192.8,
+ "when": "2026-11-09 03:34:01",
+ "evaluation time": "192.1s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "2150 17600 12.2%",
+ "DSP": "33 80 41.2%",
+ "RAM": "1 60 1.7%",
+ "FF": "4961 35200 14.1%",
+ "Fmax": "128.2 MHz"
+}

@@ -1,0 +1,56 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 0
+  signed: true
+output:
+  bits: 16
+  frac: 0
+  signed: true
+phase_bits: 12
+pinc: 3805
+osc_offset: 1
+cic_rate: 8
+cic_stages: 3
+fir_coefficients:
+- 120
+- 73
+- -168
+- -255
+- 241
+- 699
+- -131
+- -1455
+- -495
+- 2439
+- 2146
+- -3439
+- -6085
+- 4190
+- 23051
+- 32767
+- 23051
+- 4190
+- -6085
+- -3439
+- 2146
+- 2439
+- -495
+- -1455
+- -131
+- 699
+- 241
+- -255
+- -168
+- 73
+- 120
+fir_drop: 28
+schedule:
+- 3
+- 2
+- 2
+- 2
+N: 256
+sim_samples: 17408
+target:
+  frequency: 100000000

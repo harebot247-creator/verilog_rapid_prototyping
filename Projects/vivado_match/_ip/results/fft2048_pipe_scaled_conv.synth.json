@@ -1,0 +1,15 @@
+{
+ "name": "fft2048_pipe_scaled_conv",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 483.0,
+ "when": "2026-11-09 02:20:30",
+ "evaluation time": "482.4s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "2911 17600 16.5%",
+ "DSP": "15 80 18.8%",
+ "RAM": "5.5 60",
+ "FF": "5483 35200 15.6%",
+ "Fmax": "177.0 MHz"
+}

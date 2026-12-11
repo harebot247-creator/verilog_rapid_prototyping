@@ -1,0 +1,4 @@
+fft_rt_r2burst_bfp_conv: ok (72s)
+fft_rt_r2lite_unscaled: ok (68s)
+fft_rt_r2burst_bfp_conv: 0/14544 mismatches, precision inf, throughput 7.153 cycles/sample, latency 13542 cycles
+fft_rt_r2lite_unscaled: 0/7712 mismatches, precision inf, throughput 10.63 cycles/sample, latency 11424 cycles

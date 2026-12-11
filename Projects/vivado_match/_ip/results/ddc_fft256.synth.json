@@ -1,0 +1,15 @@
+{
+ "name": "ddc_fft256",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 664.4,
+ "when": "2026-11-09 03:31:54",
+ "evaluation time": "663.6s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 1, 'OUT_LANES': 2}",
+ "LUT": "3045 17600 17.3%",
+ "DSP": "58 80 72.5%",
+ "RAM": "1.5 60",
+ "FF": "6746 35200 19.2%",
+ "Fmax": "118.1 MHz"
+}

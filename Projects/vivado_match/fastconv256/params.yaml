@@ -1,0 +1,24 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 0
+  signed: true
+output:
+  bits: 16
+  frac: 0
+  signed: true
+N: 256
+forward_schedule:
+- 3
+- 2
+- 2
+- 2
+inverse_schedule:
+- 2
+- 2
+- 2
+- 2
+product_shift: 17
+target:
+  frequency: 100000000
+sim_samples: 4096

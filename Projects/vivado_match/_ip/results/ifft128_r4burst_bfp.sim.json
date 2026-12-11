@@ -1,0 +1,31 @@
+{
+ "name": "ifft128_r4burst_bfp",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 27.1,
+ "when": "2026-11-09 01:05:55",
+ "evaluation time": "27.0s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 12288 output values; IN_LANES=2, OUT_LANES=3",
+ "formats (bits, frac, signed)": "input (16, 0, True), output (16, 0, True)",
+ "throughput": "3.587 cycles/sample",
+ "latency": "355 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 12288 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ifft128_r4burst_bfp/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ifft128_r4burst_bfp/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ifft128_r4burst_bfp/IO/outputs.npz (seed 4716848420497465424)",
+ "measurements": {
+  "all": {
+   "samples": 12288,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 9801.0,
+   "exact": true
+  }
+ },
+ "seed": 4716848420497465424
+}

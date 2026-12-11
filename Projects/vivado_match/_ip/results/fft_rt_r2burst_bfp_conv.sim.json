@@ -1,0 +1,31 @@
+{
+ "name": "fft_rt_r2burst_bfp_conv",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 43.9,
+ "when": "2026-11-09 01:15:00",
+ "evaluation time": "43.7s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "6144 input samples measured (6913 sent), 14544 output values; IN_LANES=2, OUT_LANES=3",
+ "formats (bits, frac, signed)": "input (16, 0, True), output (16, 0, True)",
+ "throughput": "7.153 cycles/sample",
+ "latency": "13542 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 14544 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fft_rt_r2burst_bfp_conv/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fft_rt_r2burst_bfp_conv/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fft_rt_r2burst_bfp_conv/IO/outputs.npz (seed 7485962169338506011)",
+ "measurements": {
+  "all": {
+   "samples": 14544,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 18752.0,
+   "exact": true
+  }
+ },
+ "seed": 7485962169338506011
+}

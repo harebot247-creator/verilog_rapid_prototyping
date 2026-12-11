@@ -1,0 +1,31 @@
+{
+ "name": "ofdm_rx64",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 133.3,
+ "when": "2026-11-09 03:33:02",
+ "evaluation time": "133.1s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "7680 input samples measured (7680 sent), 1536 output values; IN_LANES=2, OUT_LANES=2",
+ "formats (bits, frac, signed)": "input (16, 0, True), output (16, 0, True)",
+ "throughput": "1.001 cycles/sample",
+ "latency": "737 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 1536 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ofdm_rx64/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ofdm_rx64/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ofdm_rx64/IO/outputs.npz (seed 8470793351391854071)",
+ "measurements": {
+  "all": {
+   "samples": 1536,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 25732.0,
+   "exact": true
+  }
+ },
+ "seed": 8470793351391854071
+}

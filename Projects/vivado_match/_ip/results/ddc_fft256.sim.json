@@ -1,0 +1,31 @@
+{
+ "name": "ddc_fft256",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 455.1,
+ "when": "2026-11-09 02:19:00",
+ "evaluation time": "454.9s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "17408 input samples measured (20480 sent), 2048 output values; IN_LANES=1, OUT_LANES=2",
+ "formats (bits, frac, signed)": "input (16, 0, True), output (16, 0, True)",
+ "throughput": "1 cycles/sample",
+ "latency": "9359 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 2048 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ddc_fft256/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ddc_fft256/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/ddc_fft256/IO/outputs.npz (seed 7612055880820477848)",
+ "measurements": {
+  "all": {
+   "samples": 2048,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 299.0,
+   "exact": true
+  }
+ },
+ "seed": 7612055880820477848
+}

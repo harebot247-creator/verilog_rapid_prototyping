@@ -1,0 +1,15 @@
+{
+ "name": "f64_sqrt",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 488.5,
+ "when": "2026-11-09 03:18:50",
+ "evaluation time": "488.0s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "1774 17600 10.1%",
+ "DSP": "0 80 0.0%",
+ "RAM": "0 60 0.0%",
+ "FF": "3424 35200 9.7%",
+ "Fmax": "174.3 MHz"
+}

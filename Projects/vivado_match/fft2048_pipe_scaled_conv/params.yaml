@@ -1,0 +1,29 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 0
+  signed: true
+output:
+  bits: 16
+  frac: 0
+  signed: true
+N: 2048
+architecture: pipelined
+scaling: scaled
+rounding: convergent
+runtime: false
+inverse: false
+schedule:
+- 3
+- 2
+- 2
+- 2
+- 2
+- 1
+min_N: 2048
+in_bits: 16
+twiddle_bits: 16
+out_bits: 16
+sim_samples: 6144
+target:
+  frequency: 100000000

@@ -1,0 +1,31 @@
+{
+ "name": "fastconv256",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 92.7,
+ "when": "2026-11-09 01:30:05",
+ "evaluation time": "92.6s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 8192 output values; IN_LANES=4, OUT_LANES=2",
+ "formats (bits, frac, signed)": "input (16, 0, True), output (16, 0, True)",
+ "throughput": "1 cycles/sample",
+ "latency": "1239 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 8192 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fastconv256/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fastconv256/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/fastconv256/IO/outputs.npz (seed 7890453488982168627)",
+ "measurements": {
+  "all": {
+   "samples": 8192,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 3.0,
+   "exact": true
+  }
+ },
+ "seed": 7890453488982168627
+}

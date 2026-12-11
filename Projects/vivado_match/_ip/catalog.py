@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from wrap import Axis, Ce
+from wrap import Axis, Ce, Fft
 
 HERE = Path(__file__).resolve().parent
 
@@ -28,6 +28,8 @@ class Entry:
     wrap: object
     params: dict
     files: tuple = ()
+    tier: str = "small"     # small (< ~100 lines of RTL), hundreds, thousands
+    subs: tuple = ()        # several IP cores in one design: (sub, vlnv, config[, files]) each
 
 
 def fmt(bits, frac=0, signed=True):
@@ -617,3 +619,478 @@ rom("rom_dist_sine256x16", "dist", 256, 16,
 rom("rom_dist_rand64x8", "dist", 64, 8, [int(v) for v in np.random.default_rng(7).integers(-128, 128, 64)])
 rom("rom_bram_log1024x18", "bram", 1024, 18,
     [int(round(math.log2(1 + i / 1024) * (1 << 17))) - (1 << 17) // 2 for i in range(1024)])
+
+
+# =================================================================== larger designs
+# Everything below is sized for hand-written RTL in the hundreds ("hundreds")
+# or low thousands ("thousands") of lines; see README.
+
+# ------------------------------------------------------------------- xfft, all architectures
+FFT_ARCH = {"pipelined": "pipelined_streaming_io", "radix4_burst": "radix_4_burst_io",
+            "radix2_burst": "radix_2_burst_io", "radix2_lite": "radix_2_lite_burst_io"}
+
+
+def fftx(name, n, arch, scaling, rounding="truncation", *, runtime=False, inverse=False, schedule=None,
+         min_n=None, tier="hundreds"):
+    stages = int(math.log2(n))
+    dout = 16 + stages + 1 if scaling == "unscaled" else 16
+    config = {"transform_length": n, "implementation_options": FFT_ARCH[arch], "input_width": 16,
+              "phase_factor_width": 16,
+              "scaling_options": {"unscaled": "unscaled", "scaled": "scaled", "bfp": "block_floating_point"}[scaling],
+              "rounding_modes": {"truncation": "truncation", "convergent": "convergent_rounding"}[rounding],
+              "output_ordering": "natural_order", "run_time_configurable_transform_length": runtime,
+              "aresetn": True, "throttle_scheme": "nonrealtime", "target_clock_frequency": 100}
+    sched_bits = 0
+    if scaling == "scaled" and not runtime:
+        sched_bits = sum(v << (2 * i) for i, v in enumerate(schedule))
+    add(name, "fftx", "xilinx.com:ip:xfft:9.1", config,
+        Fft(runtime=runtime, forward=not inverse, schedule=sched_bits, bfp=scaling == "bfp", out_bits=dout,
+            n=n),
+        {"input": fmt(16, 0), "output": fmt(dout, 0), "N": n, "architecture": arch, "scaling": scaling,
+         "rounding": rounding, "runtime": runtime, "inverse": inverse, "schedule": schedule,
+         "min_N": min_n or n, "in_bits": 16, "twiddle_bits": 16, "out_bits": dout,
+         "sim_samples": max(4096, 3 * n)}, tier=tier)
+
+
+fftx("fft1024_r4burst_scaled_conv", 1024, "radix4_burst", "scaled", "convergent", schedule=[3, 2, 2, 2, 2])
+fftx("fft512_r2burst_bfp", 512, "radix2_burst", "bfp")
+fftx("fft256_r2lite", 256, "radix2_lite", "unscaled")
+fftx("fft2048_pipe_scaled_conv", 2048, "pipelined", "scaled", "convergent", schedule=[3, 2, 2, 2, 2, 1])
+fftx("fft4096_pipe_bfp_conv", 4096, "pipelined", "bfp", "convergent")
+fftx("ifft128_r4burst_bfp", 128, "radix4_burst", "bfp", inverse=True)
+fftx("fft_rt_pipe_scaled_conv", 4096, "pipelined", "scaled", "convergent", runtime=True, min_n=16,
+     tier="thousands")
+fftx("fft_rt_r4burst_bfp", 4096, "radix4_burst", "bfp", runtime=True, min_n=64, tier="thousands")
+fftx("fft_rt_pipe_bfp", 4096, "pipelined", "bfp", runtime=True, min_n=16, tier="thousands")
+fftx("fft_rt_r2burst_bfp_conv", 2048, "radix2_burst", "bfp", "convergent", runtime=True, min_n=16,
+     tier="thousands")
+fftx("fft_rt_r2lite_unscaled", 1024, "radix2_lite", "unscaled", runtime=True, min_n=8, tier="thousands")
+
+
+# ------------------------------------------------------------------- floating_point, binary64
+F64 = {"A_Precision_Type": "Double", "Result_Precision_Type": "Double"}
+
+
+def f64(name, op, operands=2, extra=None):
+    config = {"Operation_Type": op, **F64, "Flow_Control": "Blocking", "Has_RESULT_TREADY": True,
+              "Has_ARESETn": True, "Maximum_Latency": True, **(extra or {})}
+    channels = ["s_axis_a", "s_axis_b", "s_axis_c"][:operands]
+    inputs = [(c, 32 * half, 32, 2 * i + half) for i, c in enumerate(channels) for half in (0, 1)]
+    add(name, "float64", "xilinx.com:ip:floating_point:7.1", config,
+        Axis(inputs, [(0, 0, 32), (1, 32, 32)], out="m_axis_result"),
+        {"input": fmt(32, 0, False), "output": fmt(32, 0, False), "operation": name.split("_", 1)[1]},
+        tier="hundreds")
+
+
+f64("f64_add", "Add_Subtract", extra={"Add_Sub_Value": "Add"})
+f64("f64_sub", "Add_Subtract", extra={"Add_Sub_Value": "Subtract"})
+f64("f64_mul", "Multiply", extra={"C_Mult_Usage": "Full_Usage"})
+f64("f64_div", "Divide")
+f64("f64_sqrt", "Square_root", operands=1)
+f64("f64_fma", "FMA", operands=3, extra={"Add_Sub_Value": "Add", "C_Mult_Usage": "Full_Usage"})
+
+
+# =================================================================== multi-core designs
+# Several IP cores connected by AXI-Stream in the wrapper (chains.py); the
+# Python model is the composition of the cores' exact behaviour.
+from chains import Chain, config_once, counter, fork, inst, xfft_tail  # noqa: E402
+
+XFFT = "xilinx.com:ip:xfft:9.1"
+CMPY = "xilinx.com:ip:cmpy:6.0"
+
+
+def xfft_config(n, scaling="scaled", rounding="truncation", arch="pipelined", **extra):
+    return {"transform_length": n, "implementation_options": FFT_ARCH[arch], "input_width": 16,
+            "phase_factor_width": 16, "scaling_options": scaling, "rounding_modes": rounding,
+            "output_ordering": "natural_order", "aresetn": True, "throttle_scheme": "nonrealtime",
+            "target_clock_frequency": 100, **extra}
+
+
+def cmpy_config(a=16, b=16, out=16):
+    return {"APortWidth": a, "BPortWidth": b, "OutputWidth": out, "OptimizeGoal": "Resources",
+            "MultType": "Use_Mults", "FlowControl": "Blocking", "ARESETN": True, "RoundMode": "Truncate"}
+
+
+def sched_word(forward, sched):
+    return int(forward) | (sum(v << (2 * i) for i, v in enumerate(sched)) << 1)
+
+
+def fastconv_body(n, fsched, isched):
+    def body(ip, ports, entry):
+        F, M = ports["fft"], ports["cmpy"]
+        w = F["s_axis_config_tdata"][1]
+        t = ""
+        cfg = {}
+        for tag, word in (("fx", sched_word(True, fsched)), ("fh", sched_word(True, fsched)),
+                          ("fi", sched_word(False, isched))):
+            text, conn = config_once(tag, word, w)
+            t += text
+            cfg[tag] = conn
+        t += "  wire cfg_all = fx_cfg_done && fh_cfg_done && fi_cfg_done;\n"
+        t += fork("in", 2, "s_axis_tvalid && cfg_all")
+        t += "  assign s_axis_tready = cfg_all && in_take;\n"
+        t += counter("fx", n, "in_hs[0]") + counter("fh", n, "in_hs[1]")
+        t += ("  wire [31:0] fx_dout, fh_dout, mul_dout, fi_dout;\n"
+              "  wire fx_valid, fx_ready, fh_valid, fh_ready, mul_valid, mul_ready;\n")
+        t += counter("fi", n, "mul_valid && mul_ready")
+        mod = f"{ip}_fft"
+        t += inst(mod, F, xfft_tail({"aclk": "aclk", "aresetn": "aresetn", **cfg["fx"],
+            "s_axis_data_tdata": "s_axis_tdata[31:0]", "s_axis_data_tvalid": "in_valid[0]",
+            "s_axis_data_tready": "in_ready[0]", "s_axis_data_tlast": "fx_last",
+            "m_axis_data_tdata": "fx_dout", "m_axis_data_tvalid": "fx_valid", "m_axis_data_tready": "fx_ready"}, F), "u_fx")
+        t += inst(mod, F, xfft_tail({"aclk": "aclk", "aresetn": "aresetn", **cfg["fh"],
+            "s_axis_data_tdata": "s_axis_tdata[63:32]", "s_axis_data_tvalid": "in_valid[1]",
+            "s_axis_data_tready": "in_ready[1]", "s_axis_data_tlast": "fh_last",
+            "m_axis_data_tdata": "fh_dout", "m_axis_data_tvalid": "fh_valid", "m_axis_data_tready": "fh_ready"}, F), "u_fh")
+        t += inst(f"{ip}_cmpy", M, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_a_tdata": "fx_dout", "s_axis_a_tvalid": "fx_valid", "s_axis_a_tready": "fx_ready",
+            "s_axis_b_tdata": "fh_dout", "s_axis_b_tvalid": "fh_valid", "s_axis_b_tready": "fh_ready",
+            "m_axis_dout_tdata": "mul_dout", "m_axis_dout_tvalid": "mul_valid", "m_axis_dout_tready": "mul_ready"}, "u_mul")
+        t += inst(mod, F, xfft_tail({"aclk": "aclk", "aresetn": "aresetn", **cfg["fi"],
+            "s_axis_data_tdata": "mul_dout", "s_axis_data_tvalid": "mul_valid",
+            "s_axis_data_tready": "mul_ready", "s_axis_data_tlast": "fi_last",
+            "m_axis_data_tdata": "fi_dout", "m_axis_data_tvalid": "m_axis_tvalid",
+            "m_axis_data_tready": "m_axis_tready"}, F), "u_fi")
+        t += "  assign m_axis_tdata = fi_dout;\n"
+        return t
+    return body
+
+
+def fastconv(name, n, fsched, isched):
+    subs = (("fft", XFFT, xfft_config(n)), ("cmpy", CMPY, cmpy_config()))
+    add(name, "fastconv", "xilinx.com:chain:fft+cmpy+ifft:1", {},
+        Chain(fastconv_body(n, fsched, isched), in_lanes=4, in_bits=16, out_lanes=2, out_bits=16),
+        {"input": fmt(16, 0), "output": fmt(16, 0), "N": n, "forward_schedule": fsched,
+         "inverse_schedule": isched, "product_shift": 17}, tier="thousands", subs=subs)
+
+
+fastconv("fastconv256", 256, [3, 2, 2, 2], [2, 2, 2, 2])
+
+
+def fft_polar_body(n, sched):
+    def body(ip, ports, entry):
+        F, C = ports["fft"], ports["cordic"]
+        text, cfg = config_once("f", sched_word(True, sched), F["s_axis_config_tdata"][1])
+        t = text + counter("in", n, "s_axis_tvalid && s_axis_tready")
+        t += "  wire [31:0] f_dout, c_dout;\n  wire f_valid, f_ready, f_rdy;\n"
+        t += "  assign s_axis_tready = f_cfg_done && f_rdy;\n"
+        t += inst(f"{ip}_fft", F, xfft_tail({"aclk": "aclk", "aresetn": "aresetn", **cfg,
+            "s_axis_data_tdata": "s_axis_tdata", "s_axis_data_tvalid": "s_axis_tvalid && f_cfg_done",
+            "s_axis_data_tready": "f_rdy", "s_axis_data_tlast": "in_last",
+            "m_axis_data_tdata": "f_dout", "m_axis_data_tvalid": "f_valid", "m_axis_data_tready": "f_ready"}, F), "u_fft")
+        t += inst(f"{ip}_cordic", C, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_cartesian_tdata": "f_dout", "s_axis_cartesian_tvalid": "f_valid",
+            "s_axis_cartesian_tready": "f_ready", "m_axis_dout_tdata": "c_dout",
+            "m_axis_dout_tvalid": "m_axis_tvalid", "m_axis_dout_tready": "m_axis_tready"}, "u_cordic")
+        t += "  assign m_axis_tdata = c_dout;\n"
+        return t
+    return body
+
+
+def fft_polar(name, n, sched):
+    cordic_cfg = {"Functional_Selection": "Translate", "Input_Width": 16, "Output_Width": 16,
+                  "Round_Mode": "Truncate", "Architectural_Configuration": "Parallel", "Phase_Format": "Radians",
+                  "Coarse_Rotation": True, "flow_control": "Blocking", "out_tready": True, "ARESETN": True,
+                  "Compensation_Scaling": "LUT_based"}
+    subs = (("fft", XFFT, xfft_config(n, rounding="convergent_rounding")), ("cordic", "xilinx.com:ip:cordic:6.0", cordic_cfg))
+    add(name, "fft_polar", "xilinx.com:chain:fft+cordic:1", {},
+        Chain(fft_polar_body(n, sched), in_lanes=2, in_bits=16, out_lanes=2, out_bits=16),
+        {"input": fmt(16, 0), "output": fmt(16, 0), "N": n, "schedule": sched}, tier="thousands", subs=subs)
+
+
+fft_polar("fft_polar1024", 1024, [3, 3, 2, 2, 2])
+
+
+def join2(tag, a, b):
+    """Two streams into one beat: {tag}_valid, and the ready of each side."""
+    return (f"  wire {tag}_valid = {a}_valid && {b}_valid;\n"
+            f"  assign {a}_ready = {tag}_ready && {b}_valid;\n"
+            f"  assign {b}_ready = {tag}_ready && {a}_valid;\n")
+
+
+def dds_osc_config(phase_bits, pinc):
+    return {"PartsPresent": "Phase_Generator_and_SIN_COS_LUT", "Phase_Increment": "Fixed",
+            "PINC1": format(pinc, f"0{phase_bits}b"), "Phase_offset": "None",
+            "Parameter_Entry": "Hardware_Parameters", "Phase_Width": phase_bits, "Output_Width": 16,
+            "Output_Selection": "Sine_and_Cosine", "Noise_Shaping": "None", "Amplitude_Mode": "Full_Range",
+            "Has_TREADY": True, "Has_ARESETn": True, "Has_Phase_Out": False, "DATA_Has_TLAST": "Not_Required",
+            "Latency_Configuration": "Auto"}
+
+
+def cic_dec_config(rate, stages, din):
+    dout = din + math.ceil(stages * math.log2(rate))
+    return {"Filter_Type": "Decimation", "Fixed_Or_Initial_Rate": rate, "Number_Of_Stages": stages,
+            "Differential_Delay": 1, "Input_Data_Width": din, "Quantization": "Full_Precision",
+            "Output_Data_Width": dout, "HAS_DOUT_TREADY": True, "HAS_ARESETN": True,
+            "Sample_Rate_Changes": "Fixed", "RateSpecification": "Sample_Period", "SamplePeriod": 1,
+            "Clock_Frequency": 100}, dout
+
+
+def fir2_config(coefs, din, dout, *, ftype="Decimation", dec=2, interp=1, period=1):
+    return {"CoefficientVector": ",".join(map(str, coefs)), "Coefficient_Width": 16, "Coefficient_Sets": 1,
+            "Quantization": "Integer_Coefficients", "Coefficient_Sign": "Signed", "Data_Width": din,
+            "Filter_Type": ftype, "Decimation_Rate": dec, "Interpolation_Rate": interp,
+            "Output_Rounding_Mode": "Convergent_Rounding_to_Even", "Output_Width": dout,
+            "Number_Channels": 1, "Number_Paths": 2, "M_DATA_Has_TREADY": True, "Has_ARESETn": True,
+            "RateSpecification": "Input_Sample_Period", "SamplePeriod": period,
+            "Clock_Frequency": 100, "Sample_Frequency": 100}
+
+
+def ddc_fft_body(n, sched, cic_out):
+    def body(ip, ports, entry):
+        D, M, CI, FI, F = ports["dds"], ports["cmpy"], ports["cic"], ports["fir"], ports["fft"]
+        mw = M["m_axis_dout_tdata"][1] // 2
+        cw = CI["m_axis_data_tdata"][1]
+        text, cfg = config_once("f", sched_word(True, sched), F["s_axis_config_tdata"][1])
+        t = text
+        t += (f"  wire [31:0] osc_dout, fir_dout, f_dout;\n  wire [{2 * mw - 1}:0] mix_dout;\n"
+              f"  wire [{cw - 1}:0] ci_dout, cq_dout;\n"
+              "  wire osc_valid, osc_ready, mix_valid, ci_valid, ci_ready, cq_valid, cq_ready;\n"
+              "  wire fir_valid, fir_ready, f_rdy;\n")
+        t += inst(f"{ip}_dds", D, {"aclk": "aclk", "aresetn": "aresetn", "m_axis_data_tdata": "osc_dout",
+                                   "m_axis_data_tvalid": "osc_valid", "m_axis_data_tready": "osc_ready"}, "u_osc")
+        t += fork("mx", 2, "mix_valid")
+        t += inst(f"{ip}_cmpy", M, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_a_tdata": f"{{{M['s_axis_a_tdata'][1] - 16}'d0, s_axis_tdata[15:0]}}",
+            "s_axis_a_tvalid": "s_axis_tvalid", "s_axis_a_tready": "s_axis_tready",
+            "s_axis_b_tdata": "osc_dout", "s_axis_b_tvalid": "osc_valid", "s_axis_b_tready": "osc_ready",
+            "m_axis_dout_tdata": "mix_dout", "m_axis_dout_tvalid": "mix_valid", "m_axis_dout_tready": "mx_take"}, "u_mix")
+        for tag, lo, idx in (("ci", 0, 0), ("cq", mw, 1)):
+            win = CI["s_axis_data_tdata"][1]
+            t += inst(f"{ip}_cic", CI, {"aclk": "aclk", "aresetn": "aresetn",
+                "s_axis_data_tdata": f"{{{{{win - 18}{{mix_dout[{lo + 17}]}}}}, mix_dout[{lo + 17}:{lo}]}}",
+                "s_axis_data_tvalid": f"mx_valid[{idx}]", "s_axis_data_tready": f"mx_ready[{idx}]",
+                "m_axis_data_tdata": f"{tag}_dout", "m_axis_data_tvalid": f"{tag}_valid",
+                "m_axis_data_tready": f"{tag}_ready"}, f"u_{tag}")
+        t += join2("cj", "ci", "cq")
+        t += "  wire cj_ready;\n"
+        t += counter("in", n, "fir_valid && fir_ready")
+        t += inst(f"{ip}_fir", FI, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_data_tdata": "{cq_dout, ci_dout}", "s_axis_data_tvalid": "cj_valid", "s_axis_data_tready": "cj_ready",
+            "m_axis_data_tdata": "fir_dout", "m_axis_data_tvalid": "fir_valid", "m_axis_data_tready": "fir_ready"}, "u_fir")
+        t += "  assign fir_ready = f_cfg_done && f_rdy;\n"
+        t += inst(f"{ip}_fft", F, xfft_tail({"aclk": "aclk", "aresetn": "aresetn", **cfg,
+            "s_axis_data_tdata": "fir_dout", "s_axis_data_tvalid": "fir_valid && f_cfg_done",
+            "s_axis_data_tready": "f_rdy", "s_axis_data_tlast": "in_last",
+            "m_axis_data_tdata": "f_dout", "m_axis_data_tvalid": "m_axis_tvalid", "m_axis_data_tready": "m_axis_tready"}, F), "u_fft")
+        t += "  assign m_axis_tdata = f_dout;\n"
+        return t
+    return body
+
+
+def ddc_fft(name, *, phase_bits=12, tune=291, cic_rate=8, cic_stages=3, n=256, sched=(3, 2, 2, 2)):
+    pinc = (1 << phase_bits) - tune
+    cic_cfg, cic_out = cic_dec_config(cic_rate, cic_stages, 18)
+    coefs = lowpass(31, 0.22, 16)
+    full = math.ceil(math.log2(sum(abs(c) for c in coefs) * 2 ** (cic_out - 1))) + 1
+    subs = (("dds", "xilinx.com:ip:dds_compiler:6.0", dds_osc_config(phase_bits, pinc)),
+            ("cmpy", CMPY, cmpy_config(16, 16, 18)),
+            ("cic", "xilinx.com:ip:cic_compiler:4.0", cic_cfg),
+            ("fir", "xilinx.com:ip:fir_compiler:7.2", fir2_config(coefs, cic_out, 16)),
+            ("fft", XFFT, xfft_config(n, rounding="convergent_rounding")))
+    add(name, "ddc_fft", "xilinx.com:chain:dds+cmpy+cic+fir+fft:1", {},
+        Chain(ddc_fft_body(n, list(sched), cic_out), in_lanes=1, in_bits=16, out_lanes=2, out_bits=16),
+        {"input": fmt(16, 0), "output": fmt(16, 0), "phase_bits": phase_bits, "pinc": pinc, "osc_offset": 1,
+         "cic_rate": cic_rate, "cic_stages": cic_stages, "fir_coefficients": coefs, "fir_drop": full - 16,
+         "schedule": list(sched), "N": n, "sim_samples": 4 * n * cic_rate * 2 + 1024}, tier="thousands", subs=subs)
+
+
+ddc_fft("ddc_fft256")
+
+
+def cic_int_config(rate, stages, din):
+    dout = din + math.ceil(stages * math.log2(rate) - math.log2(rate))
+    return {"Filter_Type": "Interpolation", "Fixed_Or_Initial_Rate": rate, "Number_Of_Stages": stages,
+            "Differential_Delay": 1, "Input_Data_Width": din, "Quantization": "Full_Precision",
+            "Output_Data_Width": dout, "HAS_DOUT_TREADY": True, "HAS_ARESETN": True,
+            "Sample_Rate_Changes": "Fixed", "RateSpecification": "Sample_Period", "SamplePeriod": rate,
+            "Clock_Frequency": 100}, dout
+
+
+def ofdm_tx_body(n, cp, sched, cic_out):
+    def body(ip, ports, entry):
+        F, FI, CI, M, D = ports["fft"], ports["fir"], ports["cic"], ports["cmpy"], ports["dds"]
+        aw = M["s_axis_a_tdata"][1] // 2
+        cw = CI["m_axis_data_tdata"][1]
+        word = cp | (sched_word(False, sched) << 8)
+        text, cfg = config_once("f", word, F["s_axis_config_tdata"][1])
+        t = text + counter("in", n, "s_axis_tvalid && s_axis_tready")
+        t += (f"  wire [31:0] f_dout, fir_dout, osc_dout, mix_dout;\n  wire [{cw - 1}:0] ci_dout, cq_dout;\n"
+              "  wire f_valid, f_ready, f_rdy, fir_valid, ci_valid, ci_ready, cq_valid, cq_ready, cj_ready;\n"
+              "  wire osc_valid, osc_ready;\n")
+        t += "  assign s_axis_tready = f_cfg_done && f_rdy;\n"
+        t += inst(f"{ip}_fft", F, xfft_tail({"aclk": "aclk", "aresetn": "aresetn", **cfg,
+            "s_axis_data_tdata": "s_axis_tdata", "s_axis_data_tvalid": "s_axis_tvalid && f_cfg_done",
+            "s_axis_data_tready": "f_rdy", "s_axis_data_tlast": "in_last",
+            "m_axis_data_tdata": "f_dout", "m_axis_data_tvalid": "f_valid", "m_axis_data_tready": "f_ready"}, F), "u_ifft")
+        t += fork("fo", 2, "fir_valid")
+        t += inst(f"{ip}_fir", FI, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_data_tdata": "f_dout", "s_axis_data_tvalid": "f_valid", "s_axis_data_tready": "f_ready",
+            "m_axis_data_tdata": "fir_dout", "m_axis_data_tvalid": "fir_valid", "m_axis_data_tready": "fo_take"}, "u_fir")
+        for tag, lo, idx in (("ci", 0, 0), ("cq", 16, 1)):
+            t += inst(f"{ip}_cic", CI, {"aclk": "aclk", "aresetn": "aresetn",
+                "s_axis_data_tdata": f"fir_dout[{lo + 15}:{lo}]", "s_axis_data_tvalid": f"fo_valid[{idx}]",
+                "s_axis_data_tready": f"fo_ready[{idx}]", "m_axis_data_tdata": f"{tag}_dout",
+                "m_axis_data_tvalid": f"{tag}_valid", "m_axis_data_tready": f"{tag}_ready"}, f"u_{tag}")
+        t += join2("cj", "ci", "cq")
+        t += inst(f"{ip}_dds", D, {"aclk": "aclk", "aresetn": "aresetn", "m_axis_data_tdata": "osc_dout",
+                                   "m_axis_data_tvalid": "osc_valid", "m_axis_data_tready": "osc_ready"}, "u_osc")
+        a_data = (f"{{{{{aw - cic_out}{{cq_dout[{cic_out - 1}]}}}}, cq_dout[{cic_out - 1}:0], "
+                  f"{{{aw - cic_out}{{ci_dout[{cic_out - 1}]}}}}, ci_dout[{cic_out - 1}:0]}}")
+        t += inst(f"{ip}_cmpy", M, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_a_tdata": a_data, "s_axis_a_tvalid": "cj_valid", "s_axis_a_tready": "cj_ready",
+            "s_axis_b_tdata": "osc_dout", "s_axis_b_tvalid": "osc_valid", "s_axis_b_tready": "osc_ready",
+            "m_axis_dout_tdata": "mix_dout", "m_axis_dout_tvalid": "m_axis_tvalid", "m_axis_dout_tready": "m_axis_tready"}, "u_mix")
+        t += "  assign m_axis_tdata = mix_dout;\n"
+        return t
+    return body
+
+
+def ofdm_tx(name, *, n=64, cp=16, sched=(2, 2, 2), cic_rate=4, cic_stages=3, phase_bits=12, tune=455):
+    coefs = lowpass(31, 0.23, 16)
+    branch = max(sum(abs(c) for c in coefs[k::2]) for k in range(2))
+    full = math.ceil(math.log2(branch * 2 ** 15)) + 1
+    cic_cfg, cic_out = cic_int_config(cic_rate, cic_stages, 16)
+    mix_full = cic_out + 16 + 1
+    fft_cfg = xfft_config(n, cyclic_prefix_insertion=True)
+    subs = (("fft", XFFT, fft_cfg),
+            ("fir", "xilinx.com:ip:fir_compiler:7.2", fir2_config(coefs, 16, 16, ftype="Interpolation", dec=1, interp=2, period=2)),
+            ("cic", "xilinx.com:ip:cic_compiler:4.0", cic_cfg),
+            ("dds", "xilinx.com:ip:dds_compiler:6.0", dds_osc_config(phase_bits, tune)),
+            ("cmpy", CMPY, cmpy_config(cic_out, 16, 16)))
+    add(name, "ofdm_tx", "xilinx.com:chain:ifft+fir+cic+dds+cmpy:1", {},
+        Chain(ofdm_tx_body(n, cp, list(sched), cic_out), in_lanes=2, in_bits=16, out_lanes=2, out_bits=16),
+        {"input": fmt(16, 0), "output": fmt(16, 0), "N": n, "cp": cp, "schedule": list(sched),
+         "fir_coefficients": coefs, "fir_drop": full - 16, "cic_rate": cic_rate, "cic_stages": cic_stages,
+         "phase_bits": phase_bits, "pinc": tune, "osc_offset": 1, "mix_drop": mix_full - 16,
+         "sim_samples": 640}, tier="thousands", subs=subs)
+
+
+ofdm_tx("ofdm_tx64")
+
+
+def fft_power_body(n, sched):
+    def body(ip, ports, entry):
+        F, CV, ML, AD = ports["fft"], ports["cvt"], ports["mul"], ports["add"]
+        text, cfg = config_once("f", sched_word(True, sched), F["s_axis_config_tdata"][1])
+        t = text + counter("in", n, "s_axis_tvalid && s_axis_tready")
+        t += ("  wire [31:0] f_dout, cr_dout, cq_dout, pr_dout, pq_dout, sum_dout;\n"
+              "  wire f_valid, f_rdy, cr_valid, cq_valid, pr_valid, pr_ready, pq_valid, pq_ready;\n")
+        t += "  assign s_axis_tready = f_cfg_done && f_rdy;\n"
+        t += fork("fo", 2, "f_valid")
+        t += inst(f"{ip}_fft", F, xfft_tail({"aclk": "aclk", "aresetn": "aresetn", **cfg,
+            "s_axis_data_tdata": "s_axis_tdata", "s_axis_data_tvalid": "s_axis_tvalid && f_cfg_done",
+            "s_axis_data_tready": "f_rdy", "s_axis_data_tlast": "in_last",
+            "m_axis_data_tdata": "f_dout", "m_axis_data_tvalid": "f_valid", "m_axis_data_tready": "fo_take"}, F), "u_fft")
+        for tag, lo, idx in (("cr", 0, 0), ("cq", 16, 1)):
+            t += fork(f"{tag}f", 2, f"{tag}_valid")
+            t += inst(f"{ip}_cvt", CV, {"aclk": "aclk", "aresetn": "aresetn",
+                "s_axis_a_tdata": f"f_dout[{lo + 15}:{lo}]", "s_axis_a_tvalid": f"fo_valid[{idx}]",
+                "s_axis_a_tready": f"fo_ready[{idx}]", "m_axis_result_tdata": f"{tag}_dout",
+                "m_axis_result_tvalid": f"{tag}_valid", "m_axis_result_tready": f"{tag}f_take"}, f"u_{tag}")
+            p = "pr" if tag == "cr" else "pq"
+            t += inst(f"{ip}_mul", ML, {"aclk": "aclk", "aresetn": "aresetn",
+                "s_axis_a_tdata": f"{tag}_dout", "s_axis_a_tvalid": f"{tag}f_valid[0]", "s_axis_a_tready": f"{tag}f_ready[0]",
+                "s_axis_b_tdata": f"{tag}_dout", "s_axis_b_tvalid": f"{tag}f_valid[1]", "s_axis_b_tready": f"{tag}f_ready[1]",
+                "m_axis_result_tdata": f"{p}_dout", "m_axis_result_tvalid": f"{p}_valid",
+                "m_axis_result_tready": f"{p}_ready"}, f"u_{p}")
+        t += inst(f"{ip}_add", AD, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_a_tdata": "pr_dout", "s_axis_a_tvalid": "pr_valid", "s_axis_a_tready": "pr_ready",
+            "s_axis_b_tdata": "pq_dout", "s_axis_b_tvalid": "pq_valid", "s_axis_b_tready": "pq_ready",
+            "m_axis_result_tdata": "sum_dout", "m_axis_result_tvalid": "m_axis_tvalid",
+            "m_axis_result_tready": "m_axis_tready"}, "u_add")
+        t += "  assign m_axis_tdata = sum_dout;\n"
+        return t
+    return body
+
+
+def fp_config(op, prec, extra=None):
+    return {"Operation_Type": op, **prec, "Flow_Control": "Blocking", "Has_RESULT_TREADY": True,
+            "Has_ARESETn": True, "Maximum_Latency": True, **(extra or {})}
+
+
+def fft_power_f32(name, n, sched):
+    subs = (("fft", XFFT, xfft_config(n, rounding="convergent_rounding")),
+            ("cvt", "xilinx.com:ip:floating_point:7.1",
+             fp_config("Fixed_to_float", {"A_Precision_Type": "Custom", "C_A_Exponent_Width": 1,
+                                          "C_A_Fraction_Width": 15, "Result_Precision_Type": "Single"})),
+            ("mul", "xilinx.com:ip:floating_point:7.1", fp_config("Multiply", F32, {"C_Mult_Usage": "Full_Usage"})),
+            ("add", "xilinx.com:ip:floating_point:7.1", fp_config("Add_Subtract", F32, {"Add_Sub_Value": "Add"})))
+    add(name, "fft_power_f32", "xilinx.com:chain:fft+float:1", {},
+        Chain(fft_power_body(n, sched), in_lanes=2, in_bits=16, out_lanes=1, out_bits=32),
+        {"input": fmt(16, 0), "output": fmt(32, 0, False), "N": n, "schedule": sched}, tier="thousands", subs=subs)
+
+
+fft_power_f32("fft_power_f32_1024", 1024, [3, 2, 2, 2, 2])
+
+
+def ofdm_rx_body(n, cp, sched, cic_out):
+    def body(ip, ports, entry):
+        D, M, CI, FI, F, C = (ports[k] for k in ("dds", "cmpy", "cic", "fir", "fft", "cordic"))
+        mw = M["m_axis_dout_tdata"][1] // 2
+        cw = CI["m_axis_data_tdata"][1]
+        text, cfg = config_once("f", sched_word(True, sched), F["s_axis_config_tdata"][1])
+        t = text
+        t += (f"  wire [31:0] osc_dout, fir_dout, f_dout, c_dout;\n  wire [{2 * mw - 1}:0] mix_dout;\n"
+              f"  wire [{cw - 1}:0] ci_dout, cq_dout;\n"
+              "  wire osc_valid, osc_ready, mix_valid, ci_valid, ci_ready, cq_valid, cq_ready, cj_ready;\n"
+              "  wire fir_valid, fir_ready, f_rdy, f_valid, f_ready;\n")
+        t += inst(f"{ip}_dds", D, {"aclk": "aclk", "aresetn": "aresetn", "m_axis_data_tdata": "osc_dout",
+                                   "m_axis_data_tvalid": "osc_valid", "m_axis_data_tready": "osc_ready"}, "u_osc")
+        t += fork("mx", 2, "mix_valid")
+        t += inst(f"{ip}_cmpy", M, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_a_tdata": "s_axis_tdata", "s_axis_a_tvalid": "s_axis_tvalid", "s_axis_a_tready": "s_axis_tready",
+            "s_axis_b_tdata": "osc_dout", "s_axis_b_tvalid": "osc_valid", "s_axis_b_tready": "osc_ready",
+            "m_axis_dout_tdata": "mix_dout", "m_axis_dout_tvalid": "mix_valid", "m_axis_dout_tready": "mx_take"}, "u_mix")
+        for tag, lo, idx in (("ci", 0, 0), ("cq", mw, 1)):
+            win = CI["s_axis_data_tdata"][1]
+            t += inst(f"{ip}_cic", CI, {"aclk": "aclk", "aresetn": "aresetn",
+                "s_axis_data_tdata": f"{{{{{win - 18}{{mix_dout[{lo + 17}]}}}}, mix_dout[{lo + 17}:{lo}]}}",
+                "s_axis_data_tvalid": f"mx_valid[{idx}]", "s_axis_data_tready": f"mx_ready[{idx}]",
+                "m_axis_data_tdata": f"{tag}_dout", "m_axis_data_tvalid": f"{tag}_valid",
+                "m_axis_data_tready": f"{tag}_ready"}, f"u_{tag}")
+        t += join2("cj", "ci", "cq")
+        t += inst(f"{ip}_fir", FI, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_data_tdata": "{cq_dout, ci_dout}", "s_axis_data_tvalid": "cj_valid", "s_axis_data_tready": "cj_ready",
+            "m_axis_data_tdata": "fir_dout", "m_axis_data_tvalid": "fir_valid", "m_axis_data_tready": "fir_ready"}, "u_fir")
+        # cyclic prefix removal: the first CP samples of every CP+N block are accepted and dropped
+        t += counter("sym", n + cp, "fir_valid && fir_ready")
+        t += f"  wire in_cp = sym_count < {cp};\n"
+        t += "  assign fir_ready = in_cp ? 1'b1 : (f_cfg_done && f_rdy);\n"
+        t += inst(f"{ip}_fft", F, xfft_tail({"aclk": "aclk", "aresetn": "aresetn", **cfg,
+            "s_axis_data_tdata": "fir_dout", "s_axis_data_tvalid": "fir_valid && !in_cp && f_cfg_done",
+            "s_axis_data_tready": "f_rdy", "s_axis_data_tlast": "sym_last",
+            "m_axis_data_tdata": "f_dout", "m_axis_data_tvalid": "f_valid", "m_axis_data_tready": "f_ready"}, F), "u_fft")
+        t += inst(f"{ip}_cordic", C, {"aclk": "aclk", "aresetn": "aresetn",
+            "s_axis_cartesian_tdata": "f_dout", "s_axis_cartesian_tvalid": "f_valid",
+            "s_axis_cartesian_tready": "f_ready", "m_axis_dout_tdata": "c_dout",
+            "m_axis_dout_tvalid": "m_axis_tvalid", "m_axis_dout_tready": "m_axis_tready"}, "u_cordic")
+        t += "  assign m_axis_tdata = c_dout;\n"
+        return t
+    return body
+
+
+def ofdm_rx(name, *, n=64, cp=16, sched=(1, 1, 1), cic_rate=4, cic_stages=3, phase_bits=12, tune=455):
+    pinc = (1 << phase_bits) - tune
+    cic_cfg, cic_out = cic_dec_config(cic_rate, cic_stages, 18)
+    coefs = lowpass(31, 0.22, 16)
+    full = math.ceil(math.log2(sum(abs(c) for c in coefs) * 2 ** (cic_out - 1))) + 1
+    cordic_cfg = {"Functional_Selection": "Translate", "Input_Width": 16, "Output_Width": 16,
+                  "Round_Mode": "Truncate", "Architectural_Configuration": "Parallel", "Phase_Format": "Radians",
+                  "Coarse_Rotation": True, "flow_control": "Blocking", "out_tready": True, "ARESETN": True,
+                  "Compensation_Scaling": "LUT_based"}
+    subs = (("dds", "xilinx.com:ip:dds_compiler:6.0", dds_osc_config(phase_bits, pinc)),
+            ("cmpy", CMPY, cmpy_config(16, 16, 18)),
+            ("cic", "xilinx.com:ip:cic_compiler:4.0", cic_cfg),
+            ("fir", "xilinx.com:ip:fir_compiler:7.2", fir2_config(coefs, cic_out, 16)),
+            ("fft", XFFT, xfft_config(n, rounding="convergent_rounding")),
+            ("cordic", "xilinx.com:ip:cordic:6.0", cordic_cfg))
+    per = (n + cp) * cic_rate * 2
+    add(name, "ofdm_rx", "xilinx.com:chain:dds+cmpy+cic+fir+fft+cordic:1", {},
+        Chain(ofdm_rx_body(n, cp, list(sched), cic_out), in_lanes=2, in_bits=16, out_lanes=2, out_bits=16),
+        {"input": fmt(16, 0), "output": fmt(16, 0), "phase_bits": phase_bits, "pinc": pinc, "osc_offset": 1,
+         "cic_rate": cic_rate, "cic_stages": cic_stages, "fir_coefficients": coefs, "fir_drop": full - 16,
+         "N": n, "cp": cp, "schedule": list(sched), "sim_samples": 12 * per}, tier="thousands", subs=subs)
+
+
+ofdm_rx("ofdm_rx64")

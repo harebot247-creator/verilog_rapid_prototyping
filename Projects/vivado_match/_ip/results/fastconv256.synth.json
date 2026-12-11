@@ -1,0 +1,15 @@
+{
+ "name": "fastconv256",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 739.7,
+ "when": "2026-11-09 03:31:10",
+ "evaluation time": "738.7s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 4, 'OUT_LANES': 2}",
+ "LUT": "5670 17600 32.2%",
+ "DSP": "30 80 37.5%",
+ "RAM": "3 60 5.0%",
+ "FF": "10518 35200 29.9%",
+ "Fmax": "195.5 MHz"
+}

@@ -1,0 +1,13 @@
+part: xc7z010clg400-1
+input:
+  bits: 32
+  frac: 0
+  signed: false
+output:
+  bits: 32
+  frac: 0
+  signed: false
+operation: div
+target:
+  frequency: 100000000
+sim_samples: 4096

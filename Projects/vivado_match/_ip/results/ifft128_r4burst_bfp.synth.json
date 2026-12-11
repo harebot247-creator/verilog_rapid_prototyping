@@ -1,0 +1,15 @@
+{
+ "name": "ifft128_r4burst_bfp",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 270.7,
+ "when": "2026-11-09 02:19:52",
+ "evaluation time": "270.1s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 3}",
+ "LUT": "1327 17600 7.5%",
+ "DSP": "9 80 11.2%",
+ "RAM": "3.5 60",
+ "FF": "2412 35200 6.9%",
+ "Fmax": "214.7 MHz"
+}

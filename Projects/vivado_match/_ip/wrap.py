@@ -204,3 +204,89 @@ def _instance(ip: str, ports: dict, conn: dict) -> str:
         raise ValueError(f"{ip}: wrapper drives ports the IP does not have: {unknown}")
     body = ",\n".join(f"    .{p}({conn.get(p, '')})" for p in ports)
     return f"  {ip} ip (\n{body});\n"
+
+
+@dataclass
+class Fft:
+    """xfft adapter.  Harness input beat = (re, im) 16-bit lanes; harness output
+    beat = (re, im[, block exponent]).
+
+    Fixed configuration: one config transfer after reset, TLAST every n beats.
+    runtime: every frame starts with a header beat (nfft, forward + 2*schedule);
+    the wrapper places those bits into a config transfer, then passes 2**nfft
+    data beats with TLAST on the last one.  Moves bits only.
+    """
+    runtime: bool
+    forward: bool
+    schedule: int
+    bfp: bool
+    out_bits: int
+    n: int
+
+    def verilog(self, ip: str, ports: dict, entry) -> str:
+        out_lanes = 3 if self.bfp else 2
+        text = HEADER.format(ip=ip, in_bits=32, out_bits=out_lanes * self.out_bits, in_lanes=2, out_lanes=out_lanes)
+        cfg_w = ports["s_axis_config_tdata"][1]
+        din_w = ports["s_axis_data_tdata"][1]
+        dout_w = ports["m_axis_data_tdata"][1]
+        nbits = (self.n - 1).bit_length()
+        conn = {"aclk": "aclk", "aresetn": "aresetn"}
+        if not self.runtime:
+            value = int(self.forward) | (self.schedule << 1)
+            text += ("  reg cfg_done;\n  wire cfg_ready;\n"
+                     "  always @(posedge aclk) if (!aresetn) cfg_done <= 1'b0; else if (cfg_ready) cfg_done <= 1'b1;\n"
+                     f"  reg [{nbits - 1}:0] count;\n"
+                     "  wire data_ready;\n"
+                     "  assign s_axis_tready = cfg_done && data_ready;\n"
+                     "  always @(posedge aclk) if (!aresetn) count <= 0;\n"
+                     f"    else if (s_axis_tvalid && s_axis_tready) count <= count + 1'b1;\n")
+            conn.update({"s_axis_config_tdata": f"{cfg_w}'d{value}", "s_axis_config_tvalid": "aresetn && !cfg_done",
+                         "s_axis_config_tready": "cfg_ready",
+                         "s_axis_data_tvalid": "s_axis_tvalid && cfg_done", "s_axis_data_tready": "data_ready",
+                         "s_axis_data_tlast": f"&count"})
+        else:
+            # Config word: NFFT in bits [4:0] (byte padded), FWD_INV at bit 8, SCALE_SCH from bit 9.
+            text += ("  // header beat: lane 0 = nfft, lane 1 = forward + 2*schedule\n"
+                     "  reg in_frame, cfg_pending;\n"
+                     f"  reg [{cfg_w - 1}:0] cfg_word;\n"
+                     f"  reg [{nbits - 1}:0] count, last;\n"
+                     "  wire cfg_ready, data_ready;\n"
+                     "  wire header = s_axis_tvalid && !in_frame && !cfg_pending;\n"
+                     "  assign s_axis_tready = in_frame ? data_ready : !cfg_pending;\n"
+                     "  always @(posedge aclk) if (!aresetn) begin\n"
+                     "      in_frame <= 1'b0; cfg_pending <= 1'b0; count <= 0; last <= 0; cfg_word <= 0;\n"
+                     "    end else begin\n"
+                     "      if (header) begin\n"
+                     f"        cfg_word <= {{{cfg_w}'d0}} | {{s_axis_tdata[{16 + min(15, cfg_w - 9) - 1}:16], 3'd0, s_axis_tdata[4:0]}};\n"
+                     f"        last <= ({nbits}'d1 << s_axis_tdata[4:0]) - 1'b1;\n"
+                     "        cfg_pending <= 1'b1;\n"
+                     "      end\n"
+                     "      if (cfg_pending && cfg_ready) begin cfg_pending <= 1'b0; in_frame <= 1'b1; count <= 0; end\n"
+                     "      if (in_frame && s_axis_tvalid && data_ready) begin\n"
+                     "        count <= count + 1'b1;\n"
+                     "        if (count == last) in_frame <= 1'b0;\n"
+                     "      end\n"
+                     "    end\n")
+            conn.update({"s_axis_config_tdata": "cfg_word", "s_axis_config_tvalid": "cfg_pending",
+                         "s_axis_config_tready": "cfg_ready",
+                         "s_axis_data_tvalid": "s_axis_tvalid && in_frame", "s_axis_data_tready": "data_ready",
+                         "s_axis_data_tlast": "count == last"})
+        if din_w != 32:
+            raise ValueError(f"expected a 32-bit data input, got {din_w}")
+        text += "  wire [31:0] ip_din = s_axis_tdata;\n"
+        conn["s_axis_data_tdata"] = "ip_din"
+        text += f"  wire [{dout_w - 1}:0] ip_dout;\n"
+        conn.update({"m_axis_data_tdata": "ip_dout", "m_axis_data_tvalid": "m_axis_tvalid",
+                     "m_axis_data_tready": "m_axis_tready"})
+        if "m_axis_status_tready" in ports:
+            conn["m_axis_status_tready"] = "1'b1"      # the exponent is taken from TUSER instead
+        half = dout_w // 2
+        lanes = [_extend("ip_dout", 0, self.out_bits, self.out_bits, True),
+                 _extend("ip_dout", half, self.out_bits, self.out_bits, True)]
+        if self.bfp:
+            user_w = ports["m_axis_data_tuser"][1]
+            text += f"  wire [{user_w - 1}:0] ip_user;\n"
+            conn["m_axis_data_tuser"] = "ip_user"
+            lanes.append(f"{{{self.out_bits - 5}'d0, ip_user[4:0]}}")
+        text += f"  assign m_axis_tdata = {{{', '.join(reversed(lanes))}}};\n"
+        return text + _instance(ip, ports, conn) + "endmodule\n"

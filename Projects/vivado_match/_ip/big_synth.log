@@ -1,0 +1,22 @@
+fft1024_r4burst_scaled_conv: LUT 1464 17600 8.3%, DSP 9 80 11.2%, RAM 3.5 60, Fmax 215.7 MHz
+fft512_r2burst_bfp: LUT 633 17600 3.6%, DSP 3 80 3.8%, RAM 1.5 60, Fmax 180.3 MHz
+fft256_r2lite: LUT 443 17600 2.5%, DSP 2 80 2.5%, RAM 1.5 60, Fmax 208.2 MHz
+fft2048_pipe_scaled_conv: LUT 2911 17600 16.5%, DSP 15 80 18.8%, RAM 5.5 60, Fmax 177.0 MHz
+fft4096_pipe_bfp_conv: LUT 3847 17600 21.9%, DSP 19 80 23.8%, RAM 13.5 60, Fmax 159.9 MHz
+ifft128_r4burst_bfp: LUT 1327 17600 7.5%, DSP 9 80 11.2%, RAM 3.5 60, Fmax 214.7 MHz
+fft_rt_pipe_scaled_conv: LUT 3841 17600 21.8%, DSP 15 80 18.8%, RAM 9.5 60, Fmax 174.6 MHz
+fft_rt_r4burst_bfp: LUT 1636 17600 9.3%, DSP 9 80 11.2%, RAM 5.5 60, Fmax 157.1 MHz
+fft_rt_pipe_bfp: LUT 4415 17600 25.1%, DSP 19 80 23.8%, RAM 13.5 60, Fmax 153.6 MHz
+fft_rt_r2burst_bfp_conv: LUT 851 17600 4.8%, DSP 3 80 3.8%, RAM 2.5 60, Fmax 162.8 MHz
+fft_rt_r2lite_unscaled: LUT 626 17600 3.6%, DSP 4 80 5.0%, RAM 2.5 60, Fmax 170.1 MHz
+f64_add: LUT 752 17600 4.3%, DSP 3 80 3.8%, RAM 0 60 0.0%, Fmax 171.0 MHz
+f64_sub: LUT 750 17600 4.3%, DSP 3 80 3.8%, RAM 0 60 0.0%, Fmax 172.1 MHz
+f64_mul: LUT 321 17600 1.8%, DSP 10 80 12.5%, RAM 0 60 0.0%, Fmax 151.5 MHz
+f64_div: LUT 3317 17600 18.8%, DSP 0 80 0.0%, RAM 0 60 0.0%, Fmax 158.0 MHz
+f64_sqrt: LUT 1774 17600 10.1%, DSP 0 80 0.0%, RAM 0 60 0.0%, Fmax 174.3 MHz
+f64_fma: LUT 1793 17600 10.2%, DSP 13 80 16.2%, RAM 0 60 0.0%, Fmax 151.5 MHz
+fastconv256: LUT 5670 17600 32.2%, DSP 30 80 37.5%, RAM 3 60 5.0%, Fmax 195.5 MHz
+fft_polar1024: LUT 3716 17600 21.1%, DSP 12 80 15.0%, RAM 3 60 5.0%, Fmax 139.8 MHz
+ddc_fft256: LUT 3045 17600 17.3%, DSP 58 80 72.5%, RAM 1.5 60, Fmax 118.1 MHz
+ofdm_tx64: LUT 2150 17600 12.2%, DSP 33 80 41.2%, RAM 1 60 1.7%, Fmax 128.2 MHz
+fft_power_f32_1024: LUT 3255 17600 18.5%, DSP 18 80 22.5%, RAM 3 60 5.0%, Fmax 144.0 MHz

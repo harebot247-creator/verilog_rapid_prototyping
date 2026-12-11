@@ -92,6 +92,8 @@ def tcl_value(value) -> str:
 
 
 def ip_tcl(entry, work: Path) -> str:
+    if entry.subs:
+        return chain_tcl(entry, work)
     config = " ".join(f"CONFIG.{k} {tcl_value(v)}" for k, v in entry.config.items())
     files = "".join(f"file copy -force {{{HERE / 'coe' / f}}} {{{work}}}\n" for f in entry.files)
     return f"""set_param general.maxThreads 2
@@ -106,6 +108,32 @@ write_verilog -force -mode funcsim {{{work}/ip.v}}
 report_utilization -file {{{work}/ip_utilization.rpt}}
 puts VM_DONE
 """
+
+
+def sub_module(entry, sub: str) -> str:
+    return f"ip_{entry.name}_{sub}"
+
+
+def chain_tcl(entry, work: Path) -> str:
+    """Several IP cores: create them all, then synthesize each out of context."""
+    lines = ["set_param general.maxThreads 2", f"create_project -in_memory -part {PART}",
+             f"file mkdir {{{work}/ip}}"]
+    for sub, vlnv, config, *files in entry.subs:
+        for f in (files[0] if files else ()):
+            lines.append(f"file copy -force {{{HERE / 'coe' / f}}} {{{work}}}")
+        module = sub_module(entry, sub)
+        props = " ".join(f"CONFIG.{k} {tcl_value(v)}" for k, v in config.items())
+        lines += [f"create_ip -vlnv {vlnv} -module_name {module} -dir {{{work}/ip}}",
+                  f"set_property -dict [list {props}] [get_ips {module}]",
+                  f"report_property [get_ips {module}] -file {{{work}/ip_config_{sub}.txt}}",
+                  f"generate_target {{synthesis}} [get_ips {module}]"]
+    for sub, *_ in entry.subs:
+        module = sub_module(entry, sub)
+        lines += [f"synth_design -top {module} -part {PART} -mode out_of_context",
+                  f"write_verilog -force -mode funcsim {{{work}/ip_{sub}.v}}",
+                  f"report_utilization -file {{{work}/ip_utilization_{sub}.rpt}}"]
+    lines.append("puts VM_DONE")
+    return "\n".join(lines) + "\n"
 
 
 def vivado(script: Path, cwd: Path) -> subprocess.CompletedProcess:
@@ -124,9 +152,22 @@ def generate_ip(entry) -> str:
     started = time.time()
     run = vivado(script, work)
     (work / "vivado.log").write_text(run.stdout + run.stderr)
-    if "VM_DONE" not in run.stdout or not (work / "ip.v").exists():
+    produced = [work / f"ip_{sub}.v" for sub, *_ in entry.subs] if entry.subs else [work / "ip.v"]
+    if "VM_DONE" not in run.stdout or not all(p.exists() for p in produced):
         errors = [l for l in (run.stdout + run.stderr).splitlines() if l.startswith("ERROR")]
         return f"{entry.name}: FAILED {' | '.join(errors[:3]) or 'see ' + str(work / 'vivado.log')}"
+    if entry.subs:
+        try:
+            chain_core(entry)
+        except (ValueError, KeyError, StopIteration) as error:
+            return f"{entry.name}: netlists ok, WRAPPER FAILED {error!r}"
+        script = work / "chain.tcl"
+        script.write_text(chain_link_tcl(entry, work))
+        run = vivado(script, work)
+        (work / "vivado_chain.log").write_text(run.stdout + run.stderr)
+        if "VM_DONE" not in run.stdout or not (work / "ip.v").exists():
+            errors = [l for l in (run.stdout + run.stderr).splitlines() if l.startswith("ERROR")]
+            return f"{entry.name}: chain synthesis FAILED {' | '.join(errors[:3]) or 'see vivado_chain.log'}"
     try:
         install(entry)
     except (ValueError, KeyError, StopIteration) as error:
@@ -134,27 +175,66 @@ def generate_ip(entry) -> str:
     return f"{entry.name}: ok ({time.time() - started:.0f}s)"
 
 
+def chain_ports(entry) -> dict:
+    work = WORK / entry.name
+    return {sub: netlist_ports((work / f"ip_{sub}.v").read_text(), sub_module(entry, sub)) for sub, *_ in entry.subs}
+
+
+def chain_core(entry) -> None:
+    """The wrapper body as module chain_core (no parameters, no glbl), for synthesis with the cores."""
+    text = entry.wrap.core(f"ip_{entry.name}", chain_ports(entry), entry)
+    (WORK / entry.name / "chain_core.v").write_text(text)
+
+
+def chain_link_tcl(entry, work: Path) -> str:
+    """Synthesize the connected cores as one design, so their encrypted internals
+    are uniquified in a single netlist."""
+    xcis = " ".join(f"{{{work}/ip/{sub_module(entry, sub)}/{sub_module(entry, sub)}.xci}}" for sub, *_ in entry.subs)
+    return f"""set_param general.maxThreads 2
+create_project -in_memory -part {PART}
+read_ip [list {xcis}]
+set_property generate_synth_checkpoint false [get_files [list {xcis}]]
+generate_target {{synthesis}} [get_ips] -force
+read_verilog {{{work}/chain_core.v}}
+synth_design -top chain_core -part {PART} -mode out_of_context
+write_verilog -force -mode funcsim {{{work}/ip.v}}
+report_utilization -file {{{work}/ip_utilization.rpt}}
+puts VM_DONE
+"""
+
+
 def install(entry) -> None:
-    """Copy the generated netlist into golden/<name>/rtl and write its wrapper."""
+    """Copy the generated netlist(s) into golden/<name>/rtl and write the wrapper."""
     work = WORK / entry.name
     rtl = GOLDEN / entry.name / "rtl"
     rtl.mkdir(parents=True, exist_ok=True)
-    netlist = (work / "ip.v").read_text()
     # Netlists are Verilog-2005: some (CIC) name nets `int`, a keyword in the
     # SystemVerilog mode sim.py compiles with, encrypted parts included.
     # funcsim netlists carry (* NotValidForBitStream *), which synth_design
     # refuses; the netlist itself is the synthesized IP, so drop the marker to
     # let synth.py measure it like any other RTL.
-    netlist = netlist.replace("(* NotValidForBitStream *)", "")
+    if not entry.subs:
+        netlist = (work / "ip.v").read_text().replace("(* NotValidForBitStream *)", "")
+        (rtl / "ip.v").write_text('`begin_keywords "1364-2005"\n' + netlist + '\n`end_keywords\n')
+        ports = netlist_ports(netlist, f"ip_{entry.name}")
+        (rtl / "vrp_top.v").write_text(entry.wrap.verilog(f"ip_{entry.name}", ports, entry))
+        shutil.copy2(work / "ip_config.txt", rtl.parent / "ip_config.txt")
+        shutil.copy2(work / "ip_utilization.rpt", rtl.parent / "ip_utilization.rpt")
+        return
+    netlist = (work / "ip.v").read_text().replace("(* NotValidForBitStream *)", "")
     (rtl / "ip.v").write_text('`begin_keywords "1364-2005"\n' + netlist + '\n`end_keywords\n')
-    ports = netlist_ports(netlist, f"ip_{entry.name}")
-    (rtl / "vrp_top.v").write_text(entry.wrap.verilog(f"ip_{entry.name}", ports, entry))
-    shutil.copy2(work / "ip_config.txt", rtl.parent / "ip_config.txt")
+    (rtl / "vrp_top.v").write_text(entry.wrap.top(f"ip_{entry.name}", entry))
+    for sub, *_ in entry.subs:
+        shutil.copy2(work / f"ip_config_{sub}.txt", rtl.parent / f"ip_config_{sub}.txt")
     shutil.copy2(work / "ip_utilization.rpt", rtl.parent / "ip_utilization.rpt")
+    (rtl.parent / "chain_core.v").write_text((work / "chain_core.v").read_text())
 
 
 def cmd_wrap(args) -> None:
     for entry in select(args.names):
+        if entry.subs:
+            print(f"{entry.name}: multi-core design, rerun `vm.py ip {entry.name}`")
+            continue
         try:
             install(entry)
             print(f"{entry.name}: wrapper written")
@@ -242,10 +322,21 @@ def load(name: str, tool: str) -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def core_name(entry) -> str:
+    if entry.subs:
+        names = []
+        for _, vlnv, *_ in entry.subs:
+            label = f"{vlnv.split(':')[2]} {vlnv.split(':')[3]}"
+            if label not in names:
+                names.append(label)
+        return " + ".join(names)
+    return f"{entry.vlnv.split(':')[2]} {entry.vlnv.split(':')[3]}"
+
+
 def cmd_report(args) -> None:
-    rows = ["| project | IP core | mismatches / output values | throughput (cycles/sample) "
-            "| latency (cycles) | LUT | DSP | RAM | Fmax (routed) |",
-            "|---|---|---|---|---|---|---|---|---|"]
+    header = ("| project | IP core | mismatches / output values | throughput (cycles/sample) "
+              "| latency (cycles) | LUT | DSP | RAM | Fmax (routed) |\n|---|---|---|---|---|---|---|---|---|")
+    sections = {"small": [], "hundreds": [], "thousands": []}
     for entry in ENTRIES:
         sim, syn = load(entry.name, "sim"), load(entry.name, "synth")
         if sim.get("measurements"):
@@ -254,15 +345,21 @@ def cmd_report(args) -> None:
         else:
             exact = sim.get("error", "not run")
         first = lambda s: s.split()[0] if s else ""
-        rows.append(f"| {entry.name} | {entry.vlnv.split(':')[2]} {entry.vlnv.split(':')[3]} | {exact} "
-                    f"| {sim.get('throughput', '').split(' ')[0]} | {first(sim.get('latency', ''))} "
-                    f"| {first(syn.get('LUT', ''))} | {first(syn.get('DSP', ''))} "
-                    f"| {first(syn.get('RAM', ''))} | {syn.get('Fmax', syn.get('error', ''))} |")
+        sections[entry.tier].append(
+            f"| {entry.name} | {core_name(entry)} | {exact} "
+            f"| {sim.get('throughput', '').split(' ')[0]} | {first(sim.get('latency', ''))} "
+            f"| {first(syn.get('LUT', ''))} | {first(syn.get('DSP', ''))} "
+            f"| {first(syn.get('RAM', ''))} | {syn.get('Fmax', syn.get('error', ''))} |")
+    titles = {"small": "Small cores (tens of lines of RTL)",
+              "hundreds": "Hundreds of lines of RTL (list_hundreds.txt)",
+              "thousands": "Low thousands of lines of RTL (list_thousands.txt)"}
     text = ("# Vivado IP baseline\n\nGenerated by `python _ip/vm.py report` from `_ip/results/`. "
             "Every row is the Xilinx IP itself (its post-synthesis simulation netlist plus the "
             "AXI-Stream wrapper in golden/<name>/rtl), measured by sim.py against the project's "
-            "Python reference and by synth.py --implement. LUT/DSP/RAM include the wrapper.\n\n"
-            + "\n".join(rows) + "\n")
+            "Python reference and by synth.py --implement. LUT/DSP/RAM include the wrapper. "
+            "Rows with several cores are IP chains (see README).\n")
+    for tier in ("thousands", "hundreds", "small"):
+        text += f"\n## {titles[tier]}\n\n{header}\n" + "\n".join(sections[tier]) + "\n"
     (HERE / "results.md").write_text(text)
     print(text)
 

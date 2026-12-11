@@ -1,0 +1,7 @@
+fft1024_r4burst_scaled_conv: ok (59s)
+fft512_r2burst_bfp: ok (52s)
+fft256_r2lite: ok (47s)
+fft2048_pipe_scaled_conv: ok (84s)
+ifft128_r4burst_bfp: ok (54s)
+fft_rt_pipe_scaled_conv: ok (88s)
+fft_rt_pipe_bfp: ok (111s)

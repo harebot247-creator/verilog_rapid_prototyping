@@ -1,0 +1,12 @@
+fft1024_r4burst_scaled_conv
+fft512_r2burst_bfp
+fft256_r2lite
+fft2048_pipe_scaled_conv
+fft4096_pipe_bfp_conv
+ifft128_r4burst_bfp
+f64_add
+f64_sub
+f64_mul
+f64_div
+f64_sqrt
+f64_fma

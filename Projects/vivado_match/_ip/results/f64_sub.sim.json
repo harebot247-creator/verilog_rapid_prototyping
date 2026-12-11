@@ -1,0 +1,31 @@
+{
+ "name": "f64_sub",
+ "tool": "sim",
+ "returncode": 0,
+ "seconds": 17.3,
+ "when": "2026-11-09 01:09:26",
+ "evaluation time": "17.1s",
+ "simulator": "xsim",
+ "input rate": "unthrottled",
+ "stream": "4096 input samples measured (4096 sent), 8192 output values; IN_LANES=4, OUT_LANES=2",
+ "formats (bits, frac, signed)": "input (32, 0, False), output (32, 0, False)",
+ "throughput": "1 cycles/sample",
+ "latency": "15 cycles",
+ "measurement group": "all",
+ "bits of precision": "inf",
+ "RMS error": "0",
+ "output group all": "0 mismatches / 8192 samples; RMSE=0.0",
+ "numerical diagnostics": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f64_sub/IO/errors.json",
+ "python and rtl outputs": "/home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f64_sub/IO/outputs.txt, /home/work/Projects/verilog_rapid_prototyping/Projects/vivado_match/_ip/golden/f64_sub/IO/outputs.npz (seed 7706849330935777910)",
+ "measurements": {
+  "all": {
+   "samples": 8192,
+   "mismatches": 0,
+   "rmse": 0.0,
+   "precision_bits": null,
+   "peak": 4294725976.0,
+   "exact": true
+  }
+ },
+ "seed": 7706849330935777910
+}

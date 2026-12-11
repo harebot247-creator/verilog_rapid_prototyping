@@ -1,0 +1,15 @@
+{
+ "name": "fft256_r2lite",
+ "tool": "vivado (xc7z010clg400-1 @ 100.0 MHz)",
+ "returncode": 0,
+ "seconds": 542.1,
+ "when": "2026-11-09 02:13:41",
+ "evaluation time": "541.8s",
+ "timing stage": "routed",
+ "elaboration": "{'IN_LANES': 2, 'OUT_LANES': 2}",
+ "LUT": "443 17600 2.5%",
+ "DSP": "2 80 2.5%",
+ "RAM": "1.5 60",
+ "FF": "1049 35200 3.0%",
+ "Fmax": "208.2 MHz"
+}
