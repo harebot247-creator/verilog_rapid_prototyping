@@ -32,6 +32,10 @@ inside this conversion, with any arguments:
 They run on the host, jailed to this conversion directory (no network, nothing
 else writable), and stream their output. At most 2 toolchain jobs run at once,
 counting sim and synth; extra commands wait for a slot. There is no GUI.
+When other conversions share the machine, any of these commands can also be
+queued for a machine-wide slot; it then prints an "[evaluation service]
+queued" notice about once a minute and runs when a slot frees. Keep waiting:
+cancelling only loses the place in the queue.
 
 `vtcl` keeps a `vivado -mode tcl` session open between calls, so state persists
 and nothing restarts:
@@ -67,11 +71,13 @@ than an input generator deliberately paced at the target. --rate sets a paced
 run in input samples per second. Latency is measured from the input beat that
 completes an output's data to the beat that carries it.
 
+Every sim run writes IO/ (none of these files exist before the first sim).
 IO/tb.sv contains the instantiated parameters, lane counts and widths, AXI
 signal names and testbench. IO/vectors.hex holds the packed input beats;
 input.log/output.log hold each accepted beat's index and cycle (output also
 its packed data). IO/errors.json holds per-group measurements and the worst
-mismatches. Precision is log2(peak / RMSE) per output group. These files are
+mismatches. Precision is log2(peak / RMSE) per output group. Output bits that
+are X or Z are measured as 0, and sim reports how many output values had any. These files are
 plain text: write Python to decode and analyze them yourself (which output
 values differ, error statistics, handshake timing) and import python/main.py
 to compute generate() and its intermediate values for comparison with your RTL.
@@ -84,6 +90,14 @@ tool execution does not alone imply timing closure: compare Fmax with target
 frequency. LUT/DSP/RAM report used, available and percentage. Evaluations can take
 several minutes; sim and synth each run one at a time, so a second request
 waits for the first.
+
+## How you are measured
+
+evaluator/ holds a copy of the exact evaluator sources: sim.py (stimulus,
+testbench generation in make_tb, scoring), vrp.py (top-module detection in
+infer_top, parameter reading, the precision measurement) and synth.py. Read
+them whenever this guide leaves a question open. Editing the copy changes
+nothing: the measuring evaluators run outside this folder.
 
 Each evaluation appends its measurements to evald.jsonl. IO/ and synthesis/
 (reports and logs) hold the most recent sim and synth run.

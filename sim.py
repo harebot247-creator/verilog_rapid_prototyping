@@ -414,10 +414,24 @@ def main() -> int:
             raise RuntimeError("xsim compilation failed")
         run_cmd = xilinx.command("xsim vrp_tb -R", work, [work], readable)
 
+    unknown: list[bool] = []
+
     def received_outputs() -> tuple[list, np.ndarray]:
         rows = read_log(work / "output.log", 3) if (work / "output.log").exists() else []
-        return rows, np.array([v for row in rows[:out_beats]
-                               for v in unpack(row[2], out_lanes, stream.out_format)])[:expected]
+        unknown.clear()
+        values = np.array([v for row in rows[:out_beats]
+                           for v in unpack(row[2], out_lanes, stream.out_format, unknown)])[:expected]
+        del unknown[len(values):]
+        return rows, values
+
+    def unknown_report() -> str:
+        """One line about X/Z output values (read as 0), or nothing when there are none."""
+        if not any(unknown):
+            return ""
+        first = unknown.index(True)
+        return (f"unknown (X/Z) output values: {sum(unknown)} of {len(unknown)}, first at output value "
+                f"{first} (element {first // stream.out_lanes}, lane {first % stream.out_lanes}); "
+                f"their X/Z bits are measured as 0")
 
     try:
         run = subprocess.run(run_cmd, cwd=work, text=True, capture_output=True)
@@ -442,6 +456,8 @@ def main() -> int:
         print(f"received {len(actual)} of {expected} output values; {len(wrong)} differ from the "
               f"reference" + (f", first at {wrong[0]}" if len(wrong) else "")
               + f"; python and rtl outputs: {work / 'outputs.txt'}", file=sys.stderr)
+        if unknown_report():
+            print(unknown_report(), file=sys.stderr)
         raise RuntimeError(f"simulation produced {len(outputs)} of {out_beats} output beats")
     accepted = read_log(work / "input.log", 2)
 
@@ -464,6 +480,8 @@ def main() -> int:
                                 "exact": bool(v["samples"] and v["mismatches"] == 0)}
                          for name, v in measurements.items()},
         "rmse": rmse,
+        "unknown_outputs": sum(unknown),
+        "first_unknown_output": unknown.index(True) if any(unknown) else None,
         "worst": [{"output_scalar": int(i), "element": int(i) // stream.out_lanes,
                    "lane": int(i) % stream.out_lanes, "ready_after_samples": int(stream.ready[i]),
                    "expected": float(stream.y[i]), "actual": float(actual[i]), "error": float(errors[i])}
@@ -504,6 +522,8 @@ def main() -> int:
         print("RMS error: unavailable (no reference samples)")
     for name, v in measurements.items():
         print(f"output group {name}: {v['mismatches']} mismatches / {v['samples']} samples; RMSE={v['rmse']}")
+    if unknown_report():
+        print(unknown_report())
     print(f"numerical diagnostics: {work / 'errors.json'}")
     print(f"python and rtl outputs: {work / 'outputs.txt'}, {work / 'outputs.npz'} (seed {seed})")
     for i in worst[:3]:

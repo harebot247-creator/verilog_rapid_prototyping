@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Use Qwen Code, Codex, Claude Code, or Whale to convert Python to SystemVerilog RTL."""
+"""Use Qwen Code, Codex, Claude Code, Whale, or the local harness to convert Python to SystemVerilog RTL."""
 
 from __future__ import annotations
 
@@ -28,7 +28,9 @@ import jinja2
 
 import claude_run
 import codex_run
+from custom_harness import run as local_run
 import evald
+import variants
 import model
 
 
@@ -37,6 +39,12 @@ ROOT = Path(__file__).resolve().parent
 # The evaluators are readable so the agent can learn the interface contract.
 # They run outside the sandbox, but place simulation artifacts in conversion/IO.
 EVALUATORS = ("sim.py", "synth.py", "vrp.py")
+# Every conversion gets a copy of the exact evaluator sources in evaluator/,
+# whatever its visibility or tool set, so the agent can always find out how it
+# is measured (top detection, the generated testbench, the precision formula).
+# The copy is for reading only: the evaluators that measure run from ROOT.
+EVALUATOR_COPY = "evaluator"
+EVALUATOR_SOURCES = (*EVALUATORS, "xilinx.py")
 
 # Read-only system paths the sandboxed agent needs. The FPGA toolchain is not
 # among them: evald.py runs the evaluators out here and the agent reaches them
@@ -48,6 +56,9 @@ SYSTEM_READ = ("/nix/store", "/run/current-system", "/bin", "/usr",
 SANDBOX_PATH = "/run/current-system/sw/bin"
 # Harness sources archived with a batch; its runs execute the archived convert.py.
 SOURCES = ("convert.py", "model.py", "codex_run.py", "claude_run.py", "evald.py", "xilinx.py",
+           "custom_harness/agent.py", "custom_harness/run.py", "custom_harness/settings.yaml",
+           "custom_harness/proxy.py",
+           "variants.py", "prompts/example_conversion.md",
            "prompts/convert.md.j2", "prompts/tool_guide.md", *EVALUATORS)
 # Written into each conversion before the agent starts; `--resume DIR` reads it.
 SESSION = "session.json"
@@ -60,13 +71,13 @@ RESUME_PROMPT = ("Your previous run in this directory ended ({status}). Continue
 # Stamped into session.json. --resume continues only sessions from this version:
 # an agent resumed into a changed harness works from a stale picture of its
 # tools. Bump it whenever the agent-facing tools or contract change.
-HARNESS_VERSION = 2
+HARNESS_VERSION = 4
 
 
 def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-m", "--model", metavar="HARNESS[:MODEL]",
-                        help="qwen, codex, claude, or whale, optionally followed by :model-id "
+                        help="qwen, codex, claude, whale, or local, optionally followed by :model-id "
                              "(required unless resuming a session)")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("-i", "--input", type=Path,
@@ -78,10 +89,21 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
                              "(default: next numbered directory)")
     parser.add_argument("--qwen-model", metavar="MODEL",
                         help="Qwen model ID or alias (default: Qwen CLI configuration)")
+    parser.add_argument("--variant", type=Path, metavar="FILE",
+                        help="opt-in prompt/sandbox options and local-harness settings "
+                             "(see variants.py); omitted: the standard harness")
+    parser.add_argument("--endpoint", metavar="URL",
+                        help="send the model requests of any harness to this local server "
+                             "root (OpenAI chat/Responses and Anthropic messages APIs, e.g. "
+                             "llama-server or the optimizer's logging proxy); without it each "
+                             "harness uses its own configuration")
+    parser.add_argument("--context-window", type=int, metavar="TOKENS",
+                        help="with --endpoint: the context reserved for codex/claude, which "
+                             "scales their auto-compaction (local: context_size in its settings)")
     parser.add_argument("--extra-prompt", default="", metavar="TEXT",
                         help="additional conversion requirements")
     parser.add_argument("--token-budget", type=float, default=math.inf,
-                        help="per-project weighted Codex/Claude token limit (default: none; 0 also means none)")
+                        help="per-project weighted Codex/Claude/local token limit (default: none; 0 also means none)")
     parser.add_argument("--time-limit", type=float, default=math.inf, metavar="SECONDS",
                         help="per-project wall-clock limit on the agent (default: none). When it "
                              "runs out the agent is stopped and the closing reference check still "
@@ -90,14 +112,15 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--parallel", type=int, nargs="?", const=0, default=1, metavar="N",
                         help="with -t: run N conversions at once; --parallel alone runs every "
                              "project at once (default: one at a time)")
-    parser.add_argument("--toolchain-jobs", type=int, default=6, metavar="N",
+    parser.add_argument("--toolchain-jobs", type=int, default=16, metavar="N",
                         help="with --parallel: Vivado/xsim jobs allowed at once across the whole "
-                             "batch (default: 6; each takes a few GB)")
+                             "batch (default: 16; each job is mostly single-threaded and ~1 GB)")
     parser.add_argument("--token-weights", type=float, nargs=3, default=[1, 5, 0.1],
                         metavar=("INPUT", "OUTPUT", "CACHED"),
                         help="weights for uncached input, output and cached input (default: 1 5 0.1)")
     parser.add_argument("--reasoning-effort", choices=("none", "minimal", "low", "medium", "high", "xhigh", "max"),
-                        help="Codex or Claude reasoning effort; omitted uses the harness configuration")
+                        help="Codex or Claude reasoning effort; omitted uses the harness configuration "
+                             "(local: set thinking in custom_harness/settings.yaml)")
     parser.add_argument("--qwen", default=os.environ.get("QWEN", "qwen"),
                         help="Qwen executable (default: $QWEN or qwen)")
     parser.add_argument("--codex", default=os.environ.get("CODEX", "codex"),
@@ -233,18 +256,19 @@ def archive_run(conversion: Path) -> Path:
 
 
 def make_prompt(project: Path, conversion: Path, extra: str = "",
-                included: dict | None = None) -> str:
-    """Render prompts/convert.md.j2 for one conversion."""
+                included: dict | None = None, options: dict | None = None) -> str:
+    """Render prompts/convert.md.j2 for one conversion (options: variants.load)."""
     environment = jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT / "prompts"),
                                      undefined=jinja2.StrictUndefined, keep_trailing_newline=True)
     return environment.get_template("convert.md.j2").render(
-        project=project, conversion=conversion, extra=extra.strip(), included=included)
+        project=project, conversion=conversion, extra=extra.strip(), included=included,
+        **variants.prompt_context(options or variants.DEFAULTS, project))
 
 
 # Left behind by --include: the harness writes these fresh for every run, and
 # IO/ and synthesis/ are regenerated (and can be large).
 NOT_INCLUDED = {*RUN_RECORDS, SESSION, "evald.jsonl", "vivado_commands.jsonl", "TOOL_GUIDE.md",
-                "previous_runs", "IO", "synthesis", ".xilinx_home", "python"}
+                EVALUATOR_COPY, "previous_runs", "IO", "synthesis", ".xilinx_home", "python"}
 PREVIOUS_REFERENCE = "previous_reference"
 
 
@@ -303,6 +327,8 @@ def batch_info(args: argparse.Namespace, projects: list[Path]) -> dict:
     info["parallel"] = args.parallel
     info["toolchain_jobs"] = args.toolchain_jobs if args.parallel != 1 else None
     info["token_weights"] = dict(zip(("uncached_input", "output", "cached_input"), args.token_weights))
+    info["variant"] = variants.summary(args.variant_options)
+    info["local_overrides"] = args.local_overrides
     info["projects"] = [str(project) for project in projects]
     info["captured_at_utc"] = datetime.now(timezone.utc).isoformat()
     info["harness_sources_sha256"] = {
@@ -339,7 +365,9 @@ def workspace(conversion: Path) -> list[Path]:
 
 def sandbox_command(command: list[str], project: Path, conversion: Path,
                     writable: list[Path], service: Path, stubs: Path,
-                    extra_write: list[Path], harness: str) -> list[str]:
+                    extra_write: list[Path], harness: str,
+                    hidden: list[Path] = (), endpoint: str | None = None,
+                    context_window: int | None = None) -> list[str]:
     """Hide the host: a minimal environment, reads limited to the input project,
     writes limited to the conversion directory, and the evaluators and Xilinx
     tools reachable as stub commands that talk to the service on ``service``."""
@@ -364,8 +392,12 @@ def sandbox_command(command: list[str], project: Path, conversion: Path,
                "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp"]
 
     reads = [Path(path) for path in SYSTEM_READ]
-    reads.extend((project, stubs))
-    reads.extend(ROOT / name for name in EVALUATORS)
+    reads.append(stubs)
+    if not hidden:
+        # Minimal visibility (variants.py) leaves out the original project and
+        # the evaluator sources: the agent has its copy, and evaluators run outside.
+        reads.append(project)
+        reads.extend(ROOT / name for name in EVALUATORS)
     for path in dict.fromkeys(reads):
         if path.exists():
             wrapped.extend(("--ro-bind", str(path), str(path)))
@@ -374,7 +406,10 @@ def sandbox_command(command: list[str], project: Path, conversion: Path,
     # service directory holds only the socket; connecting to it needs write.
     for path in [*writable, service, *(path.resolve() for path in extra_write)]:
         wrapped.extend(("--bind", str(path), str(path)))
-    wrapped.extend(model.sandbox_binds(harness))
+    wrapped.extend(model.sandbox_binds(harness, endpoint, context_window, conversion))
+    for path in hidden:
+        # An empty file over each run record; the parent still writes the real one.
+        wrapped.extend(("--ro-bind", "/dev/null", str(path)))
 
     # Everything above was mounted onto a fresh tmpfs root; sealing it stops
     # stray writes from landing in a scratch skeleton that silently disappears.
@@ -427,6 +462,15 @@ def check_references(project: Path, output: Path, conversion: Path, recorder) ->
     """
     changed = reference_changes(project, conversion)
     results = []
+    rtl = output / "rtl" if (output / "rtl").is_dir() else output  # where sim.py and synth.py look
+    if not any(path.suffix in (".v", ".sv") and path.is_file() for path in rtl.rglob("*")):
+        # The agent wrote no RTL: there is nothing to measure, and running the
+        # tools would only record their "no .v or .sv files" errors.
+        (conversion / "reference_check.log").write_text(
+            "Changed Python/parameter files: " + (", ".join(changed) if changed else "none")
+            + "\n\nNo RTL was written; nothing was simulated or implemented.\n")
+        print("final reference check: no RTL was written")
+        raise RuntimeError("no RTL was written")
     sim = recorder.evaluate("sim", [], "original")
     results.append(("original simulation", sim["exit"], sim["output"]))
     synth = recorder.evaluate("synth", ["--implement"], "original")
@@ -463,13 +507,16 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
             prompt += "\n\n" + args.extra_prompt.strip()
     else:
         included = describe_include(args.include, project)
-        prompt = make_prompt(project, conversion, args.extra_prompt, included)
+        prompt = make_prompt(project, conversion, args.extra_prompt, included, args.variant_options)
         # Claude takes its session id from us; Codex assigns its thread id on start.
         session = {"harness": harness, "model": args.model, "input": str(project),
                    "reasoning_effort": args.reasoning_effort,
                    "session_id": str(uuid.uuid4()) if harness == "claude" else None,
                    "harness_version": HARNESS_VERSION,
                    "included_from": included["path"] if included else None,
+                   "variant": variants.summary(args.variant_options),
+                   "local_overrides": args.local_overrides,
+                   "endpoint": args.endpoint, "context_window": args.context_window,
                    "created_utc": datetime.now(timezone.utc).isoformat(), "resumes": []}
     resuming = bool(args.session)
     writable = workspace(conversion)
@@ -479,8 +526,10 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
         service.mkdir()
         evald.install_clients(stubs, service / "evald.sock")
         agent_command = model.command(args, harness, prompt, session["session_id"], resuming)
+        hidden = variants.hidden(args.variant_options, conversion)
         command = sandbox_command(agent_command, project, conversion, writable,
-                                  service, stubs, args.allow_write, harness)
+                                  service, stubs, args.allow_write, harness, hidden,
+                                  args.endpoint, args.context_window)
         if args.dry_run:
             print(f"reference copy: {conversion / project.name}")
             print(f"python link: {conversion / 'python'}")
@@ -500,13 +549,26 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
                 print(f"starts from a copy of {included['path']}; its reference is now "
                       f"{included['renamed']}/")
             prepare_layout(project, conversion)
+            variants.prepare(args.variant_options, project, conversion)
+        if args.variant:
+            shutil.copyfile(args.variant, conversion / "variant.yaml")
+        if harness == "qwen" and args.endpoint and args.context_window:
+            (conversion / model.QWEN_SETTINGS).write_text(model.qwen_settings(args.context_window))
+        for path in hidden:
+            path.touch(exist_ok=True)
         if harness in RESUMABLE:
             save_session(conversion, session)
         (conversion / "TOOL_GUIDE.md").write_text(evald.TOOL_GUIDE)
+        copy = conversion / EVALUATOR_COPY
+        if copy.exists():  # a resumed run: refresh it to the evaluators measuring now
+            shutil.rmtree(copy)
+        copy.mkdir()
+        for name in EVALUATOR_SOURCES:
+            shutil.copyfile(ROOT / name, copy / name)
         usage = codex_run.Usage(args.token_budget, args.token_weights)
         log = conversion / "convert.log"
         log.write_text("")
-        recorder = evald.Recorder(project, output, usage if harness in ("codex", "claude") else None, log)
+        recorder = evald.Recorder(project, output, usage if harness in ("codex", "claude", "local") else None, log)
         toolbox = evald.Toolbox(conversion, log)
         ready = threading.Event()
         # The service owns the toolchain and outlives nothing: it is a daemon
@@ -538,7 +600,16 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
             except KeyboardInterrupt:
                 raise RuntimeError(f"{harness} was interrupted; see {log}")
             print(f"agent stopped: {result['status']}; weighted tokens: {result['weighted_tokens']}")
+        elif harness == "local":
+            try:
+                returncode, result = local_run.run(command, conversion, prompt, usage, terminate, log,
+                                                   local_run.load_settings(args.model.partition(":")[2],
+                                                                           args.local_overrides))
+            except KeyboardInterrupt:
+                raise RuntimeError(f"{harness} was interrupted; see {log}")
+            print(f"agent stopped: {result['status']}; weighted tokens: {result['weighted_tokens']}")
         else:
+            started = time.monotonic()
             with log.open("a") as stream:
                 try:
                     process = subprocess.Popen(command, cwd=conversion, text=True,
@@ -557,6 +628,11 @@ def run_one(args: argparse.Namespace, harness: str) -> int:
                 except KeyboardInterrupt:
                     terminate(process)
                     raise RuntimeError(f"{harness} was interrupted; see {log}")
+            # The other harnesses write their own run.json; without one the
+            # optimizer cannot tell a run that ended from one killed from outside.
+            (conversion / "run.json").write_text(json.dumps({
+                "status": "time_limit" if returncode == 124 else "completed" if returncode == 0 else "failed",
+                "exit": returncode, "elapsed_seconds": round(time.monotonic() - started, 3)}, indent=2) + "\n")
         # The agent is gone; its Tcl sessions would only hold memory.
         toolbox.shutdown()
         # Even a budget-exhausted or failed agent leaves an independently checked result.
@@ -606,6 +682,10 @@ def run_batch(args: argparse.Namespace) -> int:
                    "-i", str(project), "-o", str(output),
                    "--qwen", args.qwen, "--codex", args.codex,
                    "--claude", args.claude, "--whale", args.whale]
+        if args.endpoint:
+            command.extend(("--endpoint", args.endpoint))
+        if args.context_window:
+            command.extend(("--context-window", str(args.context_window)))
         command.extend(("--token-budget", str(args.token_budget), "--token-weights",
                         *map(str, args.token_weights), "--time-limit", str(args.time_limit)))
         if args.qwen_model:
@@ -614,6 +694,8 @@ def run_batch(args: argparse.Namespace) -> int:
             command.extend(("--reasoning-effort", args.reasoning_effort))
         if args.extra_prompt:
             command.extend(("--extra-prompt", args.extra_prompt))
+        if args.variant:
+            command.extend(("--variant", str(args.variant.resolve())))
         for path in args.allow_write:
             command.extend(("--allow-write", str(path)))
         if args.dry_run:
@@ -694,6 +776,13 @@ def run(argv: list[str] | None = None) -> int:
         raise ValueError("--parallel takes N >= 0 (0 or no value: all at once); --toolchain-jobs N >= 1")
     if args.parallel != 1 and not args.test:
         raise ValueError("--parallel runs a -t batch")
+    args.variant_options, args.local_overrides = variants.load(args.variant)
+    if args.local_overrides and not args.model.startswith("local"):
+        raise ValueError("the variant's local: settings apply only to -m local")
+    if args.endpoint and args.model.startswith("local"):
+        args.local_overrides = {**args.local_overrides, "base_url": args.endpoint.rstrip("/") + "/v1"}
+    if args.endpoint and args.model.partition(":")[0] == "whale":
+        raise ValueError("--endpoint supports the local, codex, claude and qwen harnesses")
     harness = model.check(args)
     if args.test and args.include:
         raise ValueError("--include seeds one conversion; it cannot be combined with -t")

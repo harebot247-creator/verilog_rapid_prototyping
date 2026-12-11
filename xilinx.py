@@ -30,19 +30,36 @@ JAIL_READ = ("/nix/store", "/run/current-system", "/bin", "/usr",
              "/etc/static", "/etc/pki", str(XILINX_ROOT), str(SETUP.parent))
 JAIL_PATH = "/run/current-system/sw/bin"
 
+# A GC root for the FHS environment. Without it the nightly `nix-gc` deletes the
+# environment and the next job must re-fetch ~1500 store paths, which fails
+# offline. Jobs use the link directly, so no network or evaluation is needed.
+FHS_ROOT = Path.home() / ".cache" / "vrp" / "vivado-fhs"
+
 _launcher: str | None = None
+
+
+def _fhs_store() -> Path:
+    """The FHS environment's store path, building it only when the root is missing or stale."""
+    flake_mtime = max(p.stat().st_mtime for p in FHS_FLAKE.glob("flake.*"))
+    have = FHS_ROOT.is_symlink() and FHS_ROOT.exists()
+    if have and FHS_ROOT.lstat().st_mtime >= flake_mtime:
+        return FHS_ROOT.resolve()
+    FHS_ROOT.parent.mkdir(parents=True, exist_ok=True)
+    built = subprocess.run(["nix", "build", f"path:{FHS_FLAKE}#vivado-fhs",
+                            "--out-link", str(FHS_ROOT), "--print-out-paths"],
+                           text=True, capture_output=True)
+    if built.returncode == 0:
+        return Path(built.stdout.split()[-1])
+    if have:  # flake edited but unbuildable (e.g. offline): keep the last good environment
+        return FHS_ROOT.resolve()
+    raise RuntimeError(f"cannot build the Vivado environment: {built.stderr.strip()}")
 
 
 def launcher() -> str:
     """The FHS environment's entry point, built once instead of `nix run` per job."""
     global _launcher
     if _launcher is None:
-        built = subprocess.run(["nix", "build", f"path:{FHS_FLAKE}#vivado-fhs",
-                                "--no-link", "--print-out-paths"],
-                               text=True, capture_output=True)
-        if built.returncode:
-            raise RuntimeError(f"cannot build the Vivado environment: {built.stderr.strip()}")
-        store = Path(built.stdout.split()[-1])
+        store = _fhs_store()
         programs = sorted((store / "bin").iterdir())
         if len(programs) != 1:
             raise RuntimeError(f"expected one launcher in {store / 'bin'}, found {programs}")

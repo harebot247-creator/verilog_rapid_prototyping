@@ -1,6 +1,7 @@
 Implement the numerical algorithm in python/main.py as synthesizable
 SystemVerilog in rtl/. Your working/project root is {{ conversion }}.
-Read python/main.py and python/params.yaml, then build and evaluate the RTL.
+{% if opt.reference == "inline" %}python/main.py and python/params.yaml are reproduced at the end of this
+prompt; you do not need to read them. Build and evaluate the RTL.{% else %}Read python/main.py and python/params.yaml, then build and evaluate the RTL.{% endif %}
 You are the implementation agent, not a consultant: keep editing and
 re-measuring; do not stop after a first draft or merely describe code.
 
@@ -20,8 +21,11 @@ been measured against this reference yet. Files may still name paths under
 {{ included.path }}, which you cannot read: the same files are here, and
 anything that imported python/ now gets the new reference.
 {% endif %}
-The complete evaluator interface is documented in TOOL_GUIDE.md. Start there;
-you do not need to discover the socket protocol or inspect evaluator internals.
+The evaluator interface is documented in TOOL_GUIDE.md: start there. For any
+question it leaves open about how your design is measured (top-module
+detection, the generated testbench, precision scoring), read the exact
+evaluator sources in evaluator/; TOOL_GUIDE.md says which file holds what.
+Nothing else outside this folder is relevant to the task.
 `sim` and `synth` are ready-to-use commands on PATH, run from this directory.
 There is no evald CLI to launch. Tools run synchronously; use a long shell yield
 and wait for the existing process instead of launching duplicate evaluations.
@@ -54,7 +58,9 @@ Implementation contract:
   boundaries Python requires.
 - Preserve numerical precision comparable to the output format. Precision is a
   continuous metric: 14 bits is better than 13, not equivalent because both
-  clear a cutoff. Keep wide signed products and guard bits; round only when needed.
+  clear a cutoff. Keep wide signed products and guard bits; round only when needed.{% if opt.start_rtl == "skeleton" %}
+- rtl/top.sv already holds a starting point: a one-stage register pipeline
+  with a correct handshake that passes the input through. Build on it.{% endif %}{% if opt.timing_paragraph %}
 
 Timing: the design will share the FPGA with other logic, so closing the target
 clock (params.yaml target.frequency) after place and route is a hard
@@ -62,33 +68,74 @@ requirement and usually the hardest part. Get the computation right first, but
 choose an architecture that can close timing from the start: register block
 boundaries, pipeline multipliers, wide adders, dividers and CORDICs, avoid long
 combinational chains and wide muxes, and use BRAM/DSP output registers. The
-synthesis Fmax is only an estimate; `synth --implement` measures routed timing.
+synthesis Fmax is only an estimate; `synth --implement` measures routed timing.{% endif %}{% if opt.targets != "none" %}
+
+Reference point: the Xilinx {{ ip.core }} IP for this same function, measured
+with these same evaluators, achieved {{ ip.cycles_per_sample }} cycles/sample and {{ ip.latency }} cycles latency{% if opt.targets == "full_ip" %}, using {{ ip.lut }} LUT, {{ ip.dsp }} DSP and {{ ip.ram }} BRAM
+with a routed Fmax of {{ ip.fmax }}{% endif %}. It is a point of comparison, not
+a pass/fail threshold.{% endif %}{% if opt.objective == "match_ip" %}
+
+Optimisation order: (1) correct output: bit-exact where the reference is exact,
+otherwise as many bits of precision as possible; (2) a throughput of
+{{ ip.cycles_per_sample if ip else 1 }} cycles per input sample: lanes beyond that only cost area, so do
+not add them; (3) the fewest LUT, DSP and BRAM that close the target clock after
+place and route, using DSP48 slices and BRAM where they replace LUT logic.{% endif %}
 
 Work loop:
-1. Read the reference and parameters, then write PLAN.md before any RTL:
+{% if opt.planning == "short" %}1. Before any RTL, write a plan of at most ten lines in your reply (not a
+   file): architecture, arithmetic widths, lanes per beat and the pipelining
+   needed for the target clock. Then start the RTL.{% elif opt.planning == "none" %}1. Do not write a plan or a plan document. Start with the RTL directly.{% else %}1. Read the reference and parameters, then write PLAN.md before any RTL:
    block diagram and the interfaces between blocks, arithmetic widths, lanes
    per beat, sample order, sustainable initiation interval, a LUT/DSP/BRAM
    budget against the target part, the pipelining needed for the target clock,
    and ordered milestones, each with the measurement that shows it works.
-   Keep PLAN.md current as measurements come in; it is your working memory.
+   Keep PLAN.md current as measurements come in; it is your working memory.{% endif %}
 2. Implement the architecture and run `sim`. Use the reported worst errors and
    IO artifacts to fix numerical/handshake errors. First establish the intended
    computation (several meaningful bits, not nonsense outputs) and low cycles.
-   There is no performance pass/fail.
+   There is no performance pass/fail.{% if opt.eval_defaults == "quick" %} Iterate with `sim --samples 1000`, which is
+   faster; run the full `sim` once the design matches.{% endif %}
 3. At each milestone run `synth` for resources and `synth --implement` for
    routed timing; use `synth --paths 5` to locate critical paths. Compare raw
    measurements; zero exit status only means the measurement completed.
 4. Improve precision toward the output format, cycles, resources and
    timing slack. Change one idea at a time and rerun sim then synth. Keep the
    RTL compiling between steps.
-5. Finish with `sim --drain-stall 20` to test backpressure and
+{% if opt.stop == "implemented" %}5. Finish as soon as all three are measured: `sim` bit-exact (or precision no
+   longer improving after a focused attempt), `sim --drain-stall 20` matching,
+   and `synth --implement` routed timing. Then report the measured numbers and
+   remaining failures and end; further optimisation is not wanted.{% elif opt.stop == "two_more" %}5. Once `sim` matches, `sim --drain-stall 20` matches and `synth --implement`
+   has measured routed timing, make at least two further attempts to reduce
+   LUT/DSP/BRAM or raise Fmax, measuring each, and keep the best design. Then
+   report the measured numbers and remaining failures.{% else %}5. Finish with `sim --drain-stall 20` to test backpressure and
    `synth --implement`. Report actual measurements, remaining failures and
-   changed reference files: measured numbers, not a generic passing verdict.
+   changed reference files: measured numbers, not a generic passing verdict.{% endif %}{% if opt.ip_blocks == "forbid" %}
+
+Do not use Vivado IP cores: write all of the logic as RTL.{% elif ip_recipe %}
+
+{{ ip_recipe }}{% if opt.ip_blocks == "encourage" %}
+Prefer IP cores for standard blocks (multipliers, accumulators, CORDIC, FIR
+filters, DDS, FFT, dividers) and write the RTL around them.{% endif %}{% endif %}{% if opt.sentences %}
+
+Additional guidance:{% for sentence in opt.sentences %}
+- {{ sentence }}{% endfor %}{% endif %}
 
 Do not install software, commit, push, or change anything outside this conversion.
 Vivado, xsim and a persistent Vivado Tcl session (vtcl) are available as
 commands; see TOOL_GUIDE.md. Do not try to install or locate a toolchain.
-The runner records every evaluation and terminates at the weighted token budget.
+The runner records every evaluation and terminates at the weighted token budget.{% if reference_files %}
+
+Your reference, python/main.py:
+```python
+{{ reference_files["main.py"] }}
+```
+
+Your parameters, python/params.yaml:
+```yaml
+{{ reference_files["params.yaml"] }}
+```{% endif %}{% if example %}
+
+{{ example }}{% endif %}
 {% if extra %}
 Additional user requirements:
 {{ extra }}

@@ -118,7 +118,7 @@ def run(command: list[str], work: Path, limit: float | None, label: str,
 
 def quartus(files: list[Path], rtl_dir: Path, work: Path, top: str, part: str,
             period_ns: float, limit: float, started: float,
-            paths: int) -> tuple[str, str, str, list[dict], str]:
+            paths: int) -> tuple[str, str, str, list[dict], str, str]:
     lines = ['set_global_assignment -name FAMILY "Cyclone V"',
              f"set_global_assignment -name DEVICE {part}",
              f"set_global_assignment -name TOP_LEVEL_ENTITY {top}",
@@ -150,7 +150,8 @@ def quartus(files: list[Path], rtl_dir: Path, work: Path, top: str, part: str,
             quartus_resource(fit, r"Total DSP Blocks"),
             quartus_fmax(reports),
             quartus_paths(work, limit, started, paths) if paths else [],
-            quartus_resource(fit, r"Total RAM Blocks"))
+            quartus_resource(fit, r"Total RAM Blocks"),
+            quartus_resource(fit, r"Total registers"))
 
 
 def quartus_paths(work: Path, limit: float, started: float,
@@ -229,7 +230,7 @@ def vivado_command(arguments: list[str], work: Path) -> list[str]:
 def vivado(files: list[Path], rtl_dir: Path, work: Path, top: str, part: str,
            period_ns: float, limit: float, started: float,
            paths: int, implement: bool = False, generics: dict | None = None
-           ) -> tuple[str, str, str, list[dict], str]:
+           ) -> tuple[str, str, str, list[dict], str, str]:
     sources = " ".join(shlex.quote(str(path)) for path in files)
     copy_memories(rtl_dir, work)
     for stale in ("post_synth.dcp", "post_route.dcp"):
@@ -276,6 +277,7 @@ puts "VRP_DONE"
     lut = _resource(report, r"(?:CLB|Slice) LUTs\*?")
     dsp = _resource(report, r"DSPs?(?:48[A-Z0-9]*)?")
     ram = _resource(report, r"Block RAM Tile")
+    ff = _resource(report, r"(?:CLB|Slice) Registers")
     slack = find(r"VRP_SLACK\s+(-?[\d.]+)", output)
     fmax = "unknown"
     if slack != "unknown":
@@ -291,7 +293,7 @@ puts "VRP_DONE"
         critical.append({"slack": fields[0], "levels": fields[1],
                          "logic": fields[2], "route": fields[3],
                          "from": fields[4], "to": fields[5]})
-    return lut, dsp, fmax, critical[:paths], ram
+    return lut, dsp, fmax, critical[:paths], ram, ff
 
 
 def _resource(report: str, name: str) -> str:
@@ -356,13 +358,13 @@ def main() -> int:
           tempfile.TemporaryDirectory(prefix=f"vrp-{tool}-")) as name:
         work = Path(name)
         if tool == "vivado":
-            lut, dsp, fmax, critical, ram = vivado(files, rtl_dir, work, top, part,
+            lut, dsp, fmax, critical, ram, ff = vivado(files, rtl_dir, work, top, part,
                                                   period_ns, limit, started,
                                                   args.paths, args.implement, generics)
         else:
             if args.implement:
                 raise ValueError("--implement is only supported for Vivado")
-            lut, dsp, fmax, critical, ram = quartus(files, rtl_dir, work, top, part,
+            lut, dsp, fmax, critical, ram, ff = quartus(files, rtl_dir, work, top, part,
                                                    period_ns, limit, started, args.paths)
     elapsed = time.perf_counter() - started
     print(f"evaluation time: {elapsed:.1f}s")
@@ -372,6 +374,7 @@ def main() -> int:
     print(f"LUT: {lut}")
     print(f"DSP: {dsp}")
     print(f"RAM: {ram}")
+    print(f"FF: {ff}")
     print(f"Fmax: {fmax}")
     if args.paths:
         report_paths(critical)

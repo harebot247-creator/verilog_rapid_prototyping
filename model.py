@@ -3,7 +3,8 @@ credentials, and recording non-secret model settings.
 
 -m is HARNESS or HARNESS:MODEL. qwen, claude and whale take the prompt on their
 command line; codex runs as an app-server and gets the prompt over its protocol
-(codex_run.py).
+(codex_run.py). local is this repository's own agent loop (custom_harness/)
+talking to a llama-server chat endpoint (custom_harness/settings.yaml).
 """
 from __future__ import annotations
 
@@ -17,21 +18,29 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent
-HARNESSES = ("qwen", "codex", "claude", "whale")
+HARNESSES = ("qwen", "codex", "claude", "whale", "local")
 
 # Forwarded into an agent sandbox only when set; redacted from dry runs.
 SECRET_ENV = ("DEEPSEEK_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
+# Model name the codex, claude and qwen harnesses send to a local server
+# (--endpoint); llama-server serves one model and ignores it.
+LOCAL_MODEL = "local"
+
+
+def endpoint_model(args: argparse.Namespace) -> str:
+    return args.model.partition(":")[2] or LOCAL_MODEL
 
 
 def check(args: argparse.Namespace) -> str:
     """Validate the model options and return the harness name."""
     harness, separator, model = args.model.partition(":")
     if harness not in HARNESSES or (separator and not model):
-        raise ValueError("-m must be qwen, codex, claude, whale, or HARNESS:MODEL")
+        raise ValueError("-m must be qwen, codex, claude, whale, local, or HARNESS:MODEL")
     if args.qwen_model and (harness != "qwen" or separator):
         raise ValueError("--qwen-model requires -m qwen without a model suffix")
     if args.reasoning_effort is not None and harness not in ("codex", "claude"):
-        raise ValueError("--reasoning-effort currently requires the Codex or Claude harness")
+        raise ValueError("--reasoning-effort currently requires the Codex or Claude harness "
+                         "(local: set thinking in custom_harness/settings.yaml)")
     if harness == "claude" and args.reasoning_effort in ("none", "minimal"):
         raise ValueError("Claude Code --effort accepts low, medium, high, xhigh or max")
     return harness
@@ -45,21 +54,88 @@ def command(args: argparse.Namespace, harness: str, prompt: str,
     thread over the app-server protocol, and qwen and whale are not resumable.
     """
     if harness == "codex":
-        return [args.codex, "app-server"]
+        return [args.codex, "app-server", *codex_endpoint_config(args)]
     if harness == "claude":
         return claude_command(args, prompt, session_id, resume)
+    if harness == "local":
+        return local_command(args, prompt)
     return {"qwen": qwen_command, "whale": whale_command}[harness](args, prompt)
 
 
 def qwen_command(args: argparse.Namespace, prompt: str) -> list[str]:
-    command = [args.qwen, "-p", prompt, "--approval-mode", "yolo",
+    # --safe-mode, like Claude Code's: no context files, hooks, extensions, skills
+    # or MCP servers, and so no managed auto-memory. Without it every turn also
+    # sent a memory-selection request (reading the user's ~/.qwen/memories, which
+    # hold notes about this very project) through the run's slot, which evicted
+    # the conversation's cached prompt (2026-11-14).
+    command = [args.qwen, "-p", prompt, "--approval-mode", "yolo", "--safe-mode",
                "--output-format", "text",
                "--include-directories", str(args.input.resolve()),
                "--include-directories", str(ROOT)]
     model = args.model.partition(":")[2] or args.qwen_model
+    if getattr(args, "endpoint", None):
+        # A local OpenAI-compatible server (the optimizer's logging proxy).
+        command.extend(("--openai-base-url", args.endpoint.rstrip("/") + "/v1",
+                        "--openai-api-key", "local"))
+        model = endpoint_model(args)
     if model:
         command.extend(("--model", model))
     return command
+
+
+def codex_endpoint_config(args: argparse.Namespace) -> list[str]:
+    """-c overrides pointing Codex at a local Responses-API server. The context
+    window is the only other setting: Codex compacts against it by itself
+    (verified 2026-11-09: with model_context_window=50000 and no
+    model_auto_compact_token_limit, it compacted at a 46.5k-token turn)."""
+    if not getattr(args, "endpoint", None):
+        return []
+    base = args.endpoint.rstrip("/") + "/v1"
+    config = ["-c", "model_provider=vrp_local",
+              "-c", f'model_providers.vrp_local={{name="vrp_local", base_url="{base}", '
+                    f'wire_api="responses", requires_openai_auth=false, '
+                    # Codex drops a stream after 5 min without an event and retries it;
+                    # a local prefill under load can take longer. ~24.8 days: no limit.
+                    f'stream_idle_timeout_ms=2147483647}}']
+    if getattr(args, "context_window", None):
+        config += ["-c", f"model_context_window={args.context_window}"]
+    return config
+
+
+# Output tokens one request of an external harness (Claude Code, Qwen Code,
+# Codex) may generate on the local server. Each otherwise asks for nearly the
+# whole slot: Claude Code sent max_tokens 32000 into a 32768-token slot, which
+# left it believing the window was full, so it compacted on every turn
+# (conversion_baselines_000); Qwen Code asked for ~30k; Codex sends no limit at
+# all. At ~1 tok/s per slot one 4-5k-token answer already takes 90 min. Codex
+# has no setting for it, so the proxy adds this limit to requests that carry
+# none (custom_harness/proxy.py DEFAULT_MAX_OUTPUT_TOKENS, keep the two equal).
+MAX_OUTPUT_TOKENS = 8192
+
+QWEN_SETTINGS = ".qwen_system_settings.json"
+
+
+def qwen_settings(context_window: int) -> str:
+    """Qwen Code system settings (QWEN_CODE_SYSTEM_SETTINGS_PATH) declaring the
+    context window; Qwen compresses against it by itself (verified 2026-11-09:
+    with 40000 it clamps its output requests to fit)."""
+    # Its client timeouts are off too (0 disables each): by default it gives up on
+    # a request after 120 s without response headers ("timeout"), 4 min without a
+    # chunk or 15 min in all, and retries from scratch. At the server's chosen
+    # parallelism a request's prefill alone can take longer (conversion_optimize_011:
+    # qwen dropped requests at 30 s and 120 s, and one answer took 2.4 h), so its
+    # retries could never finish. convert.py --time-limit is the wall-clock control.
+    return json.dumps({"model": {"generationConfig": {
+        "contextWindowSize": context_window, "timeout": 0,
+        "streamIdleTimeoutMs": 0, "streamMaxLifetimeMs": 0,
+        "samplingParams": {"max_tokens": MAX_OUTPUT_TOKENS}}}}) + "\n"
+
+
+def local_command(args: argparse.Namespace, prompt: str) -> list[str]:
+    from custom_harness.run import load_settings
+    settings = load_settings(args.model.partition(":")[2], getattr(args, "local_overrides", {}))
+    return ["python3", str(ROOT / "custom_harness" / "agent.py"),
+            "--settings", json.dumps(settings), prompt]
 
 
 def claude_command(args: argparse.Namespace, prompt: str, session_id: str | None = None,
@@ -75,6 +151,8 @@ def claude_command(args: argparse.Namespace, prompt: str, session_id: str | None
     else:
         command.append("--no-session-persistence")
     model = args.model.partition(":")[2]
+    if getattr(args, "endpoint", None):
+        model = endpoint_model(args)
     if model:
         command.extend(("--model", model))
     if args.reasoning_effort is not None:
@@ -219,6 +297,13 @@ def settings(args: argparse.Namespace) -> dict:
         for key in ("effortLevel", "alwaysThinkingEnabled"):
             if key in config:
                 info[f"configured_{key}"] = config[key]
+    elif harness == "local":
+        from custom_harness.run import load_settings
+        settings = load_settings(requested or "", getattr(args, "local_overrides", {}))
+        info["model"] = settings["model"] or None
+        info["api_base_url"] = public_url(settings["base_url"])
+        info["local_settings"] = {key: value for key, value in settings.items()
+                                  if key not in ("model", "base_url")}
     else:
         config = read_toml(whale_home() / "config.toml")
         info["model"] = requested or config.get("model") or "deepseek-v4-flash"
@@ -240,6 +325,9 @@ def settings(args: argparse.Namespace) -> dict:
         if url := public_url(base_url):
             info["api_base_url"] = url
     info["requested_reasoning_effort"] = args.reasoning_effort
+    if getattr(args, "endpoint", None):
+        info["endpoint"] = public_url(args.endpoint)
+        info["context_window"] = getattr(args, "context_window", None)
     info["codex_transport"] = "app-server" if harness == "codex" else None
     info["claude_transport"] = "print stream-json" if harness == "claude" else None
     return info
@@ -249,6 +337,8 @@ def complete_models(prefix: str) -> None:
     """Offer the visible models in Codex's /model catalog."""
     if prefix in ("", "qwen"):
         print("qwen")
+    if "local".startswith(prefix):
+        print("local")
     if "whale".startswith(prefix):
         print("whale")
     if "claude".startswith(prefix):
@@ -278,12 +368,60 @@ def complete_models(prefix: str) -> None:
                 print(f"codex:{slug}")
 
 
-def sandbox_binds(harness: str) -> list[str]:
-    """bwrap arguments giving one harness its state directory and credentials."""
+def endpoint_env(harness: str, endpoint: str | None, context_window: int | None,
+                 conversion: Path | None = None) -> list[str]:
+    """bwrap --setenv arguments sending Claude Code to a local Anthropic-API
+    server, or giving Qwen Code its context window. Only the window: each
+    harness keeps its own compaction policy."""
+    if harness == "qwen" and endpoint and context_window and conversion:
+        return ["--setenv", "QWEN_CODE_SYSTEM_SETTINGS_PATH", str(conversion / QWEN_SETTINGS)]
+    if harness != "claude" or not endpoint:
+        return []
+    env = {"ANTHROPIC_BASE_URL": endpoint.rstrip("/"), "ANTHROPIC_AUTH_TOKEN": "local",
+           "ANTHROPIC_MODEL": LOCAL_MODEL, "ANTHROPIC_SMALL_FAST_MODEL": LOCAL_MODEL,
+           "ANTHROPIC_DEFAULT_HAIKU_MODEL": LOCAL_MODEL,
+           "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+           # Claude Code gives up on a request after 10 min by default and retries it;
+           # a local prefill at full parallelism can take longer. ~24.8 days: no limit.
+           "API_TIMEOUT_MS": "2147483647",
+           # Its stream watchdog aborts a stream after 300 s (by default) without a
+           # message event; the bridge's keep-alive pings do not count. That is what
+           # dropped every long prefill at 765 s in conversion_baselines_000.
+           "CLAUDE_STREAM_IDLE_TIMEOUT_MS": "2147483647",
+           "CLAUDE_CODE_MAX_OUTPUT_TOKENS": str(MAX_OUTPUT_TOKENS)}
+    if context_window:
+        # Documented for model IDs Claude Code does not recognise (ours is
+        # "local"): the window it assumes and compacts against (verified
+        # 2026-11-09: with 50000 it compacted at a 46k-token turn, without it never).
+        env["CLAUDE_CODE_MAX_CONTEXT_TOKENS"] = str(context_window)
+    wrapped = []
+    for name, value in env.items():
+        wrapped.extend(("--setenv", name, value))
+    return wrapped
+
+
+def sandbox_binds(harness: str, endpoint: str | None = None,
+                  context_window: int | None = None, conversion: Path | None = None) -> list[str]:
+    """bwrap arguments giving one harness its state directory and credentials
+    (and, with a local endpoint, the settings that point it there)."""
     home = Path.home()
     wrapped = []
     if harness == "qwen" and (home / ".qwen").exists():
         wrapped.extend(("--bind", str(home / ".qwen"), str(home / ".qwen")))
+    if harness == "qwen":
+        wrapped.extend(endpoint_env(harness, endpoint, context_window, conversion))
+        # Qwen Code abandons a model request after 15 min (stream lifetime) or
+        # 4 min without a chunk (idle) and retries it from scratch. A local
+        # server prefilling several agents' contexts at once can legitimately
+        # take longer, so the retries never finish. 0 disables both guards;
+        # convert.py --time-limit is the wall-clock control. A value set in the
+        # caller's environment (or generationConfig in settings.json) wins.
+        # QWEN_CODE_API_TIMEOUT_MS is the request (response headers) timeout, 120 s by default.
+        for name in ("QWEN_STREAM_MAX_LIFETIME_MS", "QWEN_STREAM_IDLE_TIMEOUT_MS", "QWEN_CODE_API_TIMEOUT_MS"):
+            wrapped.extend(("--setenv", name, os.environ.get(name, "0")))
+    if harness == "local":
+        agent = ROOT / "custom_harness"
+        wrapped.extend(("--ro-bind", str(agent), str(agent)))
     if harness == "codex":
         auth = codex_home()
         if not auth.is_dir():
@@ -300,9 +438,12 @@ def sandbox_binds(harness: str) -> list[str]:
         elif (home / ".claude.json").is_file():
             # The global config (account, onboarding) lives beside the directory.
             wrapped.extend(("--bind", str(home / ".claude.json"), str(home / ".claude.json")))
-        for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"):
-            if value := os.environ.get(name):
-                wrapped.extend(("--setenv", name, value))
+        if endpoint:
+            wrapped.extend(endpoint_env(harness, endpoint, context_window))
+        else:
+            for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"):
+                if value := os.environ.get(name):
+                    wrapped.extend(("--setenv", name, value))
     if harness == "whale":
         state = whale_home()
         if not state.is_dir():

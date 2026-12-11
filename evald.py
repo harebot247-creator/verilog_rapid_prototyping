@@ -57,6 +57,50 @@ PR_SET_CHILD_SUBREAPER = 36
 # one lock file per slot, so concurrent Vivado processes stay bounded however
 # many agents run at once. Unset, there is no machine-wide limit.
 SLOTS_ENV = "VRP_TOOLCHAIN_SLOTS"
+# How an evaluation that is queued for a slot tells its caller so: set per
+# request thread by serve(). Without word, agents read the silence as a hung
+# service and cancel their own requests.
+_caller = threading.local()
+WAIT_NOTE_EVERY = 60.0
+
+
+def _note_wait(waited: float, slots: int) -> None:
+    notify = getattr(_caller, "notify", None)
+    if notify:
+        notify(f"[evaluation service] queued: all {slots} machine-wide toolchain slots are busy "
+               f"with other conversions' jobs (waited {waited:.0f} s). The request stays "
+               f"queued and runs as soon as a slot frees; waiting is normal, and cancelling "
+               f"only loses the place in the queue.\n")
+
+
+@contextlib.contextmanager
+def conversion_slot(jobs: threading.BoundedSemaphore, cancel: threading.Event | None = None):
+    """Hold one of this conversion's MAX_JOBS slots, telling the caller while it
+    waits behind the conversion's own earlier requests. A caller that hangs up
+    while waiting gets in without a slot; it must check ``cancel``."""
+    if jobs.acquire(blocking=False):
+        try:
+            yield
+        finally:
+            jobs.release()
+        return
+    started = time.monotonic()
+    while True:
+        notify = getattr(_caller, "notify", None)
+        if notify:
+            notify(f"[evaluation service] queued: this conversion's {MAX_JOBS} job slots are busy "
+                   f"with its own earlier requests (waited {time.monotonic() - started:.0f} s). "
+                   f"This one runs when one of them finishes; waiting is normal, and cancelling "
+                   f"only loses its place in the queue.\n")
+        if jobs.acquire(timeout=WAIT_NOTE_EVERY):
+            break
+        if cancel is not None and cancel.is_set():
+            yield
+            return
+    try:
+        yield
+    finally:
+        jobs.release()
 
 
 @contextlib.contextmanager
@@ -70,6 +114,7 @@ def machine_slot(cancel: threading.Event | None = None):
         yield
         return
     directory, _, count = spec.rpartition(":")
+    started, noted = time.monotonic(), None
     while not (cancel is not None and cancel.is_set()):
         for index in range(int(count)):
             handle = open(Path(directory) / f"slot{index}", "a")
@@ -83,6 +128,10 @@ def machine_slot(cancel: threading.Event | None = None):
             finally:
                 handle.close()  # releases the lock
             return
+        waited = time.monotonic() - started
+        if noted is None or waited - noted >= WAIT_NOTE_EVERY:
+            _note_wait(waited, int(count))
+            noted = waited
         time.sleep(0.5)
     yield
 
@@ -96,6 +145,12 @@ METRICS = {
     "lut": r"LUT:\s*(\d+)",
     "dsp": r"DSP:\s*(\d+)",
     "ram": r"RAM:\s*([\d.]+)",
+    "ff": r"FF:\s*(\d+)",
+    # Device capacity, printed after each count; resource % = count / capacity.
+    "lut_available": r"LUT:\s*\d+\s+(\d+)",
+    "dsp_available": r"DSP:\s*\d+\s+(\d+)",
+    "ram_available": r"RAM:\s*[\d.]+\s+([\d.]+)",
+    "ff_available": r"FF:\s*\d+\s+(\d+)",
     "fmax_mhz": r"Fmax:\s*([\d.]+)",
     "seconds": r"evaluation time:\s*([\d.]+)s",
 }
@@ -125,6 +180,69 @@ def measurements(printed: str) -> dict:
     if groups:
         found["output_groups"] = groups
     return found
+
+
+# ------------------------------------------------------------ target IP
+# A vivado_match project reproduces one Xilinx IP core. Instantiating that core
+# would measure the IP, not a conversion, so sim and synth refuse RTL that
+# contains it. Other cores stay allowed (smaller IP may build the bigger
+# function), and multi-core "chain" projects forbid none of their sub-cores:
+# composing them with glue logic is the task. The check runs here, outside the
+# sandbox, before every measurement including the final reference check.
+_catalogs: dict[str, dict] = {}
+
+
+def catalog_entry(project: Path):
+    """The vivado_match catalog Entry for a project (None outside vivado_match)."""
+    catalog = project.parent / "_ip" / "catalog.py"
+    if str(catalog) not in _catalogs:
+        _catalogs[str(catalog)] = _load_catalog(catalog) if catalog.is_file() else {}
+    return _catalogs[str(catalog)].get(project.name)
+
+
+def forbidden_cores(project: Path) -> frozenset:
+    """Library names (e.g. c_accum) of the IP core a project reproduces."""
+    entry = catalog_entry(project)
+    if entry is not None and entry.vlnv.startswith("xilinx.com:ip:"):
+        return frozenset({entry.vlnv.split(":")[2]})
+    return frozenset()
+
+
+def _load_catalog(catalog: Path) -> dict:
+    import importlib.util
+    sys.path.insert(0, str(catalog.parent))
+    try:
+        spec = importlib.util.spec_from_file_location("vrp_ip_catalog", catalog)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module  # dataclasses look their module up here
+        spec.loader.exec_module(module)
+        return {entry.name: entry for entry in module.ENTRIES}
+    except Exception as error:  # a broken catalog must not stop measurements
+        print(f"evald: cannot read {catalog}: {error}", file=sys.stderr)
+        return {}
+    finally:
+        sys.path.remove(str(catalog.parent))
+
+
+def target_ip_use(project: Path, rtl: Path) -> str | None:
+    """A refusal message if rtl/ contains the project's own IP core."""
+    cores = forbidden_cores(project)
+    if not cores:
+        return None
+    # Generated netlists name every core instance <core>_v<major>_<minor>_<rev>
+    # and carry x_core_info = "<core>_v..."; RTL that instantiates a core by its
+    # module name ends up there too once Vivado elaborates it.
+    pattern = re.compile(r"\b(" + "|".join(map(re.escape, sorted(cores))) + r")_v\d+_\d+", re.I)
+    for path in sorted(rtl.rglob("*")):
+        if not path.is_file() or path.stat().st_size > 64 << 20:
+            continue
+        match = pattern.search(path.read_text(errors="ignore"))
+        if match:
+            return (f"{path.relative_to(rtl.parent)} contains the Xilinx {match.group(1)} IP core "
+                    f"('{match.group(0)}'), the core this project reproduces. A design that "
+                    f"instantiates it measures the IP, not your implementation, so sim and synth "
+                    f"do not measure it. Build this function in RTL (other IP cores are allowed).\n")
+    return None
 
 
 class Recorder:
@@ -177,11 +295,19 @@ class Recorder:
                     actual.extend(("--project", str(self.project)))
             if tool == "synth":
                 actual.extend(("--work", str(conversion / "synthesis")))
-            code, printed = evaluate(tool, actual, self.output, cancel=cancel)
+            refusal = target_ip_use(self.project, self.output)
+            if refusal:
+                code, printed = 3, refusal
+                entry["target_ip"] = True
+            else:
+                code, printed = evaluate(tool, actual, self.output, cancel=cancel)
             entry.update({"exit": code, "elapsed": time.monotonic() - self.started,
                           **measurements(printed)})
             if code:
                 entry["error"] = first_error(printed)
+                if infrastructure_error(printed):
+                    entry["infrastructure"] = True
+                    printed += INFRASTRUCTURE_NOTE
             if tool == "synth":
                 entry["timing_stage"] = "routed" if "--implement" in extra else "synthesis_estimate"
             with self.lock:
@@ -200,6 +326,20 @@ class Recorder:
         if self.log:
             with self.log.open("a") as stream:
                 stream.write(line + "\n")
+
+
+# Failures of the evaluation machinery itself, not of the design being measured.
+# Rows that hit one carry "infrastructure": true; the optimizer does not fit runs
+# with any (conversion_optimize_011 lost every Vivado call after 05:00 to the first).
+INFRASTRUCTURE = re.compile(r"cannot build the Vivado environment|unable to download 'https?://"
+                            r"|bubblewrap \(bwrap\) is required|^bwrap: |A valid license was not found"
+                            r"|No space left on device", re.MULTILINE)
+INFRASTRUCTURE_NOTE = ("\n[evaluation service] This failure is in the evaluation machinery, not in "
+                       "your design. Nothing about the RTL caused it.\n")
+
+
+def infrastructure_error(printed: str) -> bool:
+    return bool(INFRASTRUCTURE.search(printed))
 
 
 def first_error(printed: str) -> str:
@@ -427,7 +567,7 @@ class Toolbox:
         if program == "vivado" and "-mode" not in args:
             args = ["-mode", "batch", *args]  # there is no display for the GUI
         started = time.monotonic()
-        with self.jobs, machine_slot(out.closed):
+        with conversion_slot(self.jobs, out.closed), machine_slot(out.closed):
             if out.closed.is_set():
                 return
             process = subprocess.Popen(
@@ -539,7 +679,7 @@ class TclSession:
             script.write_text(code)
             done = f"@@VRP_DONE_{token}"
             # Hold a job slot only while Vivado is working on this command.
-            with self.toolbox.jobs, machine_slot():
+            with conversion_slot(self.toolbox.jobs), machine_slot():
                 # Errors print their stack; a non-empty result prints like the
                 # interactive shell would. The marker carries the catch code.
                 try:
@@ -602,16 +742,20 @@ def serve(socket_path: Path, project: Path, output: Path,
                 reply = {"exit": 2, "output": f"malformed request: {error}\n"}
             if payload is not None and payload.get("tool") in ("exec", "tcl"):
                 out = Stream(conn)
+                _caller.notify = lambda text: out.send(out=text)
                 try:
                     (toolbox.run_program if payload["tool"] == "exec" else toolbox.tcl)(payload, out)
                 except Exception as error:
                     out.send(exit=1, out=f"evaluation service: {type(error).__name__}: {error}\n")
                 finally:
+                    _caller.notify = None
                     out.finish()
                 return
             watcher = Stream(conn) if payload is not None else None
+            # Queue notices go out as {"note": ...} lines ahead of the reply.
+            _caller.notify = (lambda text: watcher.send(note=text)) if watcher else None
             if payload is not None:
-                with toolbox.jobs:
+                with conversion_slot(toolbox.jobs, watcher.closed):
                     tool = payload.get("tool")
                     try:
                         reply = handle(payload, project, output, recorder, cancel=watcher.closed)
@@ -626,9 +770,12 @@ def serve(socket_path: Path, project: Path, output: Path,
                         entry.update(measurements(reply["output"]))
                         if reply["exit"]:
                             entry["error"] = first_error(reply["output"])
+                            if infrastructure_error(reply["output"]):
+                                entry["infrastructure"] = True
                         record(log, entry)
+            _caller.notify = None
             try:
-                conn.sendall(json.dumps(reply).encode())
+                conn.sendall(json.dumps(reply).encode() + b"\n")
             except OSError:
                 pass
             if watcher:
@@ -657,16 +804,26 @@ try:
     client.connect(SOCKET)
     # The write side stays open: closing it is how the service sees a cancel.
     client.sendall(json.dumps({{"tool": {tool!r}, "args": sys.argv[1:]}}).encode() + b"\\n")
-    chunks = []
+    # JSON lines: {{"note": ...}} while queued (shown at once), then the reply.
+    buffer, reply = b"", None
     while True:
         chunk = client.recv(65536)
         if not chunk:
             break
-        chunks.append(chunk)
+        buffer += chunk
+        *lines, buffer = buffer.split(b"\\n")
+        for line in lines:
+            message = json.loads(line)
+            if "note" in message:
+                print(message["note"], end="", file=sys.stderr, flush=True)
+            else:
+                reply = message
+    if buffer.strip():
+        reply = json.loads(buffer)
 except OSError as error:
     print(f"cannot reach the evaluation service: {{error}}", file=sys.stderr)
     raise SystemExit(70)
-reply = json.loads(b"".join(chunks) or b'{{"exit": 70, "output": "empty reply"}}')
+reply = reply or {{"exit": 70, "output": "empty reply"}}
 print(reply.get("output", ""), end="")
 raise SystemExit(int(reply.get("exit", 70)))
 '''

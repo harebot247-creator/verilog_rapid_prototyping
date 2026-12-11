@@ -199,11 +199,21 @@ def quantize_format(values: np.ndarray, fmt: tuple[int, int, bool]) -> np.ndarra
     return scaled
 
 
-def unpack(text: str, count: int, fmt: tuple[int, int, bool]) -> list[float]:
+UNKNOWN_DIGITS = str.maketrans("xXzZ", "0000", "_")
+UNKNOWN_MASK = str.maketrans("0123456789abcdefABCDEFxXzZ", "0000000000000000000000ffff", "_")
+
+
+def unpack(text: str, count: int, fmt: tuple[int, int, bool], unknown: list | None = None) -> list[float]:
+    """Lanes of one packed hex beat. X or Z digits (an undriven or uninitialised
+    output) read as 0 bits; with ``unknown``, one bool per lane is appended saying
+    whether the lane had any, so the caller can report them instead of crashing."""
     width, frac, signed = fmt
-    packed, mask = int(text, 16), (1 << width) - 1
+    packed, mask = int(text.translate(UNKNOWN_DIGITS), 16), (1 << width) - 1
+    undefined = int(text.translate(UNKNOWN_MASK), 16)
     result = []
     for index in range(count):
+        if unknown is not None:
+            unknown.append(bool((undefined >> (index * width)) & mask))
         value = (packed >> (index * width)) & mask
         if signed and value >> (width - 1):
             value -= 1 << width
