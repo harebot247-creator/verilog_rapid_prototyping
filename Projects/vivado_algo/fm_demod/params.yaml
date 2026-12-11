@@ -1,0 +1,15 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 14
+  signed: true
+output:
+  bits: 16
+  frac: 15
+  signed: true
+decimation: 8
+numtaps: 63
+cutoff: 0.1
+target:
+  frequency: 100000000
+sim_samples: 4096

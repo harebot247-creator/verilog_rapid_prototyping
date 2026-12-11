@@ -1,0 +1,24 @@
+part: xc7z010clg400-1
+input:
+  bits: 20
+  frac: 15
+  signed: true
+output:
+  bits: 20
+  frac: 9
+  signed: true
+euler_degrees:
+- 12.0
+- -25.0
+- 5.0
+translation:
+- 0.3
+- -0.2
+- 4.0
+fx: 500.0
+fy: 500.0
+cx: 320.0
+cy: 240.0
+target:
+  frequency: 100000000
+sim_samples: 4096

@@ -1,0 +1,13 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 12
+  signed: true
+output:
+  bits: 16
+  frac: 11
+  signed: true
+x_range: 8.0
+target:
+  frequency: 100000000
+sim_samples: 4096

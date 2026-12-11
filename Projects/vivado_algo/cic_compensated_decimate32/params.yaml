@@ -1,0 +1,17 @@
+part: xc7z010clg400-1
+input:
+  bits: 16
+  frac: 15
+  signed: true
+output:
+  bits: 16
+  frac: 14
+  signed: true
+cic_rate: 16
+cic_stages: 4
+numtaps: 31
+passband: 0.4
+stopband: 0.5
+sim_samples: 8192
+target:
+  frequency: 100000000
